@@ -1,7 +1,11 @@
 
-import { create } from "zustand"
+import { create } from "zustand";
 import { persist } from "zustand/middleware";
-
+import {
+  DEFAULT_PARTICLES,
+  MAX_PARTICLES_DESKTOP,
+  clampParticleCount,
+} from "@/constants/sparkles";
 
 interface SparklesStore {
   isSparklesEnabled: boolean;
@@ -20,11 +24,25 @@ const useSparklesStore = create<SparklesStore>()(
         const currentState = get().isSparklesEnabled;
         set({ isSparklesEnabled: !currentState });
       },
-      particleDensity: 100,
-      setParticleDensity: (density: number) => set({ particleDensity: density }),
+      particleDensity: DEFAULT_PARTICLES,
+      setParticleDensity: (density: number) =>
+        set({
+          particleDensity: clampParticleCount(density, MAX_PARTICLES_DESKTOP),
+        }),
     }),
     {
       name: '@coffeeAndVanillaCode:sparkles',
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<SparklesStore> | undefined;
+        return {
+          ...currentState,
+          ...persisted,
+          particleDensity:
+            persisted?.particleDensity !== undefined
+              ? clampParticleCount(persisted.particleDensity, MAX_PARTICLES_DESKTOP)
+              : currentState.particleDensity,
+        };
+      },
     }
   )
 );

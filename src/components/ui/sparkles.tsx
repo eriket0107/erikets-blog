@@ -7,6 +7,11 @@ import type { Container, SingleOrMultiple } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 import { cn } from "@/utils/index";
 import { motion, useAnimation } from "motion/react";
+import {
+  DEFAULT_PARTICLES,
+  MAX_PARTICLES_DESKTOP,
+  clampParticleCount,
+} from "@/constants/sparkles";
 
 type ParticlesProps = {
   id?: string;
@@ -18,6 +23,7 @@ type ParticlesProps = {
   speed?: number;
   particleColor?: string;
   particleDensity?: number;
+  maxParticles?: number;
 };
 export const SparklesCore = (props: ParticlesProps) => {
   const {
@@ -29,7 +35,12 @@ export const SparklesCore = (props: ParticlesProps) => {
     speed,
     particleColor,
     particleDensity,
+    maxParticles = MAX_PARTICLES_DESKTOP,
   } = props;
+  const particleCount = clampParticleCount(
+    particleDensity ?? DEFAULT_PARTICLES,
+    maxParticles,
+  );
   const [init, setInit] = useState(false);
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -54,7 +65,7 @@ export const SparklesCore = (props: ParticlesProps) => {
   const generatedId = useId();
   return (
     <motion.div animate={controls} className={cn("opacity-0", className)}>
-      {init && (
+      {init && particleCount > 0 && (
         <Particles
           id={id || generatedId}
           className={cn("h-full w-full")}
@@ -70,11 +81,11 @@ export const SparklesCore = (props: ParticlesProps) => {
               zIndex: 1,
             },
 
-            fpsLimit: 120,
+            fpsLimit: 60,
             interactivity: {
               events: {
                 onClick: {
-                  enable: true,
+                  enable: particleCount > 0,
                   mode: "push",
                 },
                 onHover: {
@@ -85,7 +96,7 @@ export const SparklesCore = (props: ParticlesProps) => {
               },
               modes: {
                 push: {
-                  quantity: 4,
+                  quantity: Math.min(4, particleCount),
                 },
                 repulse: {
                   distance: 200,
@@ -223,15 +234,15 @@ export const SparklesCore = (props: ParticlesProps) => {
               },
               number: {
                 density: {
-                  enable: true,
+                  enable: false,
                   width: 400,
                   height: 400,
                 },
                 limit: {
                   mode: "delete",
-                  value: 0,
+                  value: particleCount,
                 },
-                value: particleDensity || 120,
+                value: particleCount,
               },
               opacity: {
                 value: {
