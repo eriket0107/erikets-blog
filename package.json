@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:watch": "vitest --watch ",
     "test": "vitest --watch=false",
     "prepare": "husky",
