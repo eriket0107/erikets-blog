@@ -1,71 +1,11 @@
-# Project: Eriket Blog
+# Google Antigravity & Gemini Guide (`GEMINI.md`)
 
-A modern, high-performance personal blog built with Next.js 16, React 19, and TypeScript.
+Workspace: `erikets-blog` (`eriket-blog-front`)
 
-## Project Overview
+## Directives
 
-- **Core Stack:** [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/).
-- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/), [Shadcn UI](https://ui.shadcn.com/) (Radix UI), [Lucide React](https://lucide.dev/), [Framer Motion](https://www.framer.com/motion/).
-- **State Management:** [Zustand](https://zustand-demo.pmnd.rs/).
-- **Internationalization:** [next-intl](https://next-intl-docs.vercel.app/) (Supports `en` and `br` locales).
-- **Content:** MDX-based posts using `@next/mdx` and `next-mdx-remote`. Posts are located in the `posts/` directory.
-- **Testing:** [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) and `happy-dom`.
-- **Other:** `nextjs-toploader` for page transitions, `tsparticles` for interactive backgrounds, `json-server` for mock APIs.
-
-## Directory Structure
-
-- `src/app/`: Next.js App Router pages and layouts.
-- `src/components/`: Reusable React components.
-  - `src/components/ui/`: UI primitives (Shadcn UI).
-- `src/templates/`: Page-level templates used by the app router.
-- `src/lib/`: Core logic, including post processing and data fetching.
-- `src/actions/`: Server actions for data manipulation.
-- `src/hooks/`: Custom React hooks.
-- `src/i18n/`: Internationalization configuration.
-- `src/utils/`: Utility functions.
-- `posts/`: MDX content files.
-  - `posts/mock/`: Mock posts for development.
-  - `posts/ready/`: Production-ready posts.
-- `messages/`: Translation files (`en.json`, `br.json`).
-- `test/`: Testing setup and utilities.
-
-## Building and Running
-
-### Development
-```bash
-pnpm dev
-```
-Starts the Next.js development server with Turbopack.
-
-### Development with Mock API
-```bash
-pnpm dev-mock
-```
-Starts both the `json-server` (mock API) and the Next.js development server.
-
-### Build
-```bash
-pnpm build
-```
-Builds the application for production.
-
-### Testing
-```bash
-pnpm test          # Run tests once
-pnpm test:watch    # Run tests in watch mode
-```
-
-### Linting
-```bash
-pnpm lint          # Run ESLint
-pnpm lint:fix      # Run ESLint and fix issues
-```
-
-## Development Conventions
-
-- **Component Structure:** Components should be colocated with their tests and styles (if any). Use `index.tsx` as the main entry point within a component directory.
-- **Styling:** Use Tailwind CSS utility classes. For complex conditional classes, use the `cn` utility (found in `src/utils/cn.ts`).
-- **Internationalization:** All user-facing strings must be localized using `next-intl`. Use the `useTranslations` hook in client components and `getTranslations` in server components.
-- **Server Components:** Prefer Server Components for data fetching and static content. Use Client Components only when interactivity or browser-only APIs are required.
-- **Type Safety:** Ensure all props, state, and utility functions are strictly typed. Avoid `any`.
-- **Tests:** Add unit tests for new components and utility functions using Vitest and React Testing Library.
+- **Universal Manifest:** Follow [AGENTS.md](./AGENTS.md) as the single source of truth for stack, directory layout, commands, architecture, and known baseline issues.
+- **Progressive Disclosure:** Discover and load project-specific skills dynamically from `.agents/skills/<skill-name>/SKILL.md`, and obey `.agents/rules/*.md`.
+- **Verification Gate:** Before reporting work done or committing, run `pnpm lint`, `pnpm test`, and `pnpm typecheck` (`next typegen && tsc --noEmit`). In sandboxed environments where `pnpm` hits store-index restrictions, invoke `./node_modules/.bin/` binaries directly.
+- **Bilingual Parity:** Keep `messages/en.json` and `messages/br.json` strictly synchronized when adding or changing UI copy.
+- **Branch Safety:** Never commit or push directly to `master`, `main`, or `develop`.

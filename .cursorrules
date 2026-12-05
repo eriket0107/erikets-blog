@@ -1,0 +1,10 @@
+# Cursor & Windsurf Rules
+
+Workspace: `erikets-blog` (`eriket-blog-front`)
+
+- Always read `AGENTS.md` at the repository root for architecture, conventions, verification commands, and known baseline issues.
+- Follow `.agents/rules/blog-conventions.md` and use `.agents/skills/<skill-name>/SKILL.md` for specialized workflows.
+- Keep `messages/en.json` and `messages/br.json` synchronized for all UI strings.
+- Prefer Server Components; use `'use client'` only for interactivity or browser APIs.
+- Verify changes with `pnpm lint`, `pnpm test`, and `pnpm typecheck` (`next typegen && tsc --noEmit`).
+- Never commit or push directly to `master`, `main`, or `develop`.

@@ -1,6 +1,6 @@
 {
   "LocationComponent": {
-    "brazil": "Brazil"
+    "location": "Braga, Portugal"
   },
   "BlogPage": {
     "title": "Updates",
@@ -11,9 +11,9 @@
   },
   "AboutPage": {
     "role": "Software Engineer.",
-    "introduction": "<years></years>+ years of professional experience building high-scale systems for major players like Multiplan and PepsiCo.",
+    "introduction": "<years></years>+ years of professional experience building high-scale systems across Europe and Brazil for players like Critical TechWorks (CTW), Multiplan, and PepsiCo.",
     "curiosity": "(and as you probably have noticed, also a coffee lover).",
-    "professional_summary": "Scaled an MVP to 30k+ users in 30 days and managed production environments serving 100k+ DAU, while driving a 200% increase in user acquisition through infrastructure and API optimization. Combines deep expertise in System Design with end-to-end product ownership, from architecture decisions to production-grade deployment.",
+    "professional_summary": "Currently based in Portugal at Critical TechWorks (CTW), engineering cloud-native platforms and multi-market applications across 23 European markets with Angular, Python, AWS Lambdas, and DynamoDB. Previously scaled an MVP to 30k+ users in 30 days, managed production environments serving 100k+ DAU, and drove a 200% increase in user acquisition — combining deep System Design expertise with end-to-end product ownership.",
     "personal_space": "This is my own corner of the web. You're more than welcome to jump in with ideas or start a conversation; any exchange that proves useful is always welcome.",
     "social_invitation": "Feel free to reach out to me on my social media!",
     "now": "My current moment",
@@ -59,6 +59,13 @@
     "title": "Ops... Page Not Found"
   },
   "Milestones": {
+    "ctw": {
+      "title": "Software Engineer",
+      "company": "Critical TechWorks (CTW), Portugal",
+      "item1": "Built and delivered the end-to-end <strong>Angular</strong> and <strong>TypeScript</strong> frontend for a multi-market automotive ad-feed campaign platform spanning <strong>23 European markets across 5 regions</strong>, implementing regional targeting, vehicle condition segmentation, and stock rules for automated publishing to external ad providers (such as <strong>Meta</strong> and <strong>Google</strong>).",
+      "item2": "Contributed to a cross-framework <strong>creative design studio</strong> built in <strong>Angular</strong> with an embedded <strong>React</strong> canvas engine (<strong>Polotno</strong>), enabling dynamic and reusable creative template authoring connected to downstream European campaign pipelines.",
+      "item3": "Engineer cloud-native features across <strong>Angular</strong>, <strong>Python</strong>, <strong>AWS Lambdas</strong>, and <strong>DynamoDB</strong> for large-scale automotive platforms, following strict automated testing and enterprise reliability standards."
+    },
     "multiplan": {
       "title": "Software Engineer",
       "company": "Multiplan Empreendimentos S.A, RJ",

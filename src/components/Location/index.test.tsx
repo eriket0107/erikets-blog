@@ -7,7 +7,7 @@ vi.mock("next-intl/server", () => ({
   getTranslations: vi.fn(() =>
     Promise.resolve((key: string) => {
       const translations: Record<string, string> = {
-        brazil: "Brazil",
+        location: "Braga, Portugal",
       };
       return translations[key] || key;
     })
@@ -20,16 +20,10 @@ describe("Location", () => {
     expect(container).toBeInTheDocument();
   });
 
-  it("should display Rio de Janeiro", async () => {
+  it("should display Braga, Portugal", async () => {
     const { container } = render(await Location());
     const text = container.textContent;
-    expect(text).toContain("Rio de Janeiro");
-  });
-
-  it("should display Brazil translation", async () => {
-    const { container } = render(await Location());
-    const text = container.textContent;
-    expect(text).toContain("Brazil");
+    expect(text).toContain("Braga, Portugal");
   });
 
   it("should render MapPin icon", async () => {
