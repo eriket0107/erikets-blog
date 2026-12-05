@@ -29,7 +29,7 @@ export const About = async () => {
         now.getDate() < birthDate.getDate())
       ? 1
       : 0);
-  const curretYear = now.getFullYear();
+  const currentYear = now.getFullYear();
 
   return (
     <PageWrapper hasFooter={false}>
@@ -85,7 +85,7 @@ export const About = async () => {
             >
               {t.rich("introduction", {
                 br: () => <br />,
-                years: () => <strong>{curretYear - 2022}</strong>,
+                years: () => <strong>{currentYear - 2022}</strong>,
               })}
             </Typography.P>
             <Typography.P className="text-accent-foreground max-w-full text-lg">

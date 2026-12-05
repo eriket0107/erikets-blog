@@ -1,6 +1,6 @@
 {
   "LocationComponent": {
-    "brazil": "Brasil"
+    "location": "Braga, Portugal"
   },
   "BlogPage": {
     "title": "Atualizações",
@@ -11,9 +11,9 @@
   },
   "AboutPage": {
     "role": "Engenheiro de Software.",
-    "introduction": "<years></years>+ anos de experiência na construção de sistemas de alta escala para grandes players como Multiplan e PepsiCo.",
+    "introduction": "<years></years>+ anos de experiência na construção de sistemas de alta escala na Europa e no Brasil para empresas como Critical TechWorks (CTW), Multiplan e PepsiCo.",
     "curiosity": "(e como você pode perceber, também um viciado em café).",
-    "professional_summary": "Escalei um MVP para mais de 30 mil usuários em 30 dias e gerenciei ambientes de produção atendendo mais de 100 mil DAU, impulsionando um aumento de 200% na aquisição de usuários por meio da otimização de infraestrutura e APIs. Combino profunda expertise em System Design com ownership de ponta a ponta do produto, desde decisões de arquitetura até deploys de nível de produção.",
+    "professional_summary": "Atualmente baseado em Portugal na Critical TechWorks (CTW), desenvolvendo plataformas cloud-native e aplicações para 23 mercados europeus com Angular, Python, AWS Lambdas e DynamoDB. Anteriormente, escalei um MVP para mais de 30 mil usuários em 30 dias, gerenciei ambientes de produção com mais de 100 mil DAU e impulsionei um aumento de 200% na aquisição de usuários — unindo sólida expertise em System Design com ownership de ponta a ponta.",
     "personal_space": "Este é o meu espaço. Fique à vontade para trazer ideias e conversas; fico feliz se algo aqui se provar útil para você ou se pudermos construir algo novo juntos.",
     "social_invitation": "Fique à vontade para entrar em contato comigo nas minhas redes sociais!",
     "now": "Momento atual",
@@ -59,6 +59,13 @@
     "title": "Ops... Página não encontrada"
   },
   "Milestones": {
+    "ctw": {
+      "title": "Engenheiro de Software",
+      "company": "Critical TechWorks (CTW), Portugal",
+      "item1": "Construí e entreguei o frontend de ponta a ponta em <strong>Angular</strong> e <strong>TypeScript</strong> para uma plataforma automotiva multi-mercado de campanhas e ad-feeds cobrindo <strong>23 mercados europeus em 5 regiões</strong>, implementando segmentação regional, condição de veículos e regras de estoque para publicação automatizada em provedores externos de anúncios (como <strong>Meta</strong> e <strong>Google</strong>).",
+      "item2": "Contribuí em um <strong>estúdio de criação visual</strong> multi-framework desenvolvido em <strong>Angular</strong> com engine de canvas em <strong>React</strong> (<strong>Polotno</strong>), viabilizando a criação de templates dinâmicos e reutilizáveis integrados aos fluxos europeus de campanhas.",
+      "item3": "Desenvolvo funcionalidades cloud-native utilizando <strong>Angular</strong>, <strong>Python</strong>, <strong>AWS Lambdas</strong> e <strong>DynamoDB</strong> para plataformas automotivas de grande escala, seguindo rigorosos padrões de testes automatizados e confiabilidade corporativa."
+    },
     "multiplan": {
       "title": "Engenheiro de Software",
       "company": "Multiplan Empreendimentos S.A, RJ",
