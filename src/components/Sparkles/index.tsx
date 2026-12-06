@@ -10,6 +10,8 @@ import {
   MAX_PARTICLES_MOBILE,
   MIN_PARTICLES,
   MOBILE_BREAKPOINT_QUERY,
+  SPARKLES_COLORS,
+  SPARKLES_COLOR_VAR,
   clampParticleCount,
 } from "@/constants/sparkles"
 
@@ -40,22 +42,44 @@ const useIsMobile = () => {
   return isMobile
 }
 
-const useIsDarkTheme = () => {
-  const [isDark, setIsDark] = useState(true)
+const resolveSparklesColor = (): string => {
+  if (typeof document === "undefined") {
+    return SPARKLES_COLORS.dark
+  }
+
+  const root = document.documentElement
+  const cssColor = getComputedStyle(root)
+    .getPropertyValue(SPARKLES_COLOR_VAR)
+    .trim()
+
+  if (cssColor) {
+    return cssColor
+  }
+
+  return root.classList.contains("dark")
+    ? SPARKLES_COLORS.dark
+    : SPARKLES_COLORS.light
+}
+
+const useSparklesColor = () => {
+  const [particleColor, setParticleColor] = useState<string>(SPARKLES_COLORS.dark)
 
   useEffect(() => {
     if (typeof document === "undefined") return
 
     const root = document.documentElement
-    const updateTheme = () => setIsDark(root.classList.contains("dark"))
-    updateTheme()
+    const updateColor = () => setParticleColor(resolveSparklesColor())
+    updateColor()
 
-    const observer = new MutationObserver(updateTheme)
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] })
+    const observer = new MutationObserver(updateColor)
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme"],
+    })
     return () => observer.disconnect()
   }, [])
 
-  return isDark
+  return particleColor
 }
 
 const ParticleDensityBar = ({
@@ -146,7 +170,7 @@ export const ToggleSparkles = () => {
 export const Sparkles = () => {
   const { isSparklesEnabled, particleDensity } = useSparkles()
   const isMobile = useIsMobile()
-  const isDark = useIsDarkTheme()
+  const particleColor = useSparklesColor()
   const maxParticles = isMobile ? MAX_PARTICLES_MOBILE : MAX_PARTICLES_DESKTOP
   const effectiveDensity = clampParticleCount(particleDensity, maxParticles)
 
@@ -164,7 +188,7 @@ export const Sparkles = () => {
           particleDensity={effectiveDensity}
           maxParticles={maxParticles}
           className="w-full h-full"
-          particleColor={isDark ? "#FFFFFF" : "#3b82f6"}
+          particleColor={particleColor}
         />
       </div>
     </Activity>

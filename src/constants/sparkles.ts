@@ -4,6 +4,12 @@ export const MAX_PARTICLES_MOBILE = 50;
 export const DEFAULT_PARTICLES = 50;
 export const MOBILE_BREAKPOINT_QUERY = "(max-width: 767px)";
 
+export const SPARKLES_COLOR_VAR = "--sparkles-color";
+export const SPARKLES_COLORS = {
+  dark: "#ffffff",
+  light: "#3b82f6",
+} as const;
+
 /**
  * Clamps a particle count to the inclusive range [MIN_PARTICLES, max].
  */
