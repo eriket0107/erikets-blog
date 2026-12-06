@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, fireEvent, act } from "@testing-library/react";
 import { ToggleSparkles, Sparkles } from ".";
+import { SPARKLES_COLORS, SPARKLES_COLOR_VAR } from "@/constants/sparkles";
 
 const mockToggleSparkles = vi.fn();
 const mockSetParticleDensity = vi.fn();
@@ -150,6 +151,7 @@ describe("Sparkles", () => {
     particleDensity = 50;
     document.documentElement.classList.remove("light", "dark");
     document.documentElement.classList.add("dark");
+    document.documentElement.style.removeProperty(SPARKLES_COLOR_VAR);
     setupMatchMedia(false);
   });
 
@@ -158,7 +160,7 @@ describe("Sparkles", () => {
     const { getAllByTestId, getByTestId } = render(<Sparkles />);
     const cores = getAllByTestId("sparkles-core");
     expect(cores).toHaveLength(1);
-    expect(cores[0]).toHaveAttribute("data-color", "#FFFFFF");
+    expect(cores[0]).toHaveAttribute("data-color", SPARKLES_COLORS.dark);
 
     const overlay = getByTestId("sparkles-overlay");
     expect(overlay).toHaveClass("fixed", "inset-0", "h-dvh", "w-full", "pointer-events-none");
@@ -169,7 +171,14 @@ describe("Sparkles", () => {
     document.documentElement.classList.add("light");
     isSparklesEnabled = true;
     const { getByTestId } = render(<Sparkles />);
-    expect(getByTestId("sparkles-core")).toHaveAttribute("data-color", "#3b82f6");
+    expect(getByTestId("sparkles-core")).toHaveAttribute("data-color", SPARKLES_COLORS.light);
+  });
+
+  it("should prefer --sparkles-color CSS variable when defined", () => {
+    document.documentElement.style.setProperty(SPARKLES_COLOR_VAR, "#60a5fa");
+    isSparklesEnabled = true;
+    const { getByTestId } = render(<Sparkles />);
+    expect(getByTestId("sparkles-core")).toHaveAttribute("data-color", "#60a5fa");
   });
 
   it("should cap particle density at 100 on desktop and allow 0", () => {
