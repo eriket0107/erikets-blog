@@ -1,97 +1,27 @@
 'use client'
 
-import { useSparkles } from "@/hooks/useSparkles"
-import { SparklesCore } from "../ui/sparkles"
-import { Activity, useEffect, useRef, useState } from "react"
+import { Activity } from "react"
 import { ZapIcon, ZapOffIcon } from "lucide-react"
 import { cn } from "@/utils"
-import {
-  MAX_PARTICLES_DESKTOP,
-  MAX_PARTICLES_MOBILE,
-  MIN_PARTICLES,
-  MOBILE_BREAKPOINT_QUERY,
-  SPARKLES_COLORS,
-  SPARKLES_COLOR_VAR,
-  clampParticleCount,
-} from "@/constants/sparkles"
-
+import { MIN_PARTICLES } from "@/constants/sparkles"
+import { SparklesCore } from "../ui/sparkles"
 import { Button } from "../ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    if (typeof window === "undefined") return
-
-    if (typeof window.matchMedia !== "function") {
-      const handleResize = () => setIsMobile(window.innerWidth < 768)
-      handleResize()
-      window.addEventListener("resize", handleResize)
-      return () => window.removeEventListener("resize", handleResize)
-    }
-
-    const mediaQuery = window.matchMedia(MOBILE_BREAKPOINT_QUERY)
-    const updateMatch = () => setIsMobile(mediaQuery.matches)
-    updateMatch()
-
-    mediaQuery.addEventListener("change", updateMatch)
-    return () => mediaQuery.removeEventListener("change", updateMatch)
-  }, [])
-
-  return isMobile
-}
-
-const resolveSparklesColor = (): string => {
-  if (typeof document === "undefined") {
-    return SPARKLES_COLORS.dark
-  }
-
-  const root = document.documentElement
-  const cssColor = getComputedStyle(root)
-    .getPropertyValue(SPARKLES_COLOR_VAR)
-    .trim()
-
-  if (cssColor) {
-    return cssColor
-  }
-
-  return root.classList.contains("dark")
-    ? SPARKLES_COLORS.dark
-    : SPARKLES_COLORS.light
-}
-
-const useSparklesColor = () => {
-  const [particleColor, setParticleColor] = useState<string>(SPARKLES_COLORS.dark)
-
-  useEffect(() => {
-    if (typeof document === "undefined") return
-
-    const root = document.documentElement
-    const updateColor = () => setParticleColor(resolveSparklesColor())
-    updateColor()
-
-    const observer = new MutationObserver(updateColor)
-    observer.observe(root, {
-      attributes: true,
-      attributeFilter: ["class", "data-theme"],
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  return particleColor
-}
+import { useSparklesOverlay, useToggleSparkles } from "./useSparklesControls"
 
 const ParticleDensityBar = ({
   value,
   max,
-  setValue,
+  onChange,
 }: {
   value: number;
   max: number;
-  setValue: (v: number) => void;
+  onChange: (value: number) => void;
 }) => (
-  <div className="z-50 bg-white dark:bg-neutral-900 rounded shadow-lg px-4 py-2 flex items-center gap-2 border border-neutral-200 dark:border-neutral-800" style={{ minWidth: 100 }}>
+  <div
+    className="z-50 bg-white dark:bg-neutral-900 rounded shadow-lg px-4 py-2 flex items-center gap-2 border border-neutral-200 dark:border-neutral-800"
+    style={{ minWidth: 100 }}
+  >
     <span className="text-xs text-neutral-500">Density</span>
     <input
       type="range"
@@ -99,7 +29,7 @@ const ParticleDensityBar = ({
       min={MIN_PARTICLES}
       max={max}
       value={value}
-      onChange={e => setValue(clampParticleCount(Number(e.target.value), max))}
+      onChange={e => onChange(Number(e.target.value))}
       className="mx-2 accent-blue-500"
       style={{ width: 120 }}
     />
@@ -110,26 +40,16 @@ const ParticleDensityBar = ({
 )
 
 export const ToggleSparkles = () => {
-  const { isSparklesEnabled, toggleSparkles, particleDensity, setParticleDensity } = useSparkles()
-  const isMobile = useIsMobile()
-  const maxParticles = isMobile ? MAX_PARTICLES_MOBILE : MAX_PARTICLES_DESKTOP
-  const effectiveDensity = clampParticleCount(particleDensity, maxParticles)
-  const [hovered, setHovered] = useState(false)
-  const hoverTimeout = useRef<NodeJS.Timeout | null>(null)
-
-  useEffect(() => {
-    return () => {
-      if (hoverTimeout.current) clearTimeout(hoverTimeout.current)
-    }
-  }, [])
-
-  const handleMouseEnter = () => {
-    hoverTimeout.current = setTimeout(() => setHovered(true), 2000)
-  }
-  const handleMouseLeave = () => {
-    if (hoverTimeout.current) clearTimeout(hoverTimeout.current)
-    setHovered(false)
-  }
+  const {
+    isSparklesEnabled,
+    toggleSparkles,
+    maxParticles,
+    effectiveDensity,
+    hovered,
+    handleMouseEnter,
+    handleMouseLeave,
+    handleDensityChange,
+  } = useToggleSparkles()
 
   return (
     <div
@@ -159,7 +79,7 @@ export const ToggleSparkles = () => {
           <ParticleDensityBar
             value={effectiveDensity}
             max={maxParticles}
-            setValue={setParticleDensity}
+            onChange={handleDensityChange}
           />
         </div>
       </Activity>
@@ -168,11 +88,12 @@ export const ToggleSparkles = () => {
 }
 
 export const Sparkles = () => {
-  const { isSparklesEnabled, particleDensity } = useSparkles()
-  const isMobile = useIsMobile()
-  const particleColor = useSparklesColor()
-  const maxParticles = isMobile ? MAX_PARTICLES_MOBILE : MAX_PARTICLES_DESKTOP
-  const effectiveDensity = clampParticleCount(particleDensity, maxParticles)
+  const {
+    isSparklesEnabled,
+    maxParticles,
+    effectiveDensity,
+    particleColor,
+  } = useSparklesOverlay()
 
   return (
     <Activity mode={isSparklesEnabled ? 'visible' : 'hidden'}>
