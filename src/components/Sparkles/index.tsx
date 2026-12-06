@@ -1,43 +1,55 @@
 'use client'
 
-import { useSparkles } from "@/hooks/useSparkles"
-import { SparklesCore } from "../ui/sparkles"
 import { Activity } from "react"
 import { ZapIcon, ZapOffIcon } from "lucide-react"
 import { cn } from "@/utils"
-
+import { MIN_PARTICLES } from "@/constants/sparkles"
+import { SparklesCore } from "../ui/sparkles"
 import { Button } from "../ui/button"
-
-import { useState, useRef } from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
+import { useSparklesOverlay, useToggleSparkles } from "./useSparklesControls"
 
-const ParticleDensityBar = ({ value, setValue }: { value: number; setValue: (v: number) => void }) => (
-  <div className="z-50 bg-white dark:bg-neutral-900 rounded shadow-lg px-4 py-2 flex items-center gap-2 border border-neutral-200 dark:border-neutral-800" style={{ minWidth: 100 }}>
+const ParticleDensityBar = ({
+  value,
+  max,
+  onChange,
+}: {
+  value: number;
+  max: number;
+  onChange: (value: number) => void;
+}) => (
+  <div
+    className="z-50 bg-white dark:bg-neutral-900 rounded shadow-lg px-4 py-2 flex items-center gap-2 border border-neutral-200 dark:border-neutral-800"
+    style={{ minWidth: 100 }}
+  >
     <span className="text-xs text-neutral-500">Density</span>
     <input
       type="range"
-      min={10}
-      max={200}
+      aria-label="Particle density"
+      min={MIN_PARTICLES}
+      max={max}
       value={value}
-      onChange={e => setValue(Number(e.target.value))}
+      onChange={e => onChange(Number(e.target.value))}
       className="mx-2 accent-blue-500"
       style={{ width: 120 }}
     />
+    <span className="text-xs tabular-nums text-neutral-500 min-w-[2ch] text-right">
+      {value}
+    </span>
   </div>
 )
 
 export const ToggleSparkles = () => {
-  const { isSparklesEnabled, toggleSparkles, particleDensity, setParticleDensity } = useSparkles()
-  const [hovered, setHovered] = useState(false)
-  const hoverTimeout = useRef<NodeJS.Timeout | null>(null)
-
-  const handleMouseEnter = () => {
-    hoverTimeout.current = setTimeout(() => setHovered(true), 2000)
-  }
-  const handleMouseLeave = () => {
-    if (hoverTimeout.current) clearTimeout(hoverTimeout.current)
-    setHovered(false)
-  }
+  const {
+    isSparklesEnabled,
+    toggleSparkles,
+    maxParticles,
+    effectiveDensity,
+    hovered,
+    handleMouseEnter,
+    handleMouseLeave,
+    handleDensityChange,
+  } = useToggleSparkles()
 
   return (
     <div
@@ -64,7 +76,11 @@ export const ToggleSparkles = () => {
       </Tooltip>
       <Activity mode={hovered ? 'visible' : 'hidden'}>
         <div className="absolute right-0 -top-10 mt-2">
-          <ParticleDensityBar value={particleDensity} setValue={setParticleDensity} />
+          <ParticleDensityBar
+            value={effectiveDensity}
+            max={maxParticles}
+            onChange={handleDensityChange}
+          />
         </div>
       </Activity>
     </div>
@@ -72,30 +88,28 @@ export const ToggleSparkles = () => {
 }
 
 export const Sparkles = () => {
-  const { isSparklesEnabled, particleDensity } = useSparkles()
+  const {
+    isSparklesEnabled,
+    maxParticles,
+    effectiveDensity,
+    particleColor,
+  } = useSparklesOverlay()
+
   return (
     <Activity mode={isSparklesEnabled ? 'visible' : 'hidden'}>
-      <div className="w-full absolute inset-0 h-screen invisible! dark:visible! ">
+      <div
+        data-testid="sparkles-overlay"
+        className="pointer-events-none fixed inset-0 z-0 h-dvh w-full"
+      >
         <SparklesCore
-          id="tsparticlesfullpage-dark"
+          id="tsparticlesfullpage"
           background="transparent"
           minSize={0.6}
           maxSize={1.4}
-          particleDensity={particleDensity}
+          particleDensity={effectiveDensity}
+          maxParticles={maxParticles}
           className="w-full h-full"
-          particleColor="#FFFFFF"
-        />
-      </div>
-
-      <div className="w-full absolute inset-0 h-screen visible! dark:invisible!">
-        <SparklesCore
-          id="tsparticlesfullpage-light"
-          background="transparent"
-          minSize={0.6}
-          maxSize={1.4}
-          particleDensity={particleDensity}
-          className="w-full h-full"
-          particleColor="#3b82f6"
+          particleColor={particleColor}
         />
       </div>
     </Activity>
