@@ -9,11 +9,11 @@ interface CodeSnippetProps {
 
 const CodeSnippet = ({ children, lang = "js", ...props }: CodeSnippetProps) => {
   return (
-    <div className="">
+    <div className="w-full max-w-full min-w-0">
       <Code
         theme="dracula"
         lang={lang}
-        className="code-block mborder max-w-full overflow-x-auto border-slate-700 text-sm sm:w-[300px]"
+        className="code-block max-w-full overflow-x-auto border border-slate-700 text-sm sm:w-[300px]"
         {...props}
       >
         {children}

@@ -38,7 +38,8 @@ export const VirtualizedPostFeed = ({
         direction="col"
         align="center"
         justify="center"
-        className={cn("min-h-100 p-4", className)}
+        height="auto"
+        className={cn("min-h-100 min-w-0 p-4", className)}
         role="feed"
         aria-label="No blog posts found"
       >
@@ -71,7 +72,10 @@ export const VirtualizedPostFeed = ({
   return (
     <div
       ref={parentRef}
-      className={cn("animate-fade-in-slow w-full overflow-auto", className)}
+      className={cn(
+        "animate-fade-in-slow w-full min-w-0 overflow-auto",
+        className,
+      )}
       role="feed"
       aria-label="Blog posts"
       aria-busy="false"
@@ -98,7 +102,10 @@ export const VirtualizedPostFeed = ({
                 transform: `translateY(${virtualItem.start}px)`,
               }}
             >
-              <Box className="px-4 pb-4 md:mx-auto md:max-w-175 md:px-0">
+              <Box
+                height="auto"
+                className="min-w-0 px-4 pb-4 md:mx-auto md:max-w-175 md:px-0"
+              >
                 <PostCard
                   post={post}
                   ariaPosinset={virtualItem.index + 1}

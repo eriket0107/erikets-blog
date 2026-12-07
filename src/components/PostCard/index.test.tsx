@@ -151,4 +151,12 @@ describe("PostCard", () => {
     expect(getByText("react")).toBeInTheDocument();
     expect(getByText("typescript")).toBeInTheDocument();
   });
+
+  it("should use fluid wrapping description width instead of fixed 300px width", () => {
+    const { getByText } = renderComponent(mockPost);
+    const description = getByText(mockPost.description);
+
+    expect(description).toHaveClass("w-full", "min-w-0");
+    expect(description).not.toHaveClass("w-[300px]");
+  });
 });

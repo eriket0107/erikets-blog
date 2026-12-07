@@ -25,7 +25,7 @@ export const BlogPage = async ({
       <ScrollProgress />
       <Typography.H2
         id="intro-blog"
-        className="animate-fade-in-fast max-w-175 pt-10 text-left text-accent-foreground"
+        className="animate-fade-in-fast w-full max-w-175 min-w-0 pt-10 text-left text-accent-foreground"
       >
         {t("title")}
       </Typography.H2>
@@ -35,7 +35,7 @@ export const BlogPage = async ({
       </Activity>
 
       <Activity mode={!!initialQuery.length ? "visible" : "hidden"}>
-        <Typography.Small className="mb-4 text-center text-muted-foreground">
+        <Typography.Small className="mb-4 min-w-0 text-center wrap-break-word text-muted-foreground">
           {posts.data.length}{" "}
           {posts.data.length === 1 ? "result found" : "results found"} | "
           {initialQuery}"

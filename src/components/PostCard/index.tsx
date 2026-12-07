@@ -35,16 +35,16 @@ export const PostCard = ({
       direction="col"
       gap="4"
       height="auto"
-      className="m-0 snap-center md:mx-auto"
+      className="m-0 min-w-0 snap-center md:mx-auto"
       aria-posinset={ariaPosinset}
       aria-setsize={ariaSetsize}
     >
       <Link
         href={`/post/${id}`}
-        className="group block rounded-sm transition-all transition-discrete focus:outline-2 focus:outline-offset-2 focus:outline-accent md:hover:scale-99 md:hover:opacity-85 md:hover:shadow-md/5 md:hover:shadow-accent-foreground"
+        className="group block w-full min-w-0 rounded-sm transition-all transition-discrete focus:outline-2 focus:outline-offset-2 focus:outline-accent md:hover:scale-99 md:hover:opacity-85 md:hover:shadow-md/5 md:hover:shadow-accent-foreground"
         aria-label={`Read full post: ${title}`}
       >
-        <Box className="flex-col rounded-sm md:flex-row">
+        <Box height="auto" className="min-w-0 flex-col rounded-sm md:flex-row">
           {hasImage && (
             <Box
               height={"216px"}
@@ -60,20 +60,26 @@ export const PostCard = ({
           )}
           <Box
             direction="col"
-            className="group mt-1 h-[216px] w-full items-center transition-all md:mt-0 md:max-w-[700px] md:min-w-[700px] md:items-start md:p-4"
+            height="auto"
+            className="group mt-1 min-h-[216px] w-full min-w-0 items-center transition-all md:mt-0 md:max-w-[700px] md:items-start md:p-4"
             gap="2"
           >
-            <Typography.H3 className="mr-auto text-primary group-hover:underline md:mr-0">
+            <Typography.H3 className="mr-auto min-w-0 wrap-break-word text-primary group-hover:underline md:mr-0">
               {title}
             </Typography.H3>
-            <Box gap="2" height="auto">
+            <Box gap="2" height="auto" className="flex-wrap">
               {tags?.map((tag) => (
                 <Tag key={tag}>{truncateString(tag, MAX_TAG_LENGTH)}</Tag>
               ))}
             </Box>
 
-            <Box direction="col" justify="between">
-              <Typography.P className="w-[300px] overflow-hidden overflow-ellipsis text-primary md:w-full">
+            <Box
+              direction="col"
+              height="auto"
+              justify="between"
+              className="min-w-0"
+            >
+              <Typography.P className="w-full min-w-0 wrap-break-word text-primary">
                 {truncatedDescription}
               </Typography.P>
               <time dateTime={date} className="text-muted-foreground underline">
