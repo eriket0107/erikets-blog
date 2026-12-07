@@ -62,22 +62,29 @@ const TypographyH4 = ({ children, className, ...rest }: TypographyProps) => {
   );
 };
 
-const TypographyP = ({ children, className, spacingTop = true, ...rest }: TypographyProps & { spacingTop?: boolean }) => {
+const TypographyP = ({
+  children,
+  className,
+  spacingTop = true,
+  ...rest
+}: TypographyProps & { spacingTop?: boolean }) => {
   return (
     <p
-      className={cn("leading-7",
-        spacingTop && '[&:not(:first-child)]:mt-6',
-        className)}
+      className={cn(
+        "leading-7",
+        spacingTop && "[&:not(:first-child)]:mt-6",
+        className,
+      )}
       {...rest}
     >
       {children}
-    </p >
+    </p>
   );
 };
 
 const TypographyLead = ({ children, className, ...rest }: TypographyProps) => {
   return (
-    <p className={cn("text-muted-foreground text-xl", className)} {...rest}>
+    <p className={cn("text-xl text-muted-foreground", className)} {...rest}>
       {children}
     </p>
   );

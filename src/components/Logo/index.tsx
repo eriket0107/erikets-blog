@@ -30,13 +30,13 @@ export const Logo = memo(() => {
         aria-labelledby="Logo button"
       >
         <Typography.H1
-          className={`text-primary hidden flex-1 gap-4 pb-0 md:flex`}
+          className={`hidden flex-1 gap-4 pb-0 text-primary md:flex`}
           data-testid="desktop-title"
         >
           coffee & vanilla code <Emojis.Coffee />
         </Typography.H1>
         <Typography.H1
-          className={`text-primary text-3xl flex min-w-2xs flex-1 gap-4 pb-0 text-left md:hidden md:w-full`}
+          className={`flex min-w-2xs flex-1 gap-4 pb-0 text-left text-3xl text-primary md:hidden md:w-full`}
           data-testid="mobile-title"
         >
           coffee & <br /> vanilla code

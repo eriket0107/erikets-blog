@@ -38,10 +38,7 @@ describe("PageWrapper component", () => {
       </NextIntlClientProvider>,
     );
     const wrapper = container.querySelector('div[class*="mb-auto"]');
-    expect(wrapper).toHaveClass(
-      "mb-auto",
-      "pb-20",
-    );
+    expect(wrapper).toHaveClass("mb-auto", "pb-20");
   });
 
   it("should omit bottom footer padding when hasFooter is false", () => {

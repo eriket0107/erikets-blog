@@ -14,21 +14,21 @@ const NotFoundPage = () => {
         direction="col"
         justify="center"
         align="center"
-        className="m-auto relative"
+        className="relative m-auto"
         gap="8"
       >
         <Spotlight xOffset={100} translateY={100} />
-        <Box direction="row" justify="center" align="center" gap="8" >
+        <Box direction="row" justify="center" align="center" gap="8">
           <RouteOff size={90} className="text-accent-foreground" />
 
-          <Typography.H1 className="text-accent-foreground flex items-center gap-4 text-8xl">
+          <Typography.H1 className="flex items-center gap-4 text-8xl text-accent-foreground">
             404
           </Typography.H1>
         </Box>
 
         <Link
           href={"/"}
-          className="text-accent-foreground hover:border-muted-foreground flex items-center gap-0.5 border-b border-transparent hover:opacity-70"
+          className="flex items-center gap-0.5 border-b border-transparent text-accent-foreground hover:border-muted-foreground hover:opacity-70"
         >
           {t("goBackBtn")}
           <ArrowRight size={16} />

@@ -50,7 +50,7 @@ export default function LocaleSwitcherSelect({
   return (
     <label
       className={cn(
-        "text-foreground relative flex min-h-4 w-fit min-w-4 cursor-pointer items-center justify-between gap-10 border-b border-transparent",
+        "relative flex min-h-4 w-fit min-w-4 cursor-pointer items-center justify-between gap-10 border-b border-transparent text-foreground",
         isPending && "transition-opacity [&:disabled]:opacity-30",
       )}
     >

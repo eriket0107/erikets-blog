@@ -20,10 +20,10 @@ describe("Theme Button Nav", () => {
   it("should render and handle click", () => {
     const { getByTestId } = render(<ThemeButton.Nav />);
     const themeButton = getByTestId("theme-btn-nav");
-    
+
     expect(themeButton).toBeInTheDocument();
     expect(themeButton.tagName).toBe("BUTTON");
-    
+
     fireEvent.click(themeButton);
     expect(mockHandleThemeChange).toHaveBeenCalledTimes(1);
   });
@@ -37,10 +37,10 @@ describe("Theme Button Menu", () => {
   it("should render and handle click", () => {
     const { getByTestId } = render(<ThemeButton.Menu />);
     const themeButton = getByTestId("theme-btn-menu");
-    
+
     expect(themeButton).toBeInTheDocument();
     expect(themeButton.tagName).toBe("BUTTON");
-    
+
     fireEvent.click(themeButton);
     expect(mockHandleThemeChange).toHaveBeenCalledTimes(1);
   });

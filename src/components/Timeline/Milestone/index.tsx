@@ -19,13 +19,11 @@ export const Milestone = ({
     <>
       <AnimatePresence>
         {active ? (
-          <div className="fixed inset-0 grid place-items-center z-100 p-4">
-
-
+          <div className="fixed inset-0 z-100 grid place-items-center p-4">
             <motion.div
               layoutId={`card-${milestone.title}-${id}`}
               ref={refModal}
-              className="relative w-full h-full md:h-fit flex flex-col bg-background border rounded-xl shadow-2xl overflow-y-auto scrollbar- scrollbar-track-transparent scrollbar-thumb-primary/40 hover:scrollbar-thumb-primary/60"
+              className="scrollbar- relative flex h-full w-full scrollbar-thumb-primary/40 scrollbar-track-transparent flex-col overflow-y-auto rounded-xl border bg-background shadow-2xl hover:scrollbar-thumb-primary/60 md:h-fit"
             >
               <motion.button
                 key={`button-${milestone.title}-${id}`}
@@ -33,23 +31,23 @@ export const Milestone = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.05 } }}
-                className="flex absolute top-4 right-4 items-center justify-center bg-background rounded-full h-8 w-8 shadow-lg z-101"
+                className="absolute top-4 right-4 z-101 flex h-8 w-8 items-center justify-center rounded-full bg-background shadow-lg"
                 onClick={() => setActive(false)}
               >
                 <X />
               </motion.button>
               <div className="p-6 md:p-6">
-                <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-6">
+                <div className="mb-6 flex flex-col items-start justify-between gap-4 md:flex-row">
                   <div className="flex-1">
                     <motion.h3
                       layoutId={`title-${milestone.title}-${id}`}
-                      className="text-2xl font-bold mb-2"
+                      className="mb-2 text-2xl font-bold"
                     >
                       {milestone.title}
                     </motion.h3>
                     <motion.p
                       layoutId={`company-${milestone.company}-${id}`}
-                      className="text-lg text-muted-foreground mb-2"
+                      className="mb-2 text-lg text-muted-foreground"
                     >
                       {milestone.company}
                     </motion.p>
@@ -58,7 +56,8 @@ export const Milestone = ({
                       className="text-sm text-muted-foreground"
                     >
                       {getMonthAndYear(milestone.startDate)}
-                      {milestone?.endDate && " - " + getMonthAndYear(milestone?.endDate)}
+                      {milestone?.endDate &&
+                        " - " + getMonthAndYear(milestone?.endDate)}
                     </motion.p>
                   </div>
                 </div>
@@ -93,31 +92,32 @@ export const Milestone = ({
         >
           <div className="mr-4 flex flex-col items-center justify-center pl-1">
             <div
-              className={`bg-primary flex h-4 w-4 items-center justify-center rounded-full transition-transform duration-500 ${inView ? "scale-100" : "scale-0"}`}
+              className={`flex h-4 w-4 items-center justify-center rounded-full bg-primary transition-transform duration-500 ${inView ? "scale-100" : "scale-0"}`}
             >
-              <div className="bg-secondary h-1 w-1 rounded-full" />
+              <div className="h-1 w-1 rounded-full bg-secondary" />
             </div>
             {!isLast && (
               <div
-                className={`w-1 flex-1 bg-border transition-transform duration-1000 origin-top ${inView ? "scale-y-100" : "scale-y-0"}`}
+                className={`w-1 flex-1 origin-top bg-border transition-transform duration-1000 ${inView ? "scale-y-100" : "scale-y-0"}`}
               />
             )}
           </div>
 
           <div
             onClick={() => setActive(true)}
-            className={`w-full border rounded-lg p-4 transition-all duration-300 hover:shadow-lg hover:scale-99 cursor-pointer ${inView ? "translate-x-0 opacity-100" : "-translate-x-5 opacity-0"}`}
+            className={`w-full cursor-pointer rounded-lg border p-4 transition-all duration-300 hover:scale-99 hover:shadow-lg ${inView ? "translate-x-0 opacity-100" : "-translate-x-5 opacity-0"}`}
           >
             <motion.p
               layoutId={`dates-${milestone.title}-${id}`}
-              className="text-sm text-muted-foreground mb-2"
+              className="mb-2 text-sm text-muted-foreground"
             >
               {getMonthAndYear(milestone.startDate)}
-              {milestone?.endDate && " - " + getMonthAndYear(milestone?.endDate)}
+              {milestone?.endDate &&
+                " - " + getMonthAndYear(milestone?.endDate)}
             </motion.p>
             <motion.h4
               layoutId={`title-${milestone.title}-${id}`}
-              className="text-lg font-bold mb-1"
+              className="mb-1 text-lg font-bold"
             >
               {milestone.title}
             </motion.h4>
@@ -133,5 +133,3 @@ export const Milestone = ({
     </>
   );
 };
-
-

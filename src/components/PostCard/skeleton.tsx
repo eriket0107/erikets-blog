@@ -39,7 +39,7 @@ export const PostCardSkeleton = ({
                   <Skeleton
                     key={index}
                     className={
-                      "bg-accent h-[24px] w-[60px] rounded-md p-1 text-center text-xs font-semibold"
+                      "h-[24px] w-[60px] rounded-md bg-accent p-1 text-center text-xs font-semibold"
                     }
                   />
                 ))}

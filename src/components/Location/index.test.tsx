@@ -10,7 +10,7 @@ vi.mock("next-intl/server", () => ({
         location: "Braga, Portugal",
       };
       return translations[key] || key;
-    })
+    }),
   ),
 }));
 

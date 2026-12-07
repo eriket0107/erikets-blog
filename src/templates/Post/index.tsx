@@ -33,7 +33,7 @@ export const Post = async ({
         <Box as="header" direction="col" justify="center" align="center">
           <Typography.H2
             id="post-title"
-            className="text-primary w-full pb-0 text-center text-4xl text-wrap md:max-w-[700px]"
+            className="w-full pb-0 text-center text-4xl text-wrap text-primary md:max-w-[700px]"
             tabIndex={-1}
           >
             {post?.title}
@@ -74,7 +74,7 @@ export const Post = async ({
           </Typography.Muted>
 
           <Typography.P
-            className="text-primary text-base"
+            className="text-base text-primary"
             role="text"
             aria-label="Post description"
           >
@@ -86,7 +86,7 @@ export const Post = async ({
             ))}
           </Box>
           <div
-            className="bg-border my-4 h-px w-full"
+            className="my-4 h-px w-full bg-border"
             role="separator"
             aria-hidden="true"
           />
