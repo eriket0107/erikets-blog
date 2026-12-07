@@ -1,4 +1,5 @@
 import { ILink } from "@/interfaces/link";
+import { SOCIAL_PROFILES } from "@/constants/socialProfiles";
 import {
   BookUser,
   Home,
@@ -45,15 +46,12 @@ export const getRoutesConfig = (t: (key: routesConfigKeyType) => string) =>
     // },
   ] satisfies ILink[];
 
-export const socialLinks: ILink[] = [
-  {
-    icon: githubIcon,
-    title: "Github",
-    href: "https://github.com/eriket0107",
-  },
-  {
-    icon: linkedinIcon,
-    title: "LinkedIn",
-    href: "https://www.linkedin.com/in/oliveira-erik/",
-  },
-] satisfies ILink[];
+const SOCIAL_ICONS: Record<string, React.ReactNode> = {
+  Github: githubIcon,
+  LinkedIn: linkedinIcon,
+};
+
+export const socialLinks: ILink[] = SOCIAL_PROFILES.map((profile) => ({
+  ...profile,
+  icon: SOCIAL_ICONS[profile.title],
+})) satisfies ILink[];
