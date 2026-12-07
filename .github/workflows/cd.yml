@@ -29,6 +29,13 @@ jobs:
     name: Deploy to Vercel
     needs: ci
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
+    environment:
+      name: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/master') || inputs.environment == 'production') && 'production' || 'preview' }}
+      url: ${{ steps.vercel_deploy.outputs.url }}
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -94,11 +101,34 @@ jobs:
           fi
 
       - name: Deploy Project Artifacts to Vercel
+        id: vercel_deploy
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           if [ "$TARGET_ENV" = "production" ]; then
-            vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+            DEPLOY_URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN" | tail -n 1 | tr -d '\r')
           else
-            vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+            DEPLOY_URL=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN" | tail -n 1 | tr -d '\r')
+          fi
+          echo "Deployed ($TARGET_ENV): $DEPLOY_URL"
+          echo "url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+          echo "DEPLOY_URL=$DEPLOY_URL" >> "$GITHUB_ENV"
+          {
+            echo "### Vercel Deployment ($TARGET_ENV)"
+            echo "- **URL:** $DEPLOY_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment Preview URL on PR
+        if: github.event_name == 'pull_request' && env.DEPLOY_URL != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          MARKER="<!-- vercel-preview-url -->"
+          BODY=$(printf "%s\n### Vercel Preview Deployment\n\n- **Preview URL:** %s\n- **Commit:** \`%s\`" "$MARKER" "$DEPLOY_URL" "${{ github.event.pull_request.head.sha }}")
+          COMMENT_ID=$(gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" --paginate --jq ".[] | select(.body | contains(\"${MARKER}\")) | .id" | head -n 1)
+          if [ -n "$COMMENT_ID" ]; then
+            gh api --method PATCH "repos/${{ github.repository }}/issues/comments/${COMMENT_ID}" -f body="$BODY" >/dev/null
+          else
+            gh api --method POST "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" -f body="$BODY" >/dev/null
           fi
