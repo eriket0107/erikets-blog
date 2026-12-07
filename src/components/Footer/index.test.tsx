@@ -88,6 +88,7 @@ describe("Footer", () => {
   it("should render footer with correct semantic structure", () => {
     const footer = screen.getByTestId("footer");
     expect(footer.tagName).toBe("FOOTER");
+    expect(footer).toHaveClass("fixed", "bottom-0", "z-50");
   });
 
   it("should contain author information", () => {
