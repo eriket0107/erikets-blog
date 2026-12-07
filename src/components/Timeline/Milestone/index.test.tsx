@@ -180,7 +180,7 @@ describe("Milestone", () => {
 
   it("should render description in modal when active", () => {
     mockUseTimeline.mockReturnValue({
-      ...mockUseTimeline,
+      ...mockUseTimelineReturn,
       active: true,
     });
 
