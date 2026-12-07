@@ -8,6 +8,7 @@ import { Ellipsis } from "lucide-react";
 import { getPostData } from "@/lib/posts";
 import { MDXContent } from "@/components/MDXContent";
 import ArticleImage from "@/components/ArticleImage";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { Tag } from "@/components/Tag";
 
 export const Post = async ({
@@ -22,15 +23,22 @@ export const Post = async ({
 
   return (
     <PageWrapper>
+      <ScrollProgress />
       <article
         role="article"
         aria-labelledby="post-title"
-        className="align-center flex flex-col justify-center"
+        className="flex w-full min-w-0 flex-col items-center justify-center"
       >
-        <Box as="nav" aria-label="Post navigation">
+        <Box as="nav" height="auto" aria-label="Post navigation">
           <BackButton />
         </Box>
-        <Box as="header" direction="col" justify="center" align="center">
+        <Box
+          as="header"
+          direction="col"
+          justify="center"
+          align="center"
+          height="auto"
+        >
           <Typography.H2
             id="post-title"
             className="w-full pb-0 text-center text-4xl text-wrap text-primary md:max-w-[700px]"
@@ -58,11 +66,12 @@ export const Post = async ({
 
         <Box
           as="section"
-          className="pt-4"
+          className="min-w-0 pt-4"
           direction="col"
           gap="2"
           justify="center"
           align="center"
+          height="auto"
           aria-labelledby="post-content"
         >
           <Typography.Muted
@@ -80,7 +89,7 @@ export const Post = async ({
           >
             {post?.description}
           </Typography.P>
-          <Box gap="2" height="auto">
+          <Box gap="2" height="auto" className="flex-wrap justify-center">
             {post.tags?.map((tag) => (
               <Tag key={tag}>{tag}</Tag>
             ))}
@@ -91,7 +100,7 @@ export const Post = async ({
             aria-hidden="true"
           />
 
-          <div className="w-full max-w-4xl">
+          <div className="w-full max-w-4xl min-w-0">
             <MDXContent content={postData.content || ""} />
           </div>
         </Box>

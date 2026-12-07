@@ -53,14 +53,14 @@ const COMPONENT_MAP = {
     <li className="text-primary">{children}</li>
   ),
   code: ({ children }: { children: ReactNode }) => (
-    <code className="text-muted-foregroun mb-4 max-w-[300px] rounded bg-slate-100 px-2 py-1 font-mono text-sm dark:bg-gray-800">
+    <code className="mb-4 rounded bg-slate-100 px-2 py-1 font-mono text-sm wrap-break-word text-muted-foreground dark:bg-gray-800">
       {children}
     </code>
   ),
   pre: ({ children }: { children: ReactNode }) => (
-    <div className="relative">
+    <div className="relative w-full max-w-full min-w-0">
       <CopyButton clipboard={children} />
-      <pre className="mb-4 flex overflow-scroll rounded-lg border-1 bg-slate-100 p-4 text-foreground dark:bg-gray-800">
+      <pre className="mb-4 max-w-full overflow-x-auto rounded-lg border bg-slate-100 p-4 pr-12 text-foreground dark:bg-gray-800">
         {children}
       </pre>
     </div>
