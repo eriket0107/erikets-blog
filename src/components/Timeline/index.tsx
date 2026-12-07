@@ -16,9 +16,9 @@ export const Timeline = () => {
 
       {SORTED_MILESTONES.map((milestone, index) => (
         <Milestone
-          key={milestone.company}
+          key={milestone.id}
           milestone={milestone}
-          isLast={index === Expertise().length - 1}
+          isLast={index === SORTED_MILESTONES.length - 1}
         />
       ))}
     </Box>

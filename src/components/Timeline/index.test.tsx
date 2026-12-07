@@ -128,4 +128,37 @@ describe("Timeline", () => {
     expect(timelineContainer).toBeInTheDocument();
     expect(timelineContainer?.children.length).toBe(1); // Only progress bar
   });
+
+  it("should render milestones sharing the same company without duplicate React key errors", () => {
+    const consoleErrorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    mockExpertise.mockReturnValue([
+      {
+        id: 2,
+        title: "Software Engineer",
+        startDate: "2023-11-01",
+        endDate: "2026-10-06",
+        description: "Mid-level role",
+        company: "Multiplan Empreendimentos S.A, RJ",
+      },
+      {
+        id: 3,
+        title: "Junior Software Engineer",
+        startDate: "2022-02-01",
+        endDate: "2023-11-01",
+        description: "Junior role",
+        company: "Multiplan Empreendimentos S.A, RJ",
+      },
+    ]);
+
+    render(<Timeline />);
+
+    expect(screen.getByText("Software Engineer")).toBeInTheDocument();
+    expect(screen.getByText("Junior Software Engineer")).toBeInTheDocument();
+    expect(consoleErrorSpy).not.toHaveBeenCalled();
+
+    consoleErrorSpy.mockRestore();
+  });
 });
