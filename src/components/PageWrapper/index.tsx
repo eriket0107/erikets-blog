@@ -24,6 +24,7 @@ export const PageWrapper = ({
       <div
         className={cn(
           "mb-auto flex min-h-dvh w-full flex-col items-center justify-start gap-4 p-4 pt-32 md:mx-auto md:w-240 md:pt-24",
+          hasFooter && "pb-20",
           className,
         )}
       >
