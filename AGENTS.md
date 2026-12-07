@@ -153,7 +153,7 @@ See `.env.example`:
 - **Branch Protection:** Never commit or push directly to `master`, `main`, or `develop`. Always branch (`feat/...`, `fix/...`, `refactor/...`, `docs/...`, `chore/...`).
 - **Commit Convention:** Follow Conventional Commits v1.0.0 (`<type>(<scope>): <description>`).
 - **Pre-commit Hook:** `.husky/pre-commit` executes `pnpm test` and `pnpm lint`.
-- **CI/CD Pipeline:** `.github/workflows/ci.yml` runs `format:check` (when configured), `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` on pushes (`master`, `main`, `develop`) and all pull requests, then invokes `.github/workflows/cd.yml` to deploy to Vercel (`preview` on PRs, `production` on `master`).
+- **CI/CD Pipeline:** `.github/workflows/ci.yml` runs `format:check` (when configured), `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` on every push (and via `workflow_call`), while `.github/workflows/cd.yml` runs `ci.yml` first before deploying to Vercel (`preview` on PRs, `production` on `master`).
 - **PR Format:** Use `.github/PULL_REQUEST_TEMPLATE.md` (`Changelog`, `Notes to reviewer`, `How to test`, `Test Cases`).
 
 ---
