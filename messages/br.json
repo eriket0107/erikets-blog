@@ -13,12 +13,20 @@
     "role": "Engenheiro de Software.",
     "introduction": "<years></years>+ anos de experiência na construção de sistemas de alta escala na Europa e no Brasil para empresas como Critical TechWorks (CTW), Multiplan e PepsiCo.",
     "curiosity": "(e como você pode perceber, também um viciado em café).",
-    "professional_summary": "Atualmente baseado em Portugal na Critical TechWorks (CTW), desenvolvendo plataformas cloud-native e aplicações para 23 mercados europeus com Angular, Python, AWS Lambdas e DynamoDB. Anteriormente, escalei um MVP para mais de 30 mil usuários em 30 dias, gerenciei ambientes de produção com mais de 100 mil DAU e impulsionei um aumento de 200% na aquisição de usuários — unindo sólida expertise em System Design com ownership de ponta a ponta.",
+    "professional_summary": "Atualmente na Critical TechWorks (CTW), desenvolvo plataformas cloud-native e aplicações para 23 mercados europeus com Angular, Python, AWS Lambdas e DynamoDB. Anteriormente, escalei um MVP para mais de 30 mil usuários em 30 dias, gerenciei ambientes de produção com mais de 100 mil DAU e impulsionei um aumento de 200% na aquisição de usuários.",
     "personal_space": "Este é o meu espaço. Fique à vontade para trazer ideias e conversas; fico feliz se algo aqui se provar útil para você ou se pudermos construir algo novo juntos.",
     "social_invitation": "Fique à vontade para entrar em contato comigo nas minhas redes sociais!",
     "now": "Momento atual",
     "career": "Carreira",
-    "technologies": "Tecnologias"
+    "technologies": "Tecnologias",
+    "ask_ai_title": "Pergunte a uma IA sobre mim",
+    "ask_ai_description": "Escolha uma IA abaixo, copie o prompt ou abra meu perfil completo para colar em qualquer assistente.",
+    "ask_chatgpt": "Perguntar ao ChatGPT",
+    "ask_claude": "Perguntar ao Claude",
+    "view_llms_txt": "Copie para qualquer IA",
+    "copy_ai_prompt_short": "Copiar prompt",
+    "copied_ai_prompt": "Copiado!",
+    "ai_prompt_text": "Leia o perfil de Erik Oliveira em {llmsUrl} e faça um resumo da trajetória dele como Engenheiro de Software, stack principal e principais resultados. Pergunte se quero explorar arquitetura, stack ou aderência a uma vaga."
   },
   "stack": {
     "category": {
