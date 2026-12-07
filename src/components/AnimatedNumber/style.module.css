@@ -1,5 +1,5 @@
 @property --value {
-  syntax: '<integer>';
+  syntax: "<integer>";
   initial-value: 0;
   inherits: false;
 }

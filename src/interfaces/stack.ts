@@ -34,8 +34,4 @@ export type IStack = {
 };
 
 export type IStackCategory =
-  | "Programming Languages"
-  | "Frameworks"
-  | "Databases"
-  | "Tools"
-  | "AI Tooling";
+  "Programming Languages" | "Frameworks" | "Databases" | "Tools" | "AI Tooling";

@@ -48,7 +48,7 @@ describe("QuickConfigFull", () => {
     const { container } = render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <QuickConfigFull />
-      </NextIntlClientProvider>
+      </NextIntlClientProvider>,
     );
     expect(container).toBeInTheDocument();
   });
@@ -57,7 +57,7 @@ describe("QuickConfigFull", () => {
     const { container } = render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <QuickConfigFull />
-      </NextIntlClientProvider>
+      </NextIntlClientProvider>,
     );
     const flexContainer = container.querySelector(".flex.gap-5");
     expect(flexContainer).toBeInTheDocument();
@@ -67,13 +67,12 @@ describe("QuickConfigFull", () => {
     const { container } = render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <QuickConfigFull />
-      </NextIntlClientProvider>
+      </NextIntlClientProvider>,
     );
     const buttons = container.querySelectorAll("button");
     expect(buttons.length).toBeGreaterThan(0);
   });
 });
-
 
 vi.mock("../ThemeButton", () => ({
   ThemeButton: { Nav: () => <button>Theme</button> },
@@ -86,13 +85,12 @@ vi.mock("../Sparkles", () => ({
   ToggleSparkles: () => <button>Sparkles</button>,
 }));
 
-
 describe("QuickConfigMini", () => {
   it("should render the config button", () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <QuickConfigMini />
-      </NextIntlClientProvider>
+      </NextIntlClientProvider>,
     );
     expect(screen.getByRole("button")).toBeInTheDocument();
   });
@@ -101,7 +99,7 @@ describe("QuickConfigMini", () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <QuickConfigMini />
-      </NextIntlClientProvider>
+      </NextIntlClientProvider>,
     );
     const button = screen.getByRole("button");
     fireEvent.click(button);
@@ -114,7 +112,7 @@ describe("QuickConfigMini", () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <QuickConfigMini />
-      </NextIntlClientProvider>
+      </NextIntlClientProvider>,
     );
     const button = screen.getByRole("button");
     fireEvent.click(button);

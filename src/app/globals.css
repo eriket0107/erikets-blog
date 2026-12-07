@@ -49,14 +49,14 @@
   --radius-xl: calc(var(--radius) + 4px);
   --animate-shine: shine var(--duration) infinite linear;
   @keyframes shine {
-  0% {
-    background-position: 0% 0%;
+    0% {
+      background-position: 0% 0%;
     }
-  50% {
-    background-position: 100% 100%;
+    50% {
+      background-position: 100% 100%;
     }
-  to {
-    background-position: 0% 0%;
+    to {
+      background-position: 0% 0%;
     }
   }
 }
@@ -67,10 +67,9 @@ html {
   }
 }
 
-
-
 body {
-  font-family: var(--font-roboto), var(--font-roboto-mono), Arial, Helvetica, sans-serif;
+  font-family:
+    var(--font-roboto), var(--font-roboto-mono), Arial, Helvetica, sans-serif;
 }
 
 :root {
@@ -155,8 +154,13 @@ body {
   }
 
   .dark body {
-    background: linear-gradient(45deg, rgba(16, 24, 40, 1), 90%, rgba(21, 75, 150, 1) 110%)
-   }
+    background: linear-gradient(
+      45deg,
+      rgba(16, 24, 40, 1),
+      90%,
+      rgba(21, 75, 150, 1) 110%
+    );
+  }
 }
 
 .screen-layout {
@@ -166,7 +170,11 @@ body {
 }
 
 .bg-blur {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.75) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.75) 100%
+  );
 }
 
 @keyframes fade-in {
@@ -222,7 +230,6 @@ body {
   from {
     opacity: 0;
     transform: rotate(0deg) translateY(10px);
-
   }
   to {
     opacity: 1;
@@ -232,7 +239,7 @@ body {
 }
 
 @keyframes moon-wave {
- from {
+  from {
     opacity: 0;
     transform: rotate(-45deg) translateX(-10px);
   }
@@ -242,11 +249,13 @@ body {
   }
 }
 
-.hover-sun-spin:hover, .hover-sun-spin:active {
+.hover-sun-spin:hover,
+.hover-sun-spin:active {
   animation: sun-spin 0.8s ease;
 }
 
-.hover-moon-wave:hover, .hover-moon-wave:active  {
+.hover-moon-wave:hover,
+.hover-moon-wave:active {
   animation: moon-wave 0.4s ease-in-out;
 }
 
@@ -280,7 +289,7 @@ body {
 }
 
 @keyframes progress {
-  0% { 
+  0% {
     height: 0;
   }
 
@@ -291,7 +300,6 @@ body {
 
 .animate-progress {
   animation: progress 800ms ease-out forwards;
-
 }
 
 .text-gradient {
@@ -315,7 +323,7 @@ body {
 
 .header {
   &::-webkit-scrollbar {
-  display: block;
+    display: block;
   }
 }
 

@@ -1,0 +1,10 @@
+.next/
+out/
+build/
+node_modules/
+coverage/
+dist/
+pnpm-lock.yaml
+next-env.d.ts
+tsconfig.tsbuildinfo
+posts/

@@ -46,7 +46,7 @@ export const CopyButton = ({ clipboard }: CopyButtonProps) => {
       onClick={handleCopy}
       variant={"ghost"}
       className={cn(
-        "text-foreground absolute top-4 right-4 h-auto !p-0",
+        "absolute top-4 right-4 h-auto !p-0 text-foreground",
         !isCopied ? "cursor-copy" : "cursor-pointer",
       )}
       disabled={isCopied}

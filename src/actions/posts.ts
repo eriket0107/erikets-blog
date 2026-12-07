@@ -1,15 +1,16 @@
-'use server'
-import { getPostsData, getPostData } from "@/lib/posts"
-import { AllPostsResponse } from "@/interfaces/post-response"
-import { cookies } from "next/headers"
-import { LanguageType, PostType } from "@/interfaces/post"
+"use server";
+import { getPostsData, getPostData } from "@/lib/posts";
+import { AllPostsResponse } from "@/interfaces/post-response";
+import { cookies } from "next/headers";
+import { LanguageType, PostType } from "@/interfaces/post";
 
-
-
-export const getAllPosts = async ({ searchQuery = '' }: { searchQuery?: string } = {}): Promise<AllPostsResponse> => {
+export const getAllPosts = async ({
+  searchQuery = "",
+}: { searchQuery?: string } = {}): Promise<AllPostsResponse> => {
   try {
-    console.log('Fetching posts with search query:', searchQuery);
-    const locale = ((await cookies()).get('NEXT_LOCALE')?.value || 'en') as LanguageType;
+    console.log("Fetching posts with search query:", searchQuery);
+    const locale = ((await cookies()).get("NEXT_LOCALE")?.value ||
+      "en") as LanguageType;
     let data = getPostsData(locale);
 
     if (searchQuery) {
@@ -17,7 +18,9 @@ export const getAllPosts = async ({ searchQuery = '' }: { searchQuery?: string }
       data = data.filter((post) => {
         const titleMatch = post.title.toLowerCase().includes(q);
         const descriptionMatch = post.description.toLowerCase().includes(q);
-        const tagsMatch = post.tags?.some(tag => tag.toLowerCase().includes(q));
+        const tagsMatch = post.tags?.some((tag) =>
+          tag.toLowerCase().includes(q),
+        );
         return titleMatch || descriptionMatch || tagsMatch;
       });
     }
@@ -30,18 +33,19 @@ export const getAllPosts = async ({ searchQuery = '' }: { searchQuery?: string }
     console.log(e);
     throw new Error((e as Error).message);
   }
-}
+};
 
 export const getPostById = async (id: string) => {
   try {
-    const locale = ((await cookies()).get('NEXT_LOCALE')?.value || 'en') as LanguageType
-    const data = getPostData(id, locale) as PostType
+    const locale = ((await cookies()).get("NEXT_LOCALE")?.value ||
+      "en") as LanguageType;
+    const data = getPostData(id, locale) as PostType;
 
     return {
-      data
-    }
+      data,
+    };
   } catch (e) {
-    console.log(e)
-    throw new Error((e as Error).message)
+    console.log(e);
+    throw new Error((e as Error).message);
   }
-}
+};

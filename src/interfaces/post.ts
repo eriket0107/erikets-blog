@@ -1,19 +1,19 @@
-export type LanguageType = "br" | "en"
+export type LanguageType = "br" | "en";
 
 interface ReferenceType {
-  src: string
-  name: string
+  src: string;
+  name: string;
 }
 
 export interface PostType {
-  id: string
+  id: string;
   imgSrc: string;
   title: string;
   description: string;
   date: string;
   text?: string;
   content?: string;
-  references?: ReferenceType[]
-  tags?: string[]
+  references?: ReferenceType[];
+  tags?: string[];
   isPublished: boolean;
-};
+}

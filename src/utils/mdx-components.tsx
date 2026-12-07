@@ -10,22 +10,22 @@ import { CopyButton } from "@/components/CopyButton";
 
 const COMPONENT_MAP = {
   h1: ({ children }: { children: ReactNode }) => (
-    <Typography.H1 className="text-primary mt-8 mb-6 text-3xl font-bold">
+    <Typography.H1 className="mt-8 mb-6 text-3xl font-bold text-primary">
       {children}
     </Typography.H1>
   ),
   h2: ({ children }: { children: ReactNode }) => (
-    <Typography.H2 className="text-primary mt-6 mb-4 text-2xl font-semibold">
+    <Typography.H2 className="mt-6 mb-4 text-2xl font-semibold text-primary">
       {children}
     </Typography.H2>
   ),
   h3: ({ children }: { children: ReactNode }) => (
-    <Typography.H3 className="text-primary mt-5 mb-3 text-xl font-semibold">
+    <Typography.H3 className="mt-5 mb-3 text-xl font-semibold text-primary">
       {children}
     </Typography.H3>
   ),
   p: ({ children }: { children: ReactNode }) => (
-    <Typography.P className="text-primary mb-4 w-auto text-base leading-7 text-wrap [button_&]:mt-0 [button_&]:mb-0">
+    <Typography.P className="mb-4 w-auto text-base leading-7 text-wrap text-primary [button_&]:mt-0 [button_&]:mb-0">
       {children}
     </Typography.P>
   ),
@@ -40,12 +40,12 @@ const COMPONENT_MAP = {
     </a>
   ),
   ul: ({ children }: { children: ReactNode }) => (
-    <ul className="text-primary mb-4 list-inside list-disc space-y-2">
+    <ul className="mb-4 list-inside list-disc space-y-2 text-primary">
       {children}
     </ul>
   ),
   ol: ({ children }: { children: ReactNode }) => (
-    <ol className="text-primary mb-4 list-inside list-decimal space-y-2">
+    <ol className="mb-4 list-inside list-decimal space-y-2 text-primary">
       {children}
     </ol>
   ),
@@ -60,7 +60,7 @@ const COMPONENT_MAP = {
   pre: ({ children }: { children: ReactNode }) => (
     <div className="relative">
       <CopyButton clipboard={children} />
-      <pre className="text-foreground mb-4 flex overflow-scroll rounded-lg border-1 bg-slate-100 p-4 dark:bg-gray-800">
+      <pre className="mb-4 flex overflow-scroll rounded-lg border-1 bg-slate-100 p-4 text-foreground dark:bg-gray-800">
         {children}
       </pre>
     </div>

@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from "react"
-import { SPARKLES_COLORS, SPARKLES_COLOR_VAR } from "@/constants/sparkles"
+import { useEffect, useState } from "react";
+import { SPARKLES_COLORS, SPARKLES_COLOR_VAR } from "@/constants/sparkles";
 
 /**
  * Resolves the active sparkles particle color from the `--sparkles-color` CSS variable,
@@ -9,43 +9,45 @@ import { SPARKLES_COLORS, SPARKLES_COLOR_VAR } from "@/constants/sparkles"
  */
 export const resolveSparklesColor = (): string => {
   if (typeof document === "undefined") {
-    return SPARKLES_COLORS.dark
+    return SPARKLES_COLORS.dark;
   }
 
-  const root = document.documentElement
+  const root = document.documentElement;
   const cssColor = getComputedStyle(root)
     .getPropertyValue(SPARKLES_COLOR_VAR)
-    .trim()
+    .trim();
 
   if (cssColor) {
-    return cssColor
+    return cssColor;
   }
 
   return root.classList.contains("dark")
     ? SPARKLES_COLORS.dark
-    : SPARKLES_COLORS.light
-}
+    : SPARKLES_COLORS.light;
+};
 
 /**
  * Subscribes to theme class and data-theme changes on `<html>` to return the active particle color.
  */
 export const useSparklesColor = (): string => {
-  const [particleColor, setParticleColor] = useState<string>(SPARKLES_COLORS.dark)
+  const [particleColor, setParticleColor] = useState<string>(
+    SPARKLES_COLORS.dark,
+  );
 
   useEffect(() => {
-    if (typeof document === "undefined") return
+    if (typeof document === "undefined") return;
 
-    const root = document.documentElement
-    const updateColor = () => setParticleColor(resolveSparklesColor())
-    updateColor()
+    const root = document.documentElement;
+    const updateColor = () => setParticleColor(resolveSparklesColor());
+    updateColor();
 
-    const observer = new MutationObserver(updateColor)
+    const observer = new MutationObserver(updateColor);
     observer.observe(root, {
       attributes: true,
       attributeFilter: ["class", "data-theme"],
-    })
-    return () => observer.disconnect()
-  }, [])
+    });
+    return () => observer.disconnect();
+  }, []);
 
-  return particleColor
-}
+  return particleColor;
+};

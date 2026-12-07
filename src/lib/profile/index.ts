@@ -39,7 +39,10 @@ export const fetchExternalResume = async (
 
     const contentType = response.headers.get("content-type") ?? "";
     const text = await response.text();
-    if (contentType.includes("text/html") || /^\s*<(!doctype|html)/i.test(text)) {
+    if (
+      contentType.includes("text/html") ||
+      /^\s*<(!doctype|html)/i.test(text)
+    ) {
       return null;
     }
 

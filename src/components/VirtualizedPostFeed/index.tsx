@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useVirtualizer } from '@tanstack/react-virtual';
-import { useRef } from 'react';
-import { PostType } from '@/interfaces/post';
-import { PostCard } from '../PostCard';
-import { cn } from '@/utils';
-import { Box } from '../Box';
-import { Typography } from '../Typography';
-import { NotebookText, Pencil } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { useRef } from "react";
+import { PostType } from "@/interfaces/post";
+import { PostCard } from "../PostCard";
+import { cn } from "@/utils";
+import { Box } from "../Box";
+import { Typography } from "../Typography";
+import { NotebookText, Pencil } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface VirtualizedPostFeedProps {
   posts: PostType[];
@@ -38,7 +38,7 @@ export const VirtualizedPostFeed = ({
         direction="col"
         align="center"
         justify="center"
-        className={cn('min-h-100 p-4', className)}
+        className={cn("min-h-100 p-4", className)}
         role="feed"
         aria-label="No blog posts found"
       >
@@ -50,18 +50,18 @@ export const VirtualizedPostFeed = ({
           aria-label="No posts in the screen."
           data-testid="empty-posts"
         >
-          <Typography.H3 className="text-muted-foreground flex items-center">
+          <Typography.H3 className="flex items-center text-muted-foreground">
             {t.rich("empty_posts", {
               br: () => <br />,
             })}
           </Typography.H3>
           <div className="relative">
             <Pencil
-              className="animate-waving text-muted-foreground absolute top-0 left-2.5 z-1"
+              className="animate-waving absolute top-0 left-2.5 z-1 text-muted-foreground"
               size={30}
               fill="grey"
             />
-            <NotebookText className="text-muted-foreground z-[-1]" size={48} />
+            <NotebookText className="z-[-1] text-muted-foreground" size={48} />
           </div>
         </Box>
       </Box>
@@ -71,20 +71,16 @@ export const VirtualizedPostFeed = ({
   return (
     <div
       ref={parentRef}
-      className={cn(
-        'w-full overflow-auto animate-fade-in-slow',
-        className
-      )}
+      className={cn("animate-fade-in-slow w-full overflow-auto", className)}
       role="feed"
       aria-label="Blog posts"
       aria-busy="false"
     >
-
       <div
         style={{
           height: `${virtualizer.getTotalSize()}px`,
-          width: '100%',
-          position: 'relative',
+          width: "100%",
+          position: "relative",
         }}
       >
         {virtualizer.getVirtualItems().map((virtualItem) => {
@@ -95,14 +91,14 @@ export const VirtualizedPostFeed = ({
               data-index={virtualItem.index}
               ref={virtualizer.measureElement}
               style={{
-                position: 'absolute',
+                position: "absolute",
                 top: 0,
                 left: 0,
-                width: '100%',
+                width: "100%",
                 transform: `translateY(${virtualItem.start}px)`,
               }}
             >
-              <Box className="px-4 pb-4 md:px-0 md:mx-auto md:max-w-175">
+              <Box className="px-4 pb-4 md:mx-auto md:max-w-175 md:px-0">
                 <PostCard
                   post={post}
                   ariaPosinset={virtualItem.index + 1}

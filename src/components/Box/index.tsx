@@ -8,13 +8,7 @@ interface BoxProps extends HTMLAttributes<HTMLElement> {
   display?: "flex" | "grid";
   direction?: "row" | "col" | "row-reverse" | "col-reverse";
   justify?:
-    | "start"
-    | "center"
-    | "end"
-    | "between"
-    | "around"
-    | "evenly"
-    | "none";
+    "start" | "center" | "end" | "between" | "around" | "evenly" | "none";
   align?: "start" | "center" | "end" | "stretch" | "baseline";
   gap?: string;
   border?: string;
