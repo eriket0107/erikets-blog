@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, waitFor } from "@testing-library/react";
 import { SparklesCore } from "./sparkles";
@@ -25,7 +26,9 @@ vi.mock("@tsparticles/react", () => ({
     particlesPropsCalls.push(props);
     return <div data-testid="tsparticles-canvas" id={props.id} />;
   },
-  initParticlesEngine: vi.fn().mockResolvedValue(undefined),
+  ParticlesProvider: ({ children }: { children: ReactNode }) => (
+    <>{children}</>
+  ),
 }));
 
 vi.mock("@tsparticles/slim", () => ({
