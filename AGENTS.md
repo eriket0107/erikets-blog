@@ -32,7 +32,9 @@ erikets-blog/
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md       # Standard PR checklist template
 │   ├── copilot-instructions.md        # GitHub Copilot entrypoint
-│   └── workflows/run-tests.yml        # CI: pnpm lint + pnpm test on push & PRs
+│   └── workflows/
+│       ├── ci.yml                     # CI: format, lint, typecheck, test, build
+│       └── cd.yml                     # CD: Vercel preview & production deploys
 ├── .husky/pre-commit                  # Runs `pnpm test` and `pnpm lint`
 ├── messages/
 │   ├── en.json                        # English UI copy & metadata strings
@@ -151,7 +153,7 @@ See `.env.example`:
 - **Branch Protection:** Never commit or push directly to `master`, `main`, or `develop`. Always branch (`feat/...`, `fix/...`, `refactor/...`, `docs/...`, `chore/...`).
 - **Commit Convention:** Follow Conventional Commits v1.0.0 (`<type>(<scope>): <description>`).
 - **Pre-commit Hook:** `.husky/pre-commit` executes `pnpm test` and `pnpm lint`.
-- **CI Pipeline:** `.github/workflows/run-tests.yml` runs `pnpm lint` and `pnpm test` on pushes (`master`, `main`, `develop`, `feature/**`) and all pull requests.
+- **CI/CD Pipeline:** `.github/workflows/ci.yml` runs `format:check` (when configured), `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` on every push (and via `workflow_call`), while `.github/workflows/cd.yml` runs `ci.yml` first before deploying to Vercel (`preview` on PRs, `production` on `master`).
 - **PR Format:** Use `.github/PULL_REQUEST_TEMPLATE.md` (`Changelog`, `Notes to reviewer`, `How to test`, `Test Cases`).
 
 ---
