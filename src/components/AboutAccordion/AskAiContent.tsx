@@ -18,7 +18,7 @@ export const AskAiContent = () => {
     <div className="flex flex-col gap-4">
       <Typography.P
         spacingTop={false}
-        className="text-accent-foreground max-w-2xl text-base leading-relaxed"
+        className="max-w-2xl text-base leading-relaxed text-accent-foreground"
       >
         {t("ask_ai_description")}
       </Typography.P>
@@ -44,8 +44,8 @@ export const AskAiContent = () => {
         </Button>
       </div>
 
-      <div className="border-border/70 relative rounded-md border bg-slate-100/70 p-4 pr-28 dark:bg-gray-900/50">
-        <p className="text-muted-foreground font-mono text-xs leading-relaxed">
+      <div className="relative rounded-md border border-border/70 bg-slate-100/70 p-4 pr-28 dark:bg-gray-900/50">
+        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
           {prompt}
         </p>
         <Button
@@ -53,7 +53,7 @@ export const AskAiContent = () => {
           variant="interactive"
           size="sm"
           onClick={handleCopyPrompt}
-          className="bg-background/80 absolute top-3 right-3 h-auto px-2.5 py-1 text-xs hover:translate-y-0"
+          className="absolute top-3 right-3 h-auto bg-background/80 px-2.5 py-1 text-xs hover:translate-y-0"
         >
           {isPromptCopied ? (
             <>

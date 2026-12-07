@@ -122,7 +122,9 @@ describe("Avatar.Rectangular", () => {
   });
 
   it("should apply custom className", () => {
-    render(<Avatar.Rectangular {...rectangularProps} className="custom-class" />);
+    render(
+      <Avatar.Rectangular {...rectangularProps} className="custom-class" />,
+    );
 
     const avatarContainer = document.querySelector('[data-slot="avatar"]');
     expect(avatarContainer).toHaveClass("custom-class");

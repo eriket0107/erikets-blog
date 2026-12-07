@@ -2,7 +2,6 @@ import { Box } from "../Box";
 import { Expertise } from "../Expertise";
 import { Milestone } from "./Milestone";
 
-
 export const Timeline = () => {
   const SORTED_MILESTONES = [...Expertise()].sort((a, b) => {
     const dateA = a.endDate || "";
@@ -13,8 +12,7 @@ export const Timeline = () => {
 
   return (
     <Box className="relative flex flex-col items-start gap-4">
-      <div className="animate-progress bg-foreground absolute top-0 left-2 h-full w-1.5 rounded-full" />
-
+      <div className="animate-progress absolute top-0 left-2 h-full w-1.5 rounded-full bg-foreground" />
 
       {SORTED_MILESTONES.map((milestone, index) => (
         <Milestone
@@ -23,7 +21,6 @@ export const Timeline = () => {
           isLast={index === Expertise().length - 1}
         />
       ))}
-
     </Box>
   );
 };

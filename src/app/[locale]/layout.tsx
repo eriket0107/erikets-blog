@@ -55,9 +55,7 @@ export default async function RootLayout({
   const locale = await getLocale();
   const theme =
     ((await cookies()).get(themeKeyCookie)?.value as
-      | "light"
-      | "dark"
-      | undefined) || "dark";
+      "light" | "dark" | undefined) || "dark";
 
   return (
     <html

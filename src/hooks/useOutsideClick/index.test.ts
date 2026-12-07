@@ -1,4 +1,12 @@
-import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeEach,
+  afterEach,
+  type Mock,
+} from "vitest";
 import { renderHook } from "@testing-library/react";
 import { RefObject } from "react";
 import { useOutsideClick } from "./index";
@@ -134,13 +142,21 @@ describe("useOutsideClick", () => {
     const addEventListenerSpy = vi.spyOn(document, "addEventListener");
     const removeEventListenerSpy = vi.spyOn(document, "removeEventListener");
 
-    const { unmount } = renderHook(() => useOutsideClick(mockRef, mockCallback));
+    const { unmount } = renderHook(() =>
+      useOutsideClick(mockRef, mockCallback),
+    );
 
-    expect(addEventListenerSpy).toHaveBeenCalledWith("mousedown", expect.any(Function));
+    expect(addEventListenerSpy).toHaveBeenCalledWith(
+      "mousedown",
+      expect.any(Function),
+    );
 
     unmount();
 
-    expect(removeEventListenerSpy).toHaveBeenCalledWith("mousedown", expect.any(Function));
+    expect(removeEventListenerSpy).toHaveBeenCalledWith(
+      "mousedown",
+      expect.any(Function),
+    );
 
     addEventListenerSpy.mockRestore();
     removeEventListenerSpy.mockRestore();

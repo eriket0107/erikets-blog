@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { PostType } from '@/interfaces/post';
+import { useEffect, useState } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { PostType } from "@/interfaces/post";
 
 interface UsePostSearchProps {
   posts: PostType[];
@@ -23,12 +23,12 @@ interface UsePostSearchReturn {
  */
 export function usePostSearch({
   posts,
-  initialQuery = '',
+  initialQuery = "",
   debounceMs = 300,
 }: UsePostSearchProps): UsePostSearchReturn {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const urlQuery = searchParams.get('q') || '';
+  const urlQuery = searchParams.get("q") || "";
 
   const [searchQuery, setSearchQuery] = useState(initialQuery || urlQuery);
   const [debouncedQuery, setDebouncedQuery] = useState(searchQuery);
@@ -52,27 +52,29 @@ export function usePostSearch({
     const params = new URLSearchParams(searchParams.toString());
 
     if (debouncedQuery) {
-      params.set('q', debouncedQuery);
+      params.set("q", debouncedQuery);
     } else {
-      params.delete('q');
+      params.delete("q");
     }
 
-    const newUrl = params.toString() ? `?${params.toString()}` : '';
+    const newUrl = params.toString() ? `?${params.toString()}` : "";
     router.replace(newUrl, { scroll: false });
   }, [debouncedQuery, router, searchParams]);
 
   // Filter posts based on debounced query
   const filteredPosts = debouncedQuery
     ? posts.filter((post) => {
-      const query = debouncedQuery.toLowerCase();
-      const matchesTitle = post.title?.toLowerCase().includes(query);
-      const matchesDescription = post.description?.toLowerCase().includes(query);
-      const matchesTags = post.tags?.some((tag) =>
-        tag.toLowerCase().includes(query)
-      );
+        const query = debouncedQuery.toLowerCase();
+        const matchesTitle = post.title?.toLowerCase().includes(query);
+        const matchesDescription = post.description
+          ?.toLowerCase()
+          .includes(query);
+        const matchesTags = post.tags?.some((tag) =>
+          tag.toLowerCase().includes(query),
+        );
 
-      return matchesTitle || matchesDescription || matchesTags;
-    })
+        return matchesTitle || matchesDescription || matchesTags;
+      })
     : posts;
 
   return {

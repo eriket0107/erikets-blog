@@ -5,13 +5,28 @@ import { MilestoneType } from "@/interfaces/milestone";
 
 // Mock motion/react
 vi.mock("motion/react", () => ({
-  AnimatePresence: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  AnimatePresence: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
   motion: {
-    div: ({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) => <div {...props}>{children}</div>,
-    button: ({ children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props}>{children}</button>,
-    h3: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => <h3 {...props}>{children}</h3>,
-    h4: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => <h4 {...props}>{children}</h4>,
-    p: ({ children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => <p {...props}>{children}</p>,
+    div: ({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+      <div {...props}>{children}</div>
+    ),
+    button: ({
+      children,
+      ...props
+    }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
+      <button {...props}>{children}</button>
+    ),
+    h3: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+      <h3 {...props}>{children}</h3>
+    ),
+    h4: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+      <h4 {...props}>{children}</h4>
+    ),
+    p: ({ children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
+      <p {...props}>{children}</p>
+    ),
   },
 }));
 
@@ -72,7 +87,9 @@ describe("Milestone", () => {
   });
 
   it("should render timeline dot and connector line when not last", () => {
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     // Check for timeline dot
     const dot = container.querySelector(".bg-primary.rounded-full");
@@ -84,7 +101,9 @@ describe("Milestone", () => {
   });
 
   it("should not render connector line when is last milestone", () => {
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={true} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={true} />,
+    );
 
     // Check for timeline dot
     const dot = container.querySelector(".bg-primary.rounded-full");
@@ -101,7 +120,9 @@ describe("Milestone", () => {
       inView: true,
     });
 
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     const milestoneContainer = container.querySelector(".opacity-100");
     expect(milestoneContainer).toBeInTheDocument();
@@ -116,7 +137,9 @@ describe("Milestone", () => {
       inView: false,
     });
 
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     const hiddenElement = container.querySelector(".opacity-0");
     expect(hiddenElement).toBeInTheDocument();
@@ -133,7 +156,9 @@ describe("Milestone", () => {
       inView: true,
     });
 
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     const clickableCard = container.querySelector(".cursor-pointer");
     expect(clickableCard).toBeInTheDocument();
@@ -186,7 +211,9 @@ describe("Milestone", () => {
 
     render(<Milestone milestone={mockMilestone} isLast={false} />);
 
-    expect(screen.getByText("Test milestone description with detailed information.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Test milestone description with detailed information."),
+    ).toBeInTheDocument();
   });
 
   it("should handle milestone without end date", () => {
@@ -202,7 +229,9 @@ describe("Milestone", () => {
   });
 
   it("should have correct accessibility attributes", () => {
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     const clickableCard = container.querySelector(".cursor-pointer");
     expect(clickableCard).toBeInTheDocument();
@@ -213,7 +242,9 @@ describe("Milestone", () => {
   });
 
   it("should render with hover styles", () => {
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     const hoverElement = container.querySelector(".hover\\:shadow-lg");
     expect(hoverElement).toBeInTheDocument();
@@ -228,7 +259,9 @@ describe("Milestone", () => {
       id: "unique-test-id",
     });
 
-    const { container } = render(<Milestone milestone={mockMilestone} isLast={false} />);
+    const { container } = render(
+      <Milestone milestone={mockMilestone} isLast={false} />,
+    );
 
     // Motion components should have layoutId attributes
     // Since we're mocking motion, we can't easily test the exact layoutId values

@@ -4,20 +4,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 const LoadingBlog = () => {
   return (
     <PageWrapper>
-
       {/* Title Skeleton */}
-      <Skeleton className="h-12 w-[200px] max-w-full mb-8 animate-fade-in-fast mx-auto" />
+      <Skeleton className="animate-fade-in-fast mx-auto mb-8 h-12 w-[200px] max-w-full" />
 
       {/* SearchInput Skeleton */}
-      <Skeleton className="h-12 w-full max-w-[400px] mb-8 animate-fade-in-fast mx-auto" />
+      <Skeleton className="animate-fade-in-fast mx-auto mb-8 h-12 w-full max-w-[400px]" />
 
       {/* Results count Skeleton (conditionally rendered in BlogPage) */}
-      <Skeleton className="h-200 w-full mx-auto mb-6 animate-fade-in-fast" />
+      <Skeleton className="animate-fade-in-fast mx-auto mb-6 h-200 w-full" />
 
       {/* VirtualizedPostFeed Skeletons */}
-      <div className="space-y-6 animate-fade-in-slow">
+      <div className="animate-fade-in-slow space-y-6">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-1000 w-full max-w-3xl mx-auto" />
+          <Skeleton key={index} className="mx-auto h-1000 w-full max-w-3xl" />
         ))}
       </div>
     </PageWrapper>
