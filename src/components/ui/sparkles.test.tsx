@@ -26,9 +26,7 @@ vi.mock("@tsparticles/react", () => ({
     particlesPropsCalls.push(props);
     return <div data-testid="tsparticles-canvas" id={props.id} />;
   },
-  ParticlesProvider: ({ children }: { children: ReactNode }) => (
-    <>{children}</>
-  ),
+  ParticlesProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock("@tsparticles/slim", () => ({

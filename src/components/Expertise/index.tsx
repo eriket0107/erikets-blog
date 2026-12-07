@@ -71,12 +71,14 @@ export const Expertise = (): MilestoneType[] => {
     </ul>
   );
 
-  return MILESTONE_CONFIGS.map(({ id, key, startDate, endDate, itemCount }) => ({
-    id,
-    title: t(`${key}.title`),
-    company: t(`${key}.company`),
-    startDate,
-    endDate: endDate ?? new Date().toISOString(),
-    description: renderDescription(key, itemCount),
-  }));
+  return MILESTONE_CONFIGS.map(
+    ({ id, key, startDate, endDate, itemCount }) => ({
+      id,
+      title: t(`${key}.title`),
+      company: t(`${key}.company`),
+      startDate,
+      endDate: endDate ?? new Date().toISOString(),
+      description: renderDescription(key, itemCount),
+    }),
+  );
 };

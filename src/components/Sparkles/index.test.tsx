@@ -163,7 +163,13 @@ describe("Sparkles", () => {
     expect(cores[0]).toHaveAttribute("data-color", SPARKLES_COLORS.dark);
 
     const overlay = getByTestId("sparkles-overlay");
-    expect(overlay).toHaveClass("fixed", "inset-0", "h-dvh", "w-full", "pointer-events-none");
+    expect(overlay).toHaveClass(
+      "fixed",
+      "inset-0",
+      "h-dvh",
+      "w-full",
+      "pointer-events-none",
+    );
   });
 
   it("should use light theme color when dark class is absent", () => {
@@ -171,14 +177,20 @@ describe("Sparkles", () => {
     document.documentElement.classList.add("light");
     isSparklesEnabled = true;
     const { getByTestId } = render(<Sparkles />);
-    expect(getByTestId("sparkles-core")).toHaveAttribute("data-color", SPARKLES_COLORS.light);
+    expect(getByTestId("sparkles-core")).toHaveAttribute(
+      "data-color",
+      SPARKLES_COLORS.light,
+    );
   });
 
   it("should prefer --sparkles-color CSS variable when defined", () => {
     document.documentElement.style.setProperty(SPARKLES_COLOR_VAR, "#60a5fa");
     isSparklesEnabled = true;
     const { getByTestId } = render(<Sparkles />);
-    expect(getByTestId("sparkles-core")).toHaveAttribute("data-color", "#60a5fa");
+    expect(getByTestId("sparkles-core")).toHaveAttribute(
+      "data-color",
+      "#60a5fa",
+    );
   });
 
   it("should cap particle density at 100 on desktop and allow 0", () => {

@@ -13,36 +13,45 @@ import { ILink } from "@/interfaces/link";
 
 const PROD_ENV = process.env.NODE_ENV === "production";
 
-export const Navbar = memo(({ children, className }: { children?: React.ReactNode; className?: string }) => {
-  const pathname = usePathname();
-  const t = useTranslations("Constants");
-  const routesConfig = getRoutesConfig(t);
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+export const Navbar = memo(
+  ({
+    children,
+    className,
+  }: {
+    children?: React.ReactNode;
+    className?: string;
+  }) => {
+    const pathname = usePathname();
+    const t = useTranslations("Constants");
+    const routesConfig = getRoutesConfig(t);
+    const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
-  const isSelected = useCallback(
-    (href: string) => getBasePath({ pathname, href }),
-    [pathname],
-  );
+    const isSelected = useCallback(
+      (href: string) => getBasePath({ pathname, href }),
+      [pathname],
+    );
 
-  return (
-    <Box
-      as="nav"
-      width="auto"
-      className={cn("hidden items-center gap-5 font-medium md:flex", className)}
-      data-testid="navbar"
-      height="none"
-      aria-label="Main navigation"
-    >
-      <ul className="flex items-center gap-5">
-        {routesConfig.map((link: ILink) => {
-          const selected = isSelected(link.href);
-          const isHovered = hoveredItem === link.href;
+    return (
+      <Box
+        as="nav"
+        width="auto"
+        className={cn(
+          "hidden items-center gap-5 font-medium md:flex",
+          className,
+        )}
+        data-testid="navbar"
+        height="none"
+        aria-label="Main navigation"
+      >
+        <ul className="flex items-center gap-5">
+          {routesConfig.map((link: ILink) => {
+            const selected = isSelected(link.href);
+            const isHovered = hoveredItem === link.href;
 
-          if (link.href === '/blog' && PROD_ENV) {
-            return null;
-          }
-          return (
-            (
+            if (link.href === "/blog" && PROD_ENV) {
+              return null;
+            }
+            return (
               <motion.li
                 key={link.href}
                 className="relative list-none"
@@ -64,7 +73,7 @@ export const Navbar = memo(({ children, className }: { children?: React.ReactNod
                 <Link
                   href={link.href}
                   className={cn(
-                    "text-primary relative flex flex-row items-center gap-2 rounded-md px-1 py-0.5 text-base font-normal transition-all duration-200 ease-in-out",
+                    "relative flex flex-row items-center gap-2 rounded-md px-1 py-0.5 text-base font-normal text-primary transition-all duration-200 ease-in-out",
                   )}
                   prefetch
                   aria-label={link.label}
@@ -90,12 +99,13 @@ export const Navbar = memo(({ children, className }: { children?: React.ReactNod
                   />
                 )}
               </motion.li>
-            ))
-        })}
-      </ul>
-      {children}
-    </Box>
-  );
-});
+            );
+          })}
+        </ul>
+        {children}
+      </Box>
+    );
+  },
+);
 
 Navbar.displayName = "Navbar";

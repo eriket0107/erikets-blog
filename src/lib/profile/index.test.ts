@@ -21,8 +21,11 @@ describe("profile /llms.txt builder", () => {
   });
 
   it("should sanitize BOM, CRLF, and stray email addresses", () => {
-    const raw = "\uFEFF# Erik Oliveira\r\nContact: erik@example.com\r\n\r\n\r\nExperience";
-    expect(sanitizeResumeText(raw)).toBe("# Erik Oliveira\nContact: \n\nExperience");
+    const raw =
+      "\uFEFF# Erik Oliveira\r\nContact: erik@example.com\r\n\r\n\r\nExperience";
+    expect(sanitizeResumeText(raw)).toBe(
+      "# Erik Oliveira\nContact: \n\nExperience",
+    );
   });
 
   it("should fetch public Google Doc CV and reject HTML sign-in pages", async () => {

@@ -7,7 +7,7 @@ export const Location = async () => {
   return (
     <div className="relative flex w-fit items-center gap-2 px-0 py-3">
       <MapPin className="text-accent-foreground" size={16} />
-      <Typography.P className="text-accent-foreground! mt-0! text-lg">
+      <Typography.P className="mt-0! text-lg text-accent-foreground!">
         {t("location")}
       </Typography.P>
     </div>

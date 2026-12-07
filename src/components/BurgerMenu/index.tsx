@@ -46,7 +46,7 @@ export const BurgerMenu = memo(() => {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="bg-background z-[100] flex min-w-0 md:hidden"
+        className="z-[100] flex min-w-0 bg-background md:hidden"
       >
         <DropdownMenuGroup data-testid="burger-menu-container">
           {routesConfig.map(({ href, icon, title }) => {

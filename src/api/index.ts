@@ -1,12 +1,16 @@
-import { delayFunction } from "@/utils"
+import { delayFunction } from "@/utils";
 
-const apiUrl = process.env.NODE_ENV === 'test'
-  ? process.env.NEXT_PUBLIC_API_MOCK
-  : process.env.NEXT_PUBLIC_API
+const apiUrl =
+  process.env.NODE_ENV === "test"
+    ? process.env.NEXT_PUBLIC_API_MOCK
+    : process.env.NEXT_PUBLIC_API;
 
-export const api = async <T = unknown>(endpoint: string, options: RequestInit = {}): Promise<T> => {
-  if (process.env.NODE_ENV === 'test') {
-    await delayFunction(1000)
+export const api = async <T = unknown>(
+  endpoint: string,
+  options: RequestInit = {},
+): Promise<T> => {
+  if (process.env.NODE_ENV === "test") {
+    await delayFunction(1000);
   }
 
   try {
@@ -17,16 +21,16 @@ export const api = async <T = unknown>(endpoint: string, options: RequestInit = 
         "Accept-Language": "* ",
         ...options.headers,
       },
-    })
+    });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const data = await response.json()
-    return data
+    const data = await response.json();
+    return data;
   } catch (error) {
-    console.error(error)
-    throw error
+    console.error(error);
+    throw error;
   }
-}
+};

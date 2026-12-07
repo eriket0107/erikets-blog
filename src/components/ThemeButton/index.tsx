@@ -47,7 +47,7 @@ const ThemeButtonNav = () => {
 
   return (
     <Tooltip delayDuration={300}>
-      <TooltipContent className="text-primary z-100">
+      <TooltipContent className="z-100 text-primary">
         {isDark ? "Light" : "Dark"}
       </TooltipContent>
       <TooltipTrigger asChild>
