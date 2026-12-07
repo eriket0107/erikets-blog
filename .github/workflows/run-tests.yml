@@ -1,12 +1,20 @@
 name: Run CI/CD
 on:
   push:
+<<<<<<< HEAD:.github/workflows/run-tests.yml
     branches:
       - master
       - main
       - develop
       - feature/**
   pull_request:
+=======
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+>>>>>>> b36a215 (ci(workflows): isolate CI and CD concurrency groups to prevent deadlock):.github/workflows/ci.yml
 
 jobs:
   setup:
