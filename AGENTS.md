@@ -17,7 +17,7 @@ Regardless of whether you are running as **Google Antigravity / Gemini (`agy`)**
 - **Content / MDX:** `gray-matter` (frontmatter parsing), `next-mdx-remote` (`6.0.0`, RSC entrypoint), `@next/mdx`, `bright` (syntax highlighting)
 - **Virtualization & Visuals:** `@tanstack/react-virtual`, `@tsparticles/react`, `nextjs-toploader`
 - **Testing & Quality:** Vitest `3.2.4`, `@testing-library/react`, `@testing-library/jest-dom`, `happy-dom`, ESLint `^9` (`eslint-config-next`), Prettier `3.7.4` (`prettier-plugin-tailwindcss`), Husky `9.1.7`
-- **Package Manager / Runtime:** `pnpm` (CI uses `pnpm` v9 and Node 22; `engines.node >= 20.0.0`)
+- **Package Manager / Runtime:** `pnpm` (CI uses `pnpm` v9 and Node 26; `engines.node >= 26.0.0`)
 
 ---
 
