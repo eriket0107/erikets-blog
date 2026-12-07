@@ -6,5 +6,5 @@ export interface MilestoneType {
   startDate: string;
   endDate: string | null;
   description: React.ReactNode;
-  company: string
+  company: string;
 }

@@ -25,13 +25,12 @@ export default function ArticleImage({
         width={1920}
         height={1080}
         alt={alt}
-        className={cn("aspect-video w-full h-auto object-cover", className)}
+        className={cn("aspect-video h-auto w-full object-cover", className)}
         {...props}
       />
       <figure className="not-prose relative mx-auto my-8 flex flex-col items-center justify-center gap-2 text-center md:w-[90%]">
-
         {caption && (
-          <figcaption className="text-muted-foreground not-prose text-xs md:text-sm">
+          <figcaption className="not-prose text-xs text-muted-foreground md:text-sm">
             {caption}
           </figcaption>
         )}

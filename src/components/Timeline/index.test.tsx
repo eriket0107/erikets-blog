@@ -17,9 +17,7 @@ const mockUseTimeline = vi.mocked(
   await import("./Milestone/useMilestone"),
 ).useTimeline;
 
-const mockExpertise = vi.mocked(
-  await import("../Expertise"),
-).Expertise;
+const mockExpertise = vi.mocked(await import("../Expertise")).Expertise;
 
 const mockMilestones: MilestoneType[] = [
   {

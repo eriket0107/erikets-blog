@@ -47,14 +47,16 @@ describe("clampParticleCount", () => {
     expect(clampParticleCount(-5, MAX_PARTICLES_MOBILE)).toBe(0);
     expect(clampParticleCount(0, MAX_PARTICLES_MOBILE)).toBe(0);
     expect(clampParticleCount(35, MAX_PARTICLES_MOBILE)).toBe(35);
-    expect(clampParticleCount(80, MAX_PARTICLES_MOBILE)).toBe(MAX_PARTICLES_MOBILE);
+    expect(clampParticleCount(80, MAX_PARTICLES_MOBILE)).toBe(
+      MAX_PARTICLES_MOBILE,
+    );
   });
 
   it("falls back safely for non-finite numbers", () => {
     expect(clampParticleCount(Number.NaN)).toBe(DEFAULT_PARTICLES);
-    expect(clampParticleCount(Number.POSITIVE_INFINITY, MAX_PARTICLES_MOBILE)).toBe(
-      MAX_PARTICLES_MOBILE,
-    );
+    expect(
+      clampParticleCount(Number.POSITIVE_INFINITY, MAX_PARTICLES_MOBILE),
+    ).toBe(MAX_PARTICLES_MOBILE);
   });
 });
 
@@ -68,8 +70,12 @@ describe("useSparkles", () => {
     const { result } = renderHook(() => useSparkles());
 
     expect(result.current.particleDensity).toBe(DEFAULT_PARTICLES);
-    expect(result.current.particleDensity).toBeLessThanOrEqual(MAX_PARTICLES_DESKTOP);
-    expect(result.current.particleDensity).toBeGreaterThanOrEqual(MIN_PARTICLES);
+    expect(result.current.particleDensity).toBeLessThanOrEqual(
+      MAX_PARTICLES_DESKTOP,
+    );
+    expect(result.current.particleDensity).toBeGreaterThanOrEqual(
+      MIN_PARTICLES,
+    );
   });
 
   it("clamps setParticleDensity between 0 and 100", () => {

@@ -1,4 +1,3 @@
-
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
@@ -31,7 +30,7 @@ const useSparklesStore = create<SparklesStore>()(
         }),
     }),
     {
-      name: '@coffeeAndVanillaCode:sparkles',
+      name: "@coffeeAndVanillaCode:sparkles",
       merge: (persistedState, currentState) => {
         const persisted = persistedState as Partial<SparklesStore> | undefined;
         return {
@@ -39,16 +38,25 @@ const useSparklesStore = create<SparklesStore>()(
           ...persisted,
           particleDensity:
             persisted?.particleDensity !== undefined
-              ? clampParticleCount(persisted.particleDensity, MAX_PARTICLES_DESKTOP)
+              ? clampParticleCount(
+                  persisted.particleDensity,
+                  MAX_PARTICLES_DESKTOP,
+                )
               : currentState.particleDensity,
         };
       },
-    }
-  )
+    },
+  ),
 );
 
 export const useSparkles = () => {
-  const { isSparklesEnabled, setSparkles, toggleSparkles, particleDensity, setParticleDensity } = useSparklesStore();
+  const {
+    isSparklesEnabled,
+    setSparkles,
+    toggleSparkles,
+    particleDensity,
+    setParticleDensity,
+  } = useSparklesStore();
 
   return {
     isSparklesEnabled,
@@ -57,4 +65,4 @@ export const useSparkles = () => {
     particleDensity,
     setParticleDensity,
   };
-}
+};

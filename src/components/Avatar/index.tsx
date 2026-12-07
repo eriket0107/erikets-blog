@@ -21,13 +21,7 @@ const Circle = ({ imgSrc, alt, fallback }: AvatarProps) => {
   );
 };
 
-
-const Rectangular = ({
-  imgSrc,
-  alt,
-  fallback,
-  className
-}: AvatarProps) => {
+const Rectangular = ({ imgSrc, alt, fallback, className }: AvatarProps) => {
   return (
     <AvatarDefault className={cn(`rounded-lg`, className)}>
       <AvatarImage
@@ -36,9 +30,7 @@ const Rectangular = ({
         alt={alt}
         className="rounded-lg object-cover"
       />
-      <AvatarFallback className="rounded-lg">
-        {fallback}
-      </AvatarFallback>
+      <AvatarFallback className="rounded-lg">{fallback}</AvatarFallback>
     </AvatarDefault>
   );
 };

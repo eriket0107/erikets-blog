@@ -15,6 +15,7 @@ Use this runbook whenever creating, translating, or updating blog posts in `erik
 ## 1. Target Directories
 
 Posts are loaded by `src/lib/posts/index.ts`:
+
 - **Development / Mock:** `posts/mock/en/<slug>.md` and `posts/mock/br/<slug>.md`
 - **Production (`NODE_ENV === 'production'`):** `posts/ready/en/<slug>.md` and `posts/ready/br/<slug>.md`
 
@@ -42,6 +43,7 @@ references:
 ```
 
 ### Rules:
+
 - `date` must sort lexicographically (`YYYY-MM-DD`) because `getPostsData` compares `a.date < b.date`.
 - `imgSrc`: If using a remote URL, verify its hostname is allowed in `next.config.ts` (`images.remotePatterns`). Currently only `picsum.photos` is configured.
 - `isPublished`: Set to `false` for drafts, `true` when ready.
@@ -51,6 +53,7 @@ references:
 ## 3. Supported MDX Components
 
 `src/components/MDXContent/index.tsx` renders posts using `COMPONENT_MAP` in `src/utils/mdx-components.tsx`:
+
 - Standard Markdown: `h1`, `h2`, `h3`, `p`, `a` (opens in new tab), `ul`, `ol`, `li`, `code`, `pre` (wrapped with `CopyButton`), `blockquote`.
 - Custom JSX components available directly in MDX:
   - `<CodeSnippet />`
@@ -66,6 +69,7 @@ Do **not** reference commented-out components (`TextPopover`, `ExpandableContent
 ## 4. Verification
 
 After creating or updating posts:
+
 1. Ensure both `en/<slug>.md` and `br/<slug>.md` exist with matching slug and valid frontmatter.
 2. Run `pnpm test` and `pnpm lint` (or `./node_modules/.bin/vitest --watch=false` and `./node_modules/.bin/eslint .`).
 3. Verify the post renders at `/en/post/<slug>` and `/br/post/<slug>` in `pnpm dev`.

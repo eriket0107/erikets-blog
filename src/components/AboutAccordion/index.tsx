@@ -40,7 +40,7 @@ export const AboutAccordion = () => {
     <AccordionDefault
       type="single"
       collapsible
-      className="animate-fade-in-slow text-primary w-full px-4"
+      className="animate-fade-in-slow w-full px-4 text-primary"
       aria-label="Professional information sections"
       value={accordionValue}
       onValueChange={setAccordionValue}
@@ -111,14 +111,14 @@ export const AboutAccordion = () => {
 
             return (
               <div key={category} className="cursor-default">
-                <Typography.H4 className="text-accent-foreground mb-2 text-lg font-bold">
+                <Typography.H4 className="mb-2 text-lg font-bold text-accent-foreground">
                   {tStack(`category.${category}`)}
                 </Typography.H4>
                 <div className="flex flex-wrap gap-2">
                   {items.map((item) => (
                     <Badge
                       key={item.name}
-                      className="dark:bg-background text-accent-foreground border-accent gap-2 border bg-gray-200 px-4 py-2 transition-all hover:scale-95"
+                      className="gap-2 border border-accent bg-gray-200 px-4 py-2 text-accent-foreground transition-all hover:scale-95 dark:bg-background"
                     >
                       <Image
                         src={item.src}

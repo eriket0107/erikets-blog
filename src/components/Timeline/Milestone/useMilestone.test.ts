@@ -59,7 +59,7 @@ describe("useTimeline", () => {
 
     expect(mockIntersectionObserver).toHaveBeenCalledWith(
       expect.any(Function),
-      { threshold: 0.1, rootMargin: "-1px", },
+      { threshold: 0.1, rootMargin: "-1px" },
     );
   });
 
@@ -179,11 +179,17 @@ describe("useTimeline", () => {
 
     const { unmount } = renderHook(() => useTimeline());
 
-    expect(addEventListenerSpy).toHaveBeenCalledWith("keydown", expect.any(Function));
+    expect(addEventListenerSpy).toHaveBeenCalledWith(
+      "keydown",
+      expect.any(Function),
+    );
 
     unmount();
 
-    expect(removeEventListenerSpy).toHaveBeenCalledWith("keydown", expect.any(Function));
+    expect(removeEventListenerSpy).toHaveBeenCalledWith(
+      "keydown",
+      expect.any(Function),
+    );
 
     addEventListenerSpy.mockRestore();
     removeEventListenerSpy.mockRestore();
@@ -197,4 +203,4 @@ describe("useTimeline", () => {
     expect(result2.current.id).toBeDefined();
     expect(result1.current.id).not.toBe(result2.current.id);
   });
-}); 
+});

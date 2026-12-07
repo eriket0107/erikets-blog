@@ -23,11 +23,9 @@ const Blog = async ({
   searchParams?: Promise<{ q?: string }>;
 }) => {
   const resolvedSearchParams = await searchParams;
-  const initialQuery = resolvedSearchParams?.q || '';
+  const initialQuery = resolvedSearchParams?.q || "";
 
-  return (
-    <BlogPage initialQuery={initialQuery} />
-  )
+  return <BlogPage initialQuery={initialQuery} />;
 };
 
 export default Blog;

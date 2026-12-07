@@ -1,3 +1,3 @@
 import { usePathname } from "@/i18n/navigation";
 
-export { usePathname }; 
+export { usePathname };

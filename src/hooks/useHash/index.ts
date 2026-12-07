@@ -1,9 +1,9 @@
-'use client'
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 export const useHash = (): [string, (newHash: string) => void] => {
-  const [hash, setHash] = useState<string>('');
+  const [hash, setHash] = useState<string>("");
 
   useEffect(() => {
     setHash(window.location.hash);
@@ -16,12 +16,15 @@ export const useHash = (): [string, (newHash: string) => void] => {
     return () => window.removeEventListener("hashchange", hashChangeHandler);
   }, []);
 
-  const updateHash = useCallback((newHash: string): void => {
-    const formattedHash = newHash.startsWith('#') ? newHash : `#${newHash}`;
-    if (formattedHash !== hash) {
-      window.location.hash = formattedHash;
-    }
-  }, [hash]);
+  const updateHash = useCallback(
+    (newHash: string): void => {
+      const formattedHash = newHash.startsWith("#") ? newHash : `#${newHash}`;
+      if (formattedHash !== hash) {
+        window.location.hash = formattedHash;
+      }
+    },
+    [hash],
+  );
 
   return [hash, updateHash];
 };

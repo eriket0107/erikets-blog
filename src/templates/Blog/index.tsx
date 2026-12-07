@@ -9,31 +9,36 @@ import { Activity } from "react";
 
 const SEARCH_DISPLAY_THRESHOLD = 5;
 
-export const BlogPage = async ({ initialQuery = '' }: { initialQuery?: string }) => {
+export const BlogPage = async ({
+  initialQuery = "",
+}: {
+  initialQuery?: string;
+}) => {
   const posts = await getAllPosts({ searchQuery: initialQuery });
   const t = await getTranslations("BlogPage");
-  const isToDisplaySearch = !!posts.data.length && posts.data.length > SEARCH_DISPLAY_THRESHOLD || !!initialQuery.length
+  const isToDisplaySearch =
+    (!!posts.data.length && posts.data.length > SEARCH_DISPLAY_THRESHOLD) ||
+    !!initialQuery.length;
 
   return (
     <PageWrapper>
       <ScrollProgress />
       <Typography.H2
         id="intro-blog"
-        className="animate-fade-in-fast text-accent-foreground max-w-175 text-left pt-10"
+        className="animate-fade-in-fast max-w-175 pt-10 text-left text-accent-foreground"
       >
-        {t('title')}
+        {t("title")}
       </Typography.H2>
 
-      <Activity mode={isToDisplaySearch ? 'visible' : 'hidden'}>
-        <SearchInput
-          placeholder={t('search_placeholder')}
-        />
+      <Activity mode={isToDisplaySearch ? "visible" : "hidden"}>
+        <SearchInput placeholder={t("search_placeholder")} />
       </Activity>
 
-      <Activity mode={!!initialQuery.length ? 'visible' : 'hidden'}>
-
-        <Typography.Small className="text-muted-foreground text-center mb-4">
-          {posts.data.length} {posts.data.length === 1 ? 'result found' : 'results found'} | "{initialQuery}"
+      <Activity mode={!!initialQuery.length ? "visible" : "hidden"}>
+        <Typography.Small className="mb-4 text-center text-muted-foreground">
+          {posts.data.length}{" "}
+          {posts.data.length === 1 ? "result found" : "results found"} | "
+          {initialQuery}"
         </Typography.Small>
       </Activity>
       <VirtualizedPostFeed posts={posts.data} />

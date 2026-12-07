@@ -30,7 +30,7 @@ export const useTimeline = () => {
       },
       {
         threshold: 0.1,
-        rootMargin: '-1px',
+        rootMargin: "-1px",
       },
     );
     if (element) {
@@ -61,7 +61,7 @@ export const useTimeline = () => {
   }, [active]);
 
   const toggleActive = () => {
-    setActive(prev => !prev);
+    setActive((prev) => !prev);
   };
 
   useOutsideClick(refModal, () => setActive(false));
@@ -75,4 +75,4 @@ export const useTimeline = () => {
     setActive,
     id,
   };
-}
+};

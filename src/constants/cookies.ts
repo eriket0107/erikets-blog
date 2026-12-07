@@ -1,3 +1,3 @@
-export const themeKeyCookie = "erikets-blog-theme"
+export const themeKeyCookie = "erikets-blog-theme";
 
-export const langKeyCookie = "erikets-blog-language"
+export const langKeyCookie = "erikets-blog-language";
