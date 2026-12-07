@@ -1,15 +1,15 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest";
 import { renderHook } from "@testing-library/react";
 import { RefObject } from "react";
 import { useOutsideClick } from "./index";
 
 describe("useOutsideClick", () => {
-  let mockCallback: ReturnType<typeof vi.fn>;
+  let mockCallback: Mock<(event: MouseEvent) => void>;
   let mockRef: RefObject<HTMLDivElement | null>;
   let mockElement: HTMLDivElement;
 
   beforeEach(() => {
-    mockCallback = vi.fn();
+    mockCallback = vi.fn<(event: MouseEvent) => void>();
     mockElement = document.createElement("div");
     document.body.appendChild(mockElement);
 

@@ -8,17 +8,23 @@ vi.mock("@/hooks/useOutsideClick", () => ({
 }));
 
 // Mock IntersectionObserver
-const mockIntersectionObserver = vi.fn();
 const mockObserve = vi.fn();
 const mockUnobserve = vi.fn();
+const mockDisconnect = vi.fn();
+let latestObserverCallback: (entries: IntersectionObserverEntry[]) => void;
 
-beforeEach(() => {
-  mockIntersectionObserver.mockReturnValue({
+const mockIntersectionObserver = vi.fn(function (
+  callback: (entries: IntersectionObserverEntry[]) => void,
+) {
+  latestObserverCallback = callback;
+  return {
     observe: mockObserve,
     unobserve: mockUnobserve,
-    disconnect: vi.fn(),
-  });
+    disconnect: mockDisconnect,
+  };
+});
 
+beforeEach(() => {
   vi.stubGlobal("IntersectionObserver", mockIntersectionObserver);
 
   // Mock document.body.style
@@ -58,21 +64,10 @@ describe("useTimeline", () => {
   });
 
   it("should set inView to true when element intersects", () => {
-    let observerCallback: (entries: IntersectionObserverEntry[]) => void;
-
-    mockIntersectionObserver.mockImplementation((callback) => {
-      observerCallback = callback;
-      return {
-        observe: mockObserve,
-        unobserve: mockUnobserve,
-        disconnect: vi.fn(),
-      };
-    });
-
     const { result } = renderHook(() => useTimeline());
 
     act(() => {
-      observerCallback([
+      latestObserverCallback([
         {
           isIntersecting: true,
           target: document.createElement("div"),
@@ -84,21 +79,10 @@ describe("useTimeline", () => {
   });
 
   it("should set inView to false when element does not intersect", () => {
-    let observerCallback: (entries: IntersectionObserverEntry[]) => void;
-
-    mockIntersectionObserver.mockImplementation((callback) => {
-      observerCallback = callback;
-      return {
-        observe: mockObserve,
-        unobserve: mockUnobserve,
-        disconnect: vi.fn(),
-      };
-    });
-
     const { result } = renderHook(() => useTimeline());
 
     act(() => {
-      observerCallback([
+      latestObserverCallback([
         {
           isIntersecting: false,
           target: document.createElement("div"),
@@ -110,13 +94,6 @@ describe("useTimeline", () => {
   });
 
   it("should cleanup observer on unmount", () => {
-    const mockDisconnect = vi.fn();
-    mockIntersectionObserver.mockImplementation(() => ({
-      observe: mockObserve,
-      unobserve: mockUnobserve,
-      disconnect: mockDisconnect,
-    }));
-
     const { unmount } = renderHook(() => useTimeline());
 
     unmount();
