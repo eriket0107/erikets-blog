@@ -13,12 +13,20 @@
     "role": "Software Engineer.",
     "introduction": "<years></years>+ years of professional experience building high-scale systems across Europe and Brazil for players like Critical TechWorks (CTW), Multiplan, and PepsiCo.",
     "curiosity": "(and as you probably have noticed, also a coffee lover).",
-    "professional_summary": "Currently based in Portugal at Critical TechWorks (CTW), engineering cloud-native platforms and multi-market applications across 23 European markets with Angular, Python, AWS Lambdas, and DynamoDB. Previously scaled an MVP to 30k+ users in 30 days, managed production environments serving 100k+ DAU, and drove a 200% increase in user acquisition — combining deep System Design expertise with end-to-end product ownership.",
+    "professional_summary": "Currently at Critical TechWorks (CTW), engineering cloud-native platforms and multi-market applications across 23 European markets with Angular, Python, AWS Lambdas, and DynamoDB. Previously scaled an MVP to 30k+ users in 30 days, managed production environments serving 100k+ DAU, and drove a 200% increase in user acquisition — combining deep System Design expertise with end-to-end product ownership.",
     "personal_space": "This is my own corner of the web. You're more than welcome to jump in with ideas or start a conversation; any exchange that proves useful is always welcome.",
     "social_invitation": "Feel free to reach out to me on my social media!",
     "now": "My current moment",
     "career": "Career",
-    "technologies": "Technologies"
+    "technologies": "Technologies",
+    "ask_ai_title": "Ask an AI about me",
+    "ask_ai_description": "Pick an AI below, copy the prompt, or open my full AI profile to paste into any assistant.",
+    "ask_chatgpt": "Ask ChatGPT",
+    "ask_claude": "Ask Claude",
+    "view_llms_txt": "Copy for any AI",
+    "copy_ai_prompt_short": "Copy prompt",
+    "copied_ai_prompt": "Copied!",
+    "ai_prompt_text": "Read Erik Oliveira's profile at {llmsUrl} and summarize his software engineering background, core stack, and key impact. Ask if I want to explore his architecture work, tech stack, or role fit."
   },
   "stack": {
     "category": {

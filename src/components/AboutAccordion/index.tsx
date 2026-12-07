@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { Timeline } from "@/components/Timeline";
-import { ExternalLink, Milestone, Wrench } from "lucide-react";
+import { Bot, ExternalLink, Milestone, Wrench } from "lucide-react";
 import {
   Accordion as AccordionDefault,
   AccordionContent,
@@ -15,6 +15,7 @@ import { useRef, useEffect, useState } from "react";
 import { Badge } from "../ui/badge";
 import { Typography } from "../Typography";
 import { Link } from "../Link";
+import { AskAiContent } from "./AskAiContent";
 
 export const AboutAccordion = () => {
   const t = useTranslations("AboutPage");
@@ -45,6 +46,27 @@ export const AboutAccordion = () => {
       onValueChange={setAccordionValue}
       ref={accordionRef}
     >
+      <AccordionItem value="ask-ai">
+        <AccordionTrigger
+          className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
+          id="ask-ai"
+          aria-describedby="ask-ai-description"
+        >
+          <div className="flex gap-2">
+            <Bot aria-hidden="true" size={30} />
+            {t("ask_ai_title")}
+          </div>
+        </AccordionTrigger>
+        <AccordionContent
+          className="flex flex-col gap-4"
+          id="ask-ai-description"
+          role="region"
+          aria-label={t("ask_ai_title")}
+        >
+          <AskAiContent />
+        </AccordionContent>
+      </AccordionItem>
+
       <AccordionItem value="career">
         <AccordionTrigger
           className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
@@ -65,6 +87,7 @@ export const AboutAccordion = () => {
           <Timeline />
         </AccordionContent>
       </AccordionItem>
+
       <AccordionItem value="toolset">
         <AccordionTrigger
           className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
