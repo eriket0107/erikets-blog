@@ -1,20 +1,8 @@
 "use client";
 import { useScroll, useSpring, motion } from "motion/react";
-import { useEffect, useRef } from "react";
 
 export const ScrollProgress = () => {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = document.querySelector(".screen-layout");
-    if (scrollContainer) {
-      ref.current = scrollContainer as HTMLElement;
-    }
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    container: ref,
-  });
+  const { scrollYProgress } = useScroll();
 
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,

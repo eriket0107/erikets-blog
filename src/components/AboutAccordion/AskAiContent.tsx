@@ -44,8 +44,8 @@ export const AskAiContent = () => {
         </Button>
       </div>
 
-      <div className="relative rounded-md border border-border/70 bg-slate-100/70 p-4 pr-28 dark:bg-gray-900/50">
-        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
+      <div className="relative rounded-md border border-border/70 bg-slate-100/70 p-4 pt-12 sm:pt-4 sm:pr-28 dark:bg-gray-900/50">
+        <p className="font-mono text-xs leading-relaxed wrap-anywhere text-muted-foreground">
           {prompt}
         </p>
         <Button

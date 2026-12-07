@@ -157,8 +157,11 @@ describe("useTimeline", () => {
     expect(result.current.active).toBe(false);
   });
 
-  it("should set body overflow when active", () => {
+  it("should lock body overflow only when active and restore previous value on close", () => {
+    document.body.style.overflow = "clip";
     const { result } = renderHook(() => useTimeline());
+
+    expect(document.body.style.overflow).toBe("clip");
 
     act(() => {
       result.current.setActive(true);
@@ -170,7 +173,7 @@ describe("useTimeline", () => {
       result.current.setActive(false);
     });
 
-    expect(document.body.style.overflow).toBe("auto");
+    expect(document.body.style.overflow).toBe("clip");
   });
 
   it("should cleanup keyboard event listener on unmount", () => {

@@ -83,7 +83,7 @@ export const About = async () => {
           <div className="col-span-2 flex flex-col gap-4 md:col-span-1 md:col-start-2">
             <Typography.P
               spacingTop={false}
-              className="space-0 p-0 text-lg text-accent-foreground"
+              className="p-0 text-lg text-accent-foreground"
             >
               {t.rich("introduction", {
                 br: () => <br />,

@@ -72,7 +72,7 @@ export default async function RootLayout({
       </head>
       <body
         className={cn(
-          `${roboto.className} overflow-x-hiden relative flex h-screen w-full flex-col overflow-y-scroll antialiased`,
+          `${roboto.className} relative flex min-h-dvh w-full flex-col overflow-x-clip antialiased`,
         )}
       >
         <NextTopLoader

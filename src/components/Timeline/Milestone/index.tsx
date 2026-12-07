@@ -23,7 +23,7 @@ export const Milestone = ({
             <motion.div
               layoutId={`card-${milestone.title}-${id}`}
               ref={refModal}
-              className="scrollbar- relative flex h-full w-full scrollbar-thumb-primary/40 scrollbar-track-transparent flex-col overflow-y-auto rounded-xl border bg-background shadow-2xl hover:scrollbar-thumb-primary/60 md:h-fit"
+              className="relative flex h-full w-full flex-col overflow-y-auto rounded-xl border bg-background shadow-2xl md:h-fit"
             >
               <motion.button
                 key={`button-${milestone.title}-${id}`}

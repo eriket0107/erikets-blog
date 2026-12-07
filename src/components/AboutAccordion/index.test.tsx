@@ -120,4 +120,30 @@ describe("AboutAccordion", () => {
       ).toBeInTheDocument();
     });
   });
+
+  it("should offset auto-scroll below fixed header and avoid inner scroll traps on career timeline", async () => {
+    const scrollIntoViewMock = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+
+    renderComponent();
+
+    const accordion = document.querySelector('[data-slot="accordion"]');
+    expect(accordion).toHaveClass("scroll-mt-28");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: messages.AboutPage.career }),
+    );
+
+    const careerRegion = screen.getByRole("region", {
+      name: "Career milestones and achievements",
+    });
+    expect(careerRegion).not.toHaveClass("overflow-y-scroll", "h-full");
+
+    await waitFor(() => {
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  });
 });

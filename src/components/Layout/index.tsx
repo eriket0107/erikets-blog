@@ -8,7 +8,8 @@ export const Layout = ({ children }: { children: ReactNode }) => {
       display="flex"
       direction="col"
       align="center"
-      className="screen-layout relative h-dvh overflow-auto text-primary dark:text-primary-foreground"
+      height="auto"
+      className="screen-layout relative min-h-dvh text-primary dark:text-primary-foreground"
     >
       {children}
     </Box>

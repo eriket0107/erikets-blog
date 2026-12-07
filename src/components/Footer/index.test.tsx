@@ -67,14 +67,16 @@ describe("Footer", () => {
     expect(linkedinLink).toHaveAttribute("target", "_blank");
   });
 
-  it("should have correct styling classes for copyright text", () => {
+  it("should have responsive styling classes without fixed mobile overflow width", () => {
     const copyrightText = screen.getByText(/by: Erik Oliveira ⓒ -/);
 
     expect(copyrightText).toHaveClass(
       "text-muted-foreground",
-      "w-[450px]",
+      "w-auto",
+      "min-w-0",
       "md:w-full",
     );
+    expect(copyrightText).not.toHaveClass("w-[450px]");
   });
 
   it("should hide social link titles on mobile and show on desktop", () => {
