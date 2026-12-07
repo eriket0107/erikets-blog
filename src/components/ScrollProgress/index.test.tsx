@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render } from "@testing-library/react";
+import { useScroll } from "motion/react";
 import { ScrollProgress } from ".";
 
 // Mock motion/react
@@ -20,18 +21,16 @@ vi.mock("motion/react", () => ({
 describe("ScrollProgress", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    // Mock querySelector for scroll container
-    document.querySelector = vi.fn((selector) => {
-      if (selector === ".screen-layout") {
-        return document.createElement("div");
-      }
-      return null;
-    });
   });
 
   it("should render ScrollProgress component", () => {
     const { container } = render(<ScrollProgress />);
     expect(container).toBeInTheDocument();
+  });
+
+  it("should track viewport scroll without binding a nested container", () => {
+    render(<ScrollProgress />);
+    expect(useScroll).toHaveBeenCalledWith();
   });
 
   it("should render with scroll-indicator id", () => {

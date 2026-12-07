@@ -168,3 +168,21 @@ As verified against the repository baseline:
 1. **TypeScript error (1):** `src/components/Timeline/Milestone/index.test.tsx:182` spreads `...mockUseTimeline` instead of `...mockUseTimelineReturn`.
 2. **ESLint warnings (4, 0 errors):** 3 `react-hooks/set-state-in-effect` warnings (`src/components/Timeline/Milestone/useMilestone.ts`, `src/hooks/useHash/index.ts`, `src/hooks/usePostSearch/index.ts`) and 1 `react-hooks/incompatible-library` warning (`src/components/VirtualizedPostFeed/index.tsx`).
 3. **Content path mismatch:** `src/lib/posts/index.ts` expects `posts/ready/<locale>` in production, which is not yet created, and `.gitignore` ignores `posts/mocks/*` (plural) rather than `posts/mock/*`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

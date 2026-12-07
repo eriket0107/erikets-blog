@@ -11,8 +11,13 @@ describe("Layout component", () => {
     );
     const mainElement = container.firstChild;
     expect(mainElement).toHaveClass(
-      "text-primary dark:text-primary-foreground screen-layout relative h-dvh overflow-auto",
+      "screen-layout",
+      "relative",
+      "min-h-dvh",
+      "text-primary",
+      "dark:text-primary-foreground",
     );
+    expect(mainElement).not.toHaveClass("h-dvh", "overflow-auto");
   });
 
   it("should render children", () => {

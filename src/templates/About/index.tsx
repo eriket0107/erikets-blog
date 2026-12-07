@@ -23,8 +23,8 @@ export const About = async () => {
     now.getFullYear() -
     birthDate.getFullYear() -
     (now.getMonth() < birthDate.getMonth() ||
-      (now.getMonth() === birthDate.getMonth() &&
-        now.getDate() < birthDate.getDate())
+    (now.getMonth() === birthDate.getMonth() &&
+      now.getDate() < birthDate.getDate())
       ? 1
       : 0);
   const currentYear = now.getFullYear();
@@ -43,14 +43,14 @@ export const About = async () => {
             <Image
               alt="Erik Oliveira's profile picture"
               src={ProfileImage.src}
-              className="border-accent-foreground block aspect-[115/140] rounded-md border-2 object-cover md:hidden"
+              className="block aspect-[115/140] rounded-md border-2 border-accent-foreground object-cover md:hidden"
               width={115}
               height={140}
             />
             <Image
               alt="Erik Oliveira's profile picture"
               src={ProfileImage.src}
-              className="border-accent-foreground hidden rounded-md border-2 object-cover md:block"
+              className="hidden rounded-md border-2 border-accent-foreground object-cover md:block"
               width={330}
               height={300}
             />
@@ -74,7 +74,7 @@ export const About = async () => {
               </Tooltip>
             </Typography.H2>
 
-            <Typography.H4 className="text-accent-foreground text-lg sm:text-xl md:text-3xl">
+            <Typography.H4 className="text-lg text-accent-foreground sm:text-xl md:text-3xl">
               {t("role")}
             </Typography.H4>
             <Location />
@@ -83,7 +83,7 @@ export const About = async () => {
           <div className="col-span-2 flex flex-col gap-4 md:col-span-1 md:col-start-2">
             <Typography.P
               spacingTop={false}
-              className="text-accent-foreground space-0 p-0 text-lg"
+              className="p-0 text-lg text-accent-foreground"
             >
               {t.rich("introduction", {
                 br: () => <br />,
@@ -92,7 +92,7 @@ export const About = async () => {
             </Typography.P>
             <Typography.P
               spacingTop={false}
-              className="text-accent-foreground max-w-full text-lg"
+              className="max-w-full text-lg text-accent-foreground"
             >
               {t("professional_summary")}
             </Typography.P>

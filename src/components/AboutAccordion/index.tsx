@@ -27,20 +27,23 @@ export const AboutAccordion = () => {
   );
 
   useEffect(() => {
-    if (!!accordionValue && accordionRef.current) {
-      setTimeout(() => {
-        accordionRef.current?.scrollIntoView({
-          behavior: "smooth",
-        });
-      }, 100);
-    }
+    if (!accordionValue || !accordionRef.current) return;
+
+    const timer = setTimeout(() => {
+      accordionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 200);
+
+    return () => clearTimeout(timer);
   }, [accordionValue]);
 
   return (
     <AccordionDefault
       type="single"
       collapsible
-      className="animate-fade-in-slow text-primary w-full px-4"
+      className="animate-fade-in-slow w-full scroll-mt-28 px-4 text-primary"
       aria-label="Professional information sections"
       value={accordionValue}
       onValueChange={setAccordionValue}
@@ -48,7 +51,7 @@ export const AboutAccordion = () => {
     >
       <AccordionItem value="ask-ai">
         <AccordionTrigger
-          className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
+          className="cursor-pointer text-2xl transition-all transition-discrete hover:scale-98"
           id="ask-ai"
           aria-describedby="ask-ai-description"
         >
@@ -69,7 +72,7 @@ export const AboutAccordion = () => {
 
       <AccordionItem value="career">
         <AccordionTrigger
-          className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
+          className="cursor-pointer text-2xl transition-all transition-discrete hover:scale-98"
           id="milestones"
           aria-describedby="milestones-description"
         >
@@ -79,7 +82,7 @@ export const AboutAccordion = () => {
           </div>
         </AccordionTrigger>
         <AccordionContent
-          className="flex h-full flex-col gap-4 overflow-y-scroll text-balance"
+          className="flex flex-col gap-4 text-balance"
           id="milestones-description"
           role="region"
           aria-label="Career milestones and achievements"
@@ -90,7 +93,7 @@ export const AboutAccordion = () => {
 
       <AccordionItem value="toolset">
         <AccordionTrigger
-          className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
+          className="cursor-pointer text-2xl transition-all transition-discrete hover:scale-98"
           id="technologies"
           aria-describedby="toolset-description"
         >
@@ -111,14 +114,14 @@ export const AboutAccordion = () => {
 
             return (
               <div key={category} className="cursor-default">
-                <Typography.H4 className="text-accent-foreground mb-2 text-lg font-bold">
+                <Typography.H4 className="mb-2 text-lg font-bold text-accent-foreground">
                   {tStack(`category.${category}`)}
                 </Typography.H4>
                 <div className="flex flex-wrap gap-2">
                   {items.map((item) => (
                     <Badge
                       key={item.name}
-                      className="dark:bg-background text-accent-foreground border-accent gap-2 border bg-gray-200 px-4 py-2 transition-all hover:scale-95"
+                      className="gap-2 border border-accent bg-gray-200 px-4 py-2 text-accent-foreground transition-all hover:scale-95 dark:bg-background"
                     >
                       <Image
                         src={item.src}
@@ -138,7 +141,7 @@ export const AboutAccordion = () => {
 
       <AccordionItem value="resume">
         <AccordionTrigger
-          className="transform-all cursor-pointer text-2xl transition-discrete hover:scale-98"
+          className="cursor-pointer text-2xl transition-all transition-discrete hover:scale-98"
           hasChevron={false}
           id="resume"
           aria-label="Download Erik's resume"
