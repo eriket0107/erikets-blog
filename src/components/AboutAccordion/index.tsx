@@ -15,7 +15,7 @@ import { useRef, useEffect, useState } from "react";
 import { Badge } from "../ui/badge";
 import { Typography } from "../Typography";
 import { Link } from "../Link";
-import { AskAiContent } from "./AskAiContent";
+import { AskAiContent } from "@/components/AskAiContent";
 
 export const AboutAccordion = () => {
   const t = useTranslations("AboutPage");
