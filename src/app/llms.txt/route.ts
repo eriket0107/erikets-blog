@@ -1,8 +1,8 @@
 import { REVALIDATE_SECONDS } from "@/constants/revalidate";
 import { buildLlmsTxt } from "@/lib/profile";
 
-// Next.js segment config requires a static literal; matches REVALIDATE_SECONDS.ONE_DAY
-export const revalidate = 86400;
+// Next.js segment config requires a static literal; matches REVALIDATE_SECONDS.FOUR_HOURS
+export const revalidate = 14400;
 
 export async function GET() {
   const body = await buildLlmsTxt();
@@ -11,7 +11,7 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": `public, max-age=${REVALIDATE_SECONDS.ONE_HOUR}, s-maxage=${REVALIDATE_SECONDS.ONE_DAY}`,
+      "Cache-Control": `public, max-age=${REVALIDATE_SECONDS.ONE_HOUR}, s-maxage=${REVALIDATE_SECONDS.FOUR_HOURS}`,
     },
   });
 }

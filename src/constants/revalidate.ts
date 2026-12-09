@@ -7,5 +7,6 @@ export const REVALIDATE = {
 
 export const REVALIDATE_SECONDS = {
   ONE_HOUR: 60 * 60,
+  FOUR_HOURS: 60 * 60 * 4,
   ONE_DAY: 60 * 60 * 24,
 } as const;
