@@ -11,20 +11,25 @@ import {
 import { STACK_CATEGORIES, getSortedCategoryItems } from "@/constants/Stack";
 
 import { useTranslations } from "next-intl";
-import { useRef, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "../ui/badge";
 import { Typography } from "../Typography";
 import { Link } from "../Link";
 import { AskAiContent } from "@/components/AskAiContent";
+import { useOutsideClick } from "@/hooks/useOutsideClick";
 
 export const AboutAccordion = () => {
   const t = useTranslations("AboutPage");
   const tStack = useTranslations("stack");
   const accordionRef = useRef<HTMLDivElement>(null);
 
-  const [accordionValue, setAccordionValue] = useState<string | undefined>(
-    undefined,
-  );
+  const [accordionValue, setAccordionValue] = useState<string>("");
+
+  const handleCloseAccordion = useCallback(() => {
+    setAccordionValue("");
+  }, []);
+
+  useOutsideClick(accordionRef, handleCloseAccordion);
 
   useEffect(() => {
     if (!accordionValue || !accordionRef.current) return;
