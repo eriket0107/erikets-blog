@@ -1,14 +1,10 @@
+import { sortMilestonesByEndDateDesc } from "@/lib/milestones";
 import { Box } from "../Box";
 import { Expertise } from "../Expertise";
 import { Milestone } from "./Milestone";
 
 export const Timeline = () => {
-  const SORTED_MILESTONES = [...Expertise()].sort((a, b) => {
-    const dateA = a.endDate || "";
-    const dateB = b.endDate || "";
-    if (dateB > dateA) return 1;
-    else return -1;
-  });
+  const SORTED_MILESTONES = sortMilestonesByEndDateDesc(Expertise());
 
   return (
     <Box className="relative flex flex-col items-start gap-4">

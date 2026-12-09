@@ -1,5 +1,6 @@
 import enMessages from "../../../messages/en.json";
 import { SOCIAL_PROFILES } from "@/constants/socialProfiles";
+import { formatMilestonesMarkdown } from "@/lib/milestones";
 
 const GOOGLE_DOC_ID_REGEX =
   /^https:\/\/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/;
@@ -66,12 +67,16 @@ export const buildLlmsTxt = async (options?: {
     String(years),
   );
 
+  const careerMilestones = formatMilestonesMarkdown(enMessages.Milestones);
+
   const body = cv
     ? cv
     : [
         `> ${enMessages.AboutPage.role} Based in Braga, Portugal. ${intro}`,
         "",
-        enMessages.AboutPage.professional_summary,
+        "## Career Experience",
+        "",
+        careerMilestones,
       ].join("\n");
 
   const links = [

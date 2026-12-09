@@ -79,7 +79,7 @@ describe("profile /llms.txt builder", () => {
     );
   });
 
-  it("should fall back to AboutPage summary when CV fetch fails", async () => {
+  it("should fall back to Career accordion milestones when CV fetch fails", async () => {
     const failingFetcher = vi.fn().mockRejectedValue(new Error("offline"));
     const markdown = await buildLlmsTxt({
       resumeUrl: "https://docs.google.com/document/d/doc123/edit",
@@ -87,8 +87,25 @@ describe("profile /llms.txt builder", () => {
     });
 
     expect(markdown).toContain("# Erik Oliveira — Coffee & Vanilla Code");
-    expect(markdown).toContain("Critical TechWorks (CTW)");
-    expect(markdown).toContain("## Links");
+    expect(markdown).toContain("## Career Experience");
+    expect(markdown).toContain(
+      "### Software Engineer — Critical TechWorks (CTW), Portugal (10/2026 - Present)",
+    );
+    expect(markdown).toContain(
+      "### Software Engineer — Multiplan Empreendimentos S.A, RJ (11/2023 - 10/2026)",
+    );
+    expect(markdown).toContain(
+      "### Software Engineer — Latop (PepsiCo) (07/2024 - 09/2025)",
+    );
+    expect(markdown).toContain(
+      "### Software Engineer — Neurogram (04/2024 - 09/2024)",
+    );
+    expect(markdown).toContain(
+      "### Software Engineer Jr — Multiplan Empreendimentos S.A, RJ (02/2022 - 11/2023)",
+    );
+    expect(markdown).toContain("**Angular**");
+    expect(markdown).not.toMatch(/<\/?strong>/i);
     expect(markdown).not.toContain("<years>");
+    expect(markdown).toContain("## Links");
   });
 });
