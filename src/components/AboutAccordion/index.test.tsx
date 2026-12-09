@@ -7,7 +7,12 @@ import { AboutAccordion } from "./index";
 const renderComponent = () =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <AboutAccordion />
+      <div>
+        <button type="button" data-testid="outside-element">
+          Outside
+        </button>
+        <AboutAccordion />
+      </div>
     </NextIntlClientProvider>,
   );
 
@@ -71,5 +76,78 @@ describe("AboutAccordion", () => {
         block: "start",
       });
     });
+  });
+
+  it("should close an expanded accordion item when clicking outside AboutAccordion", () => {
+    renderComponent();
+
+    const askAiTrigger = screen.getByRole("button", {
+      name: messages.AboutPage.ask_ai_title,
+    });
+    expect(askAiTrigger).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(askAiTrigger);
+    expect(askAiTrigger).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.mouseDown(screen.getByTestId("outside-element"));
+    expect(askAiTrigger).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(askAiTrigger);
+    expect(askAiTrigger).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("should keep the accordion open when clicking inside accordion content", () => {
+    renderComponent();
+
+    const askAiTrigger = screen.getByRole("button", {
+      name: messages.AboutPage.ask_ai_title,
+    });
+    fireEvent.click(askAiTrigger);
+    expect(askAiTrigger).toHaveAttribute("aria-expanded", "true");
+
+    const description = screen.getByText(messages.AboutPage.ask_ai_description);
+    fireEvent.mouseDown(description);
+    fireEvent.click(description);
+
+    expect(askAiTrigger).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("should keep career accordion open when interacting with Milestone modal and its backdrop, then close on outside click", async () => {
+    renderComponent();
+
+    const careerTrigger = screen.getByRole("button", {
+      name: messages.AboutPage.career,
+    });
+    fireEvent.click(careerTrigger);
+    expect(careerTrigger).toHaveAttribute("aria-expanded", "true");
+
+    const [milestoneHeading] = screen.getAllByRole("heading", {
+      level: 4,
+      name: messages.Milestones.ctw.title,
+    });
+    fireEvent.click(milestoneHeading);
+
+    const modalHeading = await screen.findByRole("heading", {
+      level: 3,
+      name: messages.Milestones.ctw.title,
+    });
+    expect(modalHeading).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("hidden");
+
+    fireEvent.mouseDown(modalHeading);
+    expect(careerTrigger).toHaveAttribute("aria-expanded", "true");
+    expect(document.body.style.overflow).toBe("hidden");
+
+    const backdrop = document.querySelector(".fixed.inset-0");
+    expect(backdrop).not.toBeNull();
+    fireEvent.mouseDown(backdrop!);
+
+    await waitFor(() => {
+      expect(document.body.style.overflow).toBe("");
+    });
+    expect(careerTrigger).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.mouseDown(screen.getByTestId("outside-element"));
+    expect(careerTrigger).toHaveAttribute("aria-expanded", "false");
   });
 });
