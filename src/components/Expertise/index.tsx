@@ -1,55 +1,11 @@
 import { MilestoneType } from "@/interfaces/milestone";
+import { MILESTONE_CONFIGS } from "@/lib/milestones";
 import { cn } from "@/utils";
 import { useTranslations } from "next-intl";
 
 const listClass = "list-disc pl-4 space-y-1";
 const highlightClass =
   "text-[var(--expertise-highlight)] bg-transparent font-bold px-[2px] rounded";
-
-interface MilestoneConfig {
-  id: number;
-  key: string;
-  startDate: string;
-  endDate?: string;
-  itemCount: number;
-}
-
-const MILESTONE_CONFIGS: MilestoneConfig[] = [
-  {
-    id: 1,
-    key: "ctw",
-    startDate: "2026-10-06",
-    itemCount: 3,
-  },
-  {
-    id: 2,
-    key: "multiplan",
-    startDate: "2023-11-01",
-    endDate: "2026-10-06",
-    itemCount: 6,
-  },
-  {
-    id: 3,
-    key: "multiplan_jr",
-    startDate: "2022-02-01",
-    endDate: "2023-11-01",
-    itemCount: 3,
-  },
-  {
-    id: 4,
-    key: "pepsico",
-    startDate: "2024-07-01",
-    endDate: "2025-09-30",
-    itemCount: 3,
-  },
-  {
-    id: 5,
-    key: "neurogram",
-    startDate: "2024-04-01",
-    endDate: "2024-09-30",
-    itemCount: 3,
-  },
-];
 
 export const Expertise = (): MilestoneType[] => {
   const t = useTranslations("Milestones");
