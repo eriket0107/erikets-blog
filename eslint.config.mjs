@@ -6,6 +6,7 @@ import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 const ignoredUnknownClasses = [
   "^animate-fade-in(-fast|-slow)?$",
   "^animate-(waving|progress|shine)$",
+  "^animate-(filter-enter|card-enter|reveal-down)$",
   "^text-gradient$",
   "^border-gradient$",
   "^hover:border-bottom-gradient$",
