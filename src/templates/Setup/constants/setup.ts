@@ -18,12 +18,33 @@ export const SETUP_HARDWARE_SUBGROUPS: readonly SetupSubgroupKey[] = [
 ];
 
 /**
- * Canonical Setup item catalog.
+ * Canonical Setup (`/setup`) item catalog.
  *
- * Updating items:
- * - Add/edit product links (`href`) or images (`photo: { src }`) directly below.
- * - Add or edit `name`, `role`, `howIUse`, `whyIChose`, and `specs` arrays in `messages/en.json` and `messages/br.json`.
- * - `missingDetails` tracks personal notes, photos, product links, or exact models still pending input from Erik.
+ * How to add a new item:
+ * 1. Optional photo: place `public/images/setup/<id>.webp` (or import from `src/assets/`).
+ * 2. Append an entry to `SETUP_ITEMS` below:
+ *    ```ts
+ *    {
+ *      id: "new_item_id",
+ *      category: "hardware", // "hardware" | "apps" | "ai" | "workflow"
+ *      subgroup: "peripherals", // optional, hardware only: "workstations" | "peripherals" | "audio_mobile"
+ *      href: "https://example.com/product", // optional
+ *      photo: { src: "/images/setup/new_item_id.webp" }, // optional
+ *      missingDetails: ["photo", "whyIChose"], // optional pending tracker
+ *    }
+ *    ```
+ * 3. Add matching localized keys under `SetupPage.items.new_item_id` in BOTH `messages/en.json` and `messages/br.json`:
+ *    ```json
+ *    "new_item_id": {
+ *      "name": "Product Name",
+ *      "role": "Short factual subtitle (optional)",
+ *      "howIUse": "How I use it day to day (optional)",
+ *      "whyIChose": "Why I picked it (optional)",
+ *      "photoAlt": "Alt text when photo is set (optional)",
+ *      "specs": ["Spec 1", "Spec 2"]
+ *    }
+ *    ```
+ * 4. Run `pnpm precommit` to validate unique IDs, locale parity, dash-free copy, and SSR rendering.
  */
 export const SETUP_ITEMS: readonly SetupItemConfig[] = [
   {

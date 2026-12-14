@@ -141,7 +141,7 @@ const resolveItem = (
   getOpenLinkAriaLabel: (name: string) => string,
 ): ResolvedSetupItem => {
   const name = message?.name ?? item.id;
-  const specs = item.hasSpecs ? message?.specs : undefined;
+  const specs = item.hasSpecs === false ? undefined : message?.specs;
 
   return {
     id: item.id,

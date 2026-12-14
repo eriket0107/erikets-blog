@@ -139,6 +139,60 @@ describe("setupFilters", () => {
     expect(pc?.specsLabel).toBe("Specs (8)");
   });
 
+  it("renders specs automatically when present in messages unless hasSpecs is false", () => {
+    const t = createTranslator({
+      locale: "en",
+      messages: enMessages,
+      namespace: "SetupPage",
+    });
+
+    const groups = resolveSetupGroups({
+      items: [
+        { id: "sample_with_specs", category: "apps" },
+        { id: "sample_hidden_specs", category: "apps", hasSpecs: false },
+      ],
+      categories: SETUP_CATEGORIES,
+      itemMessages: {
+        sample_with_specs: {
+          name: "Sample Tool",
+          specs: ["Feature A", "Feature B"],
+        },
+        sample_hidden_specs: {
+          name: "Hidden Specs Tool",
+          specs: ["Internal Detail"],
+        },
+      },
+      getCategoryTitle: (category) => t(`categories.${category}.title`),
+      getSubgroupTitle: (subgroup) => t(`subgroups.${subgroup}`),
+      getSpecsLabel: (count) => t("view_specs", { count }),
+      getOpenLinkAriaLabel: (name) => t("open_link_aria", { name }),
+    });
+
+    const appsItems = groups[0]?.subgroups[0]?.items ?? [];
+    expect(appsItems[0]?.specs).toEqual(["Feature A", "Feature B"]);
+    expect(appsItems[0]?.specsLabel).toBe("Specs (2)");
+    expect(appsItems[1]?.specs).toBeUndefined();
+    expect(appsItems[1]?.specsLabel).toBeUndefined();
+  });
+
+  it("enforces unique item IDs, hardware-only subgroups, and zero orphaned message keys", () => {
+    const ids = SETUP_ITEMS.map((item) => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    for (const item of SETUP_ITEMS) {
+      if (item.subgroup) {
+        expect(item.category).toBe("hardware");
+      }
+    }
+
+    const configuredIds = new Set(ids);
+    const enItemKeys = Object.keys(enMessages.SetupPage.items).sort();
+    const brItemKeys = Object.keys(brMessages.SetupPage.items).sort();
+
+    expect(enItemKeys).toEqual([...configuredIds].sort());
+    expect(brItemKeys).toEqual([...configuredIds].sort());
+  });
+
   it("flags items missing personal notes, photos, links, or exact models", () => {
     const missing = getSetupMissingDetails(SETUP_ITEMS);
     expect(missing).toHaveLength(SETUP_ITEMS.length);
