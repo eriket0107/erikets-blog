@@ -35,3 +35,6 @@
 
 7. **Personal Workspace Privacy Boundary**:
    - **NEVER** publish, expose, link, or reference `eriket-agentic-space` (its repository name, URL, internal `.agents/` skills, or personal agent workspace setup) anywhere in `erikets-blog` pages, components, copy, or public metadata.
+
+8. **UI & Prose Copy Style (No Dashes in Texts)**:
+   - **NEVER** use em dashes (`—`), en dashes (`–`), or standalone dashes (`-`) in user-facing UI copy, subtitles, descriptions, or blog texts. Prefer periods, commas, colons, or middle dots (`·`).
