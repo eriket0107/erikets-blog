@@ -129,36 +129,45 @@ export const SparklesCore = (props: ParticlesProps) => {
                     retries: 0,
                   },
                 },
-                color: {
-                  value: particleColor || "#ffffff",
-                  animation: {
-                    h: {
-                      count: 0,
-                      enable: false,
-                      speed: 1,
-                      decay: 0,
-                      delay: 0,
-                      sync: true,
-                      offset: 0,
+                paint: {
+                  color: {
+                    value: particleColor || "#ffffff",
+                    animation: {
+                      h: {
+                        count: 0,
+                        enable: false,
+                        speed: 1,
+                        decay: 0,
+                        delay: 0,
+                        sync: true,
+                        offset: 0,
+                      },
+                      s: {
+                        count: 0,
+                        enable: false,
+                        speed: 1,
+                        decay: 0,
+                        delay: 0,
+                        sync: true,
+                        offset: 0,
+                      },
+                      l: {
+                        count: 0,
+                        enable: false,
+                        speed: 1,
+                        decay: 0,
+                        delay: 0,
+                        sync: true,
+                        offset: 0,
+                      },
                     },
-                    s: {
-                      count: 0,
-                      enable: false,
-                      speed: 1,
-                      decay: 0,
-                      delay: 0,
-                      sync: true,
-                      offset: 0,
-                    },
-                    l: {
-                      count: 0,
-                      enable: false,
-                      speed: 1,
-                      decay: 0,
-                      delay: 0,
-                      sync: true,
-                      offset: 0,
-                    },
+                  },
+                  fill: {
+                    enable: true,
+                    opacity: 1,
+                  },
+                  stroke: {
+                    width: 0,
                   },
                 },
                 effect: {
@@ -276,9 +285,6 @@ export const SparklesCore = (props: ParticlesProps) => {
                     startValue: "random",
                     destroy: "none",
                   },
-                },
-                stroke: {
-                  width: 0,
                 },
                 zIndex: {
                   value: 0,
