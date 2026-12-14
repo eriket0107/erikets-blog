@@ -28,3 +28,7 @@
 5. **Branch & Commit Hygiene**:
    - Never commit or push directly to `master`, `main`, or `develop`.
    - Use Conventional Commits (`<type>(<scope>): <description>`) and `.github/PULL_REQUEST_TEMPLATE.md` for PRs.
+
+6. **Deployment & Environment Variables (Vercel Env + GitHub CD Redeploy)**:
+   - Configure `.env` variables for `preview` and `production` in **Vercel** (`.github/workflows/cd.yml` pulls them via `vercel pull` before `vercel build` + `vercel deploy --prebuilt`) and keep `.env.example` in sync.
+   - Because deployments run from GitHub Actions (`cd.yml`) rather than Vercel Git integration, after updating any env variable in Vercel you must trigger a new deploy via **GitHub Actions (`cd.yml`)** — redeploying from the Vercel dashboard will not rebuild with the new values.

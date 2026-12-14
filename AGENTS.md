@@ -138,6 +138,8 @@ pnpm typecheck    # Generate Next.js route/asset types (`next typegen`) and run 
 
 ### Environment Variables
 
+> **Vercel Env + GitHub Actions Redeploy:** Environment variables (`.env` values for `preview` and `production`) are still configured in **Vercel** — `.github/workflows/cd.yml` fetches them via `vercel pull --yes --environment="$TARGET_ENV"` before running `vercel build` and `vercel deploy --prebuilt`. However, because deployments are triggered from **GitHub Actions** (not Vercel Git integration, `"git": { "deploymentEnabled": false }` in `vercel.json`), redeploying from the Vercel dashboard will **not** rebuild with updated `NEXT_PUBLIC_*` variables. After adding or updating an env variable in Vercel (and `.env.example` locally), trigger a fresh deploy via GitHub Actions (`cd.yml` via `workflow_dispatch`, PR, or push).
+
 See `.env.example`:
 
 - `NEXT_PUBLIC_NODE_ENV`
@@ -145,6 +147,7 @@ See `.env.example`:
 - `NEXT_PUBLIC_API_MOCK`
 - `NEXT_PUBLIC_API_DELAY`
 - `NEXT_PUBLIC_RESUME_URL` (used by `src/app/[locale]/(pages)/resume/page.tsx`)
+- `NEXT_PUBLIC_SITE_URL`
 
 ---
 
