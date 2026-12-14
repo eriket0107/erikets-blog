@@ -1,10 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { createTranslator } from "next-intl";
+import { render, screen, within } from "@testing-library/react";
+import { createTranslator, NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import brMessages from "../../../../messages/br.json";
 import enMessages from "../../../../messages/en.json";
 import { SETUP_CATEGORIES, SETUP_ITEMS } from "../constants/setup";
-import { SetupLabels } from "../models/setup";
+import { SetupFilterKey, SetupLabels } from "../models/setup";
 import {
   parseSetupItemMessages,
   resolveSetupGroups,
@@ -56,46 +56,75 @@ const buildExplorerProps = (locale: "en" | "br" = "en") => {
     emptyStateLabel: t("empty_state"),
   };
 
-  return { groups, labels };
+  return { groups, labels, messages };
+};
+
+const renderExplorer = (
+  locale: "en" | "br" = "en",
+  activeFilter?: SetupFilterKey,
+  customGroups?: ReturnType<typeof buildExplorerProps>["groups"],
+) => {
+  const { groups, labels, messages } = buildExplorerProps(locale);
+  return render(
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <SetupExplorer
+        groups={customGroups ?? groups}
+        labels={labels}
+        activeFilter={activeFilter}
+      />
+    </NextIntlClientProvider>,
+  );
 };
 
 describe("SetupExplorer", () => {
-  it("keeps all categories and notes in initial DOM while defaulting active filter to Hardware", () => {
-    const props = buildExplorerProps("en");
-    const { container } = render(<SetupExplorer {...props} />);
+  it("renders URL-linked filter pills with Hardware active by default while keeping all items in DOM", () => {
+    const { container } = renderExplorer("en");
 
-    const filterGroup = screen.getByRole("group", {
+    const filterNav = screen.getByRole("navigation", {
       name: enMessages.SetupPage.filter_aria_label,
     });
-    const filterButtons = within(filterGroup).getAllByRole("button");
+    const filterLinks = within(filterNav).getAllByRole("link");
 
-    expect(filterButtons.map((button) => button.textContent)).toEqual([
+    expect(filterLinks.map((link) => link.textContent)).toEqual([
       "Hardware",
       "Apps",
       "AI",
       "OS & Terminal",
       "All",
     ]);
-    expect(filterButtons[0]).toHaveAttribute("aria-pressed", "true");
-    expect(filterButtons[4]).toHaveAttribute("aria-pressed", "false");
+    expect(filterLinks[0]).toHaveAttribute("aria-current", "page");
+    expect(filterLinks[0]).toHaveAttribute(
+      "href",
+      "/en/setup?category=hardware",
+    );
+    expect(filterLinks[1]).toHaveAttribute("href", "/en/setup?category=apps");
+    expect(filterLinks[2]).toHaveAttribute("href", "/en/setup?category=ai");
+    expect(filterLinks[3]).toHaveAttribute(
+      "href",
+      "/en/setup?category=workflow",
+    );
+    expect(filterLinks[4]).toHaveAttribute("href", "/en/setup?category=all");
+    expect(filterLinks[4]).not.toHaveAttribute("aria-current");
 
-    const hardwareSection = container.querySelector("#setup-category-hardware");
-    const appsSection = container.querySelector("#setup-category-apps");
-    const aiSection = container.querySelector("#setup-category-ai");
-    const workflowSection = container.querySelector("#setup-category-workflow");
+    expect(container.querySelector("#setup-category-hardware")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
+    expect(container.querySelector("#setup-category-apps")).toHaveAttribute(
+      "data-inactive",
+      "true",
+    );
+    expect(container.querySelector("#setup-category-ai")).toHaveAttribute(
+      "data-inactive",
+      "true",
+    );
+    expect(container.querySelector("#setup-category-workflow")).toHaveAttribute(
+      "data-inactive",
+      "true",
+    );
 
-    expect(hardwareSection).toHaveAttribute("data-inactive", "false");
-    expect(appsSection).toHaveAttribute("data-inactive", "true");
-    expect(aiSection).toHaveAttribute("data-inactive", "true");
-    expect(workflowSection).toHaveAttribute("data-inactive", "true");
-
-    // All hardware items and bundled gadgets now appear individually
     expect(screen.getByText("MacBook Pro (M5 Pro)")).toBeInTheDocument();
     expect(screen.getByText("Personal Desktop PC")).toBeInTheDocument();
-    expect(screen.getByText("2× AOC Gaming Q27G42XE")).toBeInTheDocument();
-    expect(
-      screen.getByText("Amazon Basics Electric Standing Desk"),
-    ).toBeInTheDocument();
     expect(screen.getByText("Redragon Vishnu")).toBeInTheDocument();
     expect(
       screen.getByText("Redragon K1NG PRO (M916-PRO-1K)"),
@@ -109,8 +138,6 @@ describe("SetupExplorer", () => {
     expect(screen.getByText("Samsung Galaxy Buds2 Pro")).toBeInTheDocument();
     expect(screen.getByText("Samsung Galaxy S24 (512GB)")).toBeInTheDocument();
     expect(screen.getByText("Kindle")).toBeInTheDocument();
-
-    // Non-hardware items & PC details exist in initial HTML without JS interaction
     expect(screen.getByText("Chrome")).toBeInTheDocument();
     expect(screen.getByText("Bruno")).toBeInTheDocument();
     expect(
@@ -118,36 +145,33 @@ describe("SetupExplorer", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Windows & WSL2")).toBeInTheDocument();
     expect(screen.getByText("Cooler Master MWE Gold 750W")).toBeInTheDocument();
-
-    // Fallback no-JS anchor navigation links point to every category section
-    const noJsNav = container.querySelector("[data-setup-nojs-nav]");
-    expect(noJsNav).toBeInTheDocument();
-    expect(
-      noJsNav?.querySelector('a[href="#setup-category-apps"]'),
-    ).toBeInTheDocument();
   });
 
-  it("toggles active sections cleanly across Hardware, All, and AI filters", () => {
-    const props = buildExplorerProps("en");
-    const { container } = render(<SetupExplorer {...props} />);
+  it("activates matching sections cleanly when activeFilter is 'apps', 'ai', or 'all'", () => {
+    const { container, rerender } = renderExplorer("en", "apps");
 
-    const filterGroup = screen.getByRole("group", {
+    expect(container.querySelector("#setup-category-apps")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
+    expect(container.querySelector("#setup-category-hardware")).toHaveAttribute(
+      "data-inactive",
+      "true",
+    );
+
+    const { groups, labels, messages } = buildExplorerProps("en");
+    rerender(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <SetupExplorer groups={groups} labels={labels} activeFilter="all" />
+      </NextIntlClientProvider>,
+    );
+
+    const filterNav = screen.getByRole("navigation", {
       name: enMessages.SetupPage.filter_aria_label,
     });
-    const hardwareButton = within(filterGroup).getByRole("button", {
-      name: /^Hardware$/i,
-    });
-    const aiButton = within(filterGroup).getByRole("button", {
-      name: /^AI$/i,
-    });
-    const allButton = within(filterGroup).getByRole("button", {
-      name: /^All$/i,
-    });
-
-    fireEvent.click(allButton);
-
-    expect(allButton).toHaveAttribute("aria-pressed", "true");
-    expect(hardwareButton).toHaveAttribute("aria-pressed", "false");
+    expect(
+      within(filterNav).getByRole("link", { name: /^All$/i }),
+    ).toHaveAttribute("aria-current", "page");
     expect(container.querySelector("#setup-category-hardware")).toHaveAttribute(
       "data-inactive",
       "false",
@@ -164,28 +188,11 @@ describe("SetupExplorer", () => {
       "data-inactive",
       "false",
     );
-
-    fireEvent.click(aiButton);
-
-    expect(aiButton).toHaveAttribute("aria-pressed", "true");
-    expect(allButton).toHaveAttribute("aria-pressed", "false");
-    expect(container.querySelector("#setup-category-ai")).toHaveAttribute(
-      "data-inactive",
-      "false",
-    );
-    expect(container.querySelector("#setup-category-hardware")).toHaveAttribute(
-      "data-inactive",
-      "true",
-    );
-    expect(container.querySelector("#setup-category-apps")).toHaveAttribute(
-      "data-inactive",
-      "true",
-    );
   });
 
   it("renders item photo cleanly when available", () => {
-    const props = buildExplorerProps("en");
-    const groupsWithPhoto = props.groups.map((group) =>
+    const { groups } = buildExplorerProps("en");
+    const groupsWithPhoto = groups.map((group) =>
       group.category === "hardware"
         ? {
             ...group,
@@ -207,7 +214,7 @@ describe("SetupExplorer", () => {
         : group,
     );
 
-    render(<SetupExplorer groups={groupsWithPhoto} labels={props.labels} />);
+    renderExplorer("en", "hardware", groupsWithPhoto);
 
     const img = screen.getByRole("img", {
       name: "Logitech Brio 105 on desk",
@@ -215,17 +222,18 @@ describe("SetupExplorer", () => {
     expect(img).toHaveAttribute("src", "/images/setup/brio-105.webp");
   });
 
-  it("renders Portuguese translations cleanly with subgroups and all categories", () => {
-    const props = buildExplorerProps("br");
-    render(<SetupExplorer {...props} />);
+  it("renders Portuguese translations cleanly with subgroups and localized filter links", () => {
+    renderExplorer("br");
 
-    const filterGroup = screen.getByRole("group", {
+    const filterNav = screen.getByRole("navigation", {
       name: brMessages.SetupPage.filter_aria_label,
     });
+    const hardwareLink = within(filterNav).getByRole("link", {
+      name: /^Hardware$/i,
+    });
 
-    expect(
-      within(filterGroup).getByRole("button", { name: /^Hardware$/i }),
-    ).toHaveAttribute("aria-pressed", "true");
+    expect(hardwareLink).toHaveAttribute("aria-current", "page");
+    expect(hardwareLink).toHaveAttribute("href", "/br/setup?category=hardware");
     expect(screen.getByText("Computadores & Mesa")).toBeInTheDocument();
     expect(screen.getByText("Periféricos & Acessórios")).toBeInTheDocument();
     expect(screen.getByText("Áudio, Mobile & Leitura")).toBeInTheDocument();

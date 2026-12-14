@@ -278,9 +278,7 @@ body {
   }
 }
 
-html.js [data-setup-group][data-inactive="true"],
-html.js [data-setup-nojs-nav],
-html:not(.js) [data-setup-filter-bar] {
+[data-setup-group][data-inactive="true"] {
   display: none;
 }
 

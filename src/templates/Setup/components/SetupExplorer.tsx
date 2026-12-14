@@ -1,8 +1,4 @@
-"use client";
-
-import { useCallback } from "react";
 import { SETUP_CATEGORIES } from "../constants/setup";
-import { useSetupFilter } from "../hooks/useSetupFilter";
 import {
   ResolvedSetupGroup,
   SetupFilterKey,
@@ -14,16 +10,16 @@ import { SetupGrid } from "./SetupGrid";
 interface SetupExplorerProps {
   groups: readonly ResolvedSetupGroup[];
   labels: SetupLabels;
+  activeFilter?: SetupFilterKey;
 }
 
-export const SetupExplorer = ({ groups, labels }: SetupExplorerProps) => {
-  const { activeFilter, setActiveFilter } = useSetupFilter();
-
-  const getFilterLabel = useCallback(
-    (filter: SetupFilterKey) =>
-      filter === "all" ? labels.allFilterLabel : labels.filterLabels[filter],
-    [labels],
-  );
+export const SetupExplorer = ({
+  groups,
+  labels,
+  activeFilter = "hardware",
+}: SetupExplorerProps) => {
+  const getFilterLabel = (filter: SetupFilterKey) =>
+    filter === "all" ? labels.allFilterLabel : labels.filterLabels[filter];
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -32,7 +28,6 @@ export const SetupExplorer = ({ groups, labels }: SetupExplorerProps) => {
         activeFilter={activeFilter}
         ariaLabel={labels.filterAriaLabel}
         getFilterLabel={getFilterLabel}
-        onSelectFilter={setActiveFilter}
       />
 
       <SetupGrid

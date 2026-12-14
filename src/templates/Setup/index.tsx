@@ -5,13 +5,19 @@ import { Typography } from "@/components/Typography";
 import { SetupExplorer } from "./components/SetupExplorer";
 import { SetupSuggestionBanner } from "./components/SetupSuggestionBanner";
 import { SETUP_CATEGORIES, SETUP_ITEMS } from "./constants/setup";
-import { SetupLabels } from "./models/setup";
+import { SetupFilterKey, SetupLabels } from "./models/setup";
 import {
   parseSetupItemMessages,
   resolveSetupGroups,
 } from "./utils/setupFilters";
 
-export const Setup = async () => {
+interface SetupProps {
+  initialFilter?: SetupFilterKey;
+}
+
+export const Setup = async ({
+  initialFilter = "hardware",
+}: SetupProps = {}) => {
   const t = await getTranslations("SetupPage");
   const itemMessages = parseSetupItemMessages(t.raw("items"));
 
@@ -66,12 +72,16 @@ export const Setup = async () => {
 
       <section
         aria-label={labels.filterAriaLabel}
-        className="animate-fade-in z-10 w-full px-4"
+        className="animate-fade-in-slow z-10 w-full px-4"
       >
-        <SetupExplorer groups={groups} labels={labels} />
+        <SetupExplorer
+          groups={groups}
+          labels={labels}
+          activeFilter={initialFilter}
+        />
       </section>
 
-      <section className="animate-fade-in z-10 w-full px-4">
+      <section className="animate-fade-in-slow z-10 w-full px-4">
         <SetupSuggestionBanner
           title={t("suggestions_callout.title")}
           description={t("suggestions_callout.description")}

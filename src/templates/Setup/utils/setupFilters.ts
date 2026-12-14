@@ -14,6 +14,22 @@ import {
   SetupSubgroupKey,
 } from "../models/setup";
 
+const VALID_SETUP_FILTERS: readonly SetupFilterKey[] = [
+  "hardware",
+  "apps",
+  "ai",
+  "workflow",
+  "all",
+];
+
+/**
+ * Validates the `category` URL parameter, defaulting to `"hardware"` when empty or invalid.
+ */
+export const parseSetupFilter = (category?: string | null): SetupFilterKey =>
+  VALID_SETUP_FILTERS.includes(category as SetupFilterKey)
+    ? (category as SetupFilterKey)
+    : "hardware";
+
 /**
  * Filters setup items by the active split key, returning all items for `"all"`.
  */

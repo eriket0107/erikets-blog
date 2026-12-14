@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Setup as SetupTemplate } from "@/templates/Setup";
+import { parseSetupFilter } from "@/templates/Setup/utils/setupFilters";
 
 export async function generateMetadata({
   params,
@@ -17,8 +18,15 @@ export async function generateMetadata({
   };
 }
 
-const Setup = async () => {
-  return <SetupTemplate />;
+const Setup = async ({
+  searchParams,
+}: {
+  searchParams?: Promise<{ category?: string }>;
+}) => {
+  const resolvedSearchParams = await searchParams;
+  const initialFilter = parseSetupFilter(resolvedSearchParams?.category);
+
+  return <SetupTemplate initialFilter={initialFilter} />;
 };
 
 export default Setup;

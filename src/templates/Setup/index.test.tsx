@@ -22,7 +22,7 @@ vi.mock("@/components/PageWrapper", () => ({
 }));
 
 describe("Setup template", () => {
-  it("renders header, setup explorer, and suggestions banner without duplicate social links", async () => {
+  it("renders header, URL filter bar, and suggestions banner without duplicate social links", async () => {
     const ui = await Setup();
 
     render(
@@ -31,15 +31,17 @@ describe("Setup template", () => {
       </NextIntlClientProvider>,
     );
 
+    const heading = screen.getByRole("heading", {
+      name: enMessages.SetupPage.title,
+    });
+    expect(heading).toBeInTheDocument();
+    expect(heading.parentElement).toHaveClass("animate-fade-in-fast");
     expect(
-      screen.getByRole("heading", { name: enMessages.SetupPage.title }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(enMessages.SetupPage.subtitle)).toBeInTheDocument();
-    expect(
-      screen.getByRole("group", {
+      screen.getByRole("navigation", {
         name: enMessages.SetupPage.filter_aria_label,
-      }),
-    ).toBeInTheDocument();
+      }).parentElement?.parentElement,
+    ).toHaveClass("animate-fade-in-slow");
+    expect(screen.getByText(enMessages.SetupPage.subtitle)).toBeInTheDocument();
     expect(
       screen.getByText(enMessages.SetupPage.suggestions_callout.title),
     ).toBeInTheDocument();
@@ -54,11 +56,18 @@ describe("Setup template", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("includes every item name, personal note, and PC spec in initial server HTML without JavaScript", async () => {
-    const ui = await Setup();
-    const html = renderToStaticMarkup(ui);
+  it("includes filter links, every item name, personal note, and PC spec in initial server HTML without JavaScript", async () => {
+    const ui = await Setup({ initialFilter: "hardware" });
+    const html = renderToStaticMarkup(
+      <NextIntlClientProvider locale="en" messages={enMessages}>
+        {ui}
+      </NextIntlClientProvider>,
+    );
 
-    // Every category heading & subgroup
+    expect(html).toContain('href="/en/setup?category=hardware"');
+    expect(html).toContain('href="/en/setup?category=apps"');
+    expect(html).toContain('href="/en/setup?category=all"');
+
     expect(html).toContain("Hardware &amp; Gadgets");
     expect(html).toContain("Daily Apps");
     expect(html).toContain("AI Tools");
@@ -67,7 +76,6 @@ describe("Setup template", () => {
     expect(html).toContain("Peripherals &amp; Accessories");
     expect(html).toContain("Audio, Mobile &amp; Reading");
 
-    // Representative items across all categories + unbundled gadgets + native details specs
     expect(html).toContain("MacBook Pro (M5 Pro)");
     expect(html).toContain("Personal Desktop PC");
     expect(html).toContain("Cooler Master MWE Gold 750W");
@@ -87,6 +95,5 @@ describe("Setup template", () => {
     expect(html).toContain("GitHub Copilot");
     expect(html).toContain("Windows &amp; WSL2");
     expect(html).toContain("<details");
-    expect(html).toContain("data-setup-nojs-nav");
   });
 });

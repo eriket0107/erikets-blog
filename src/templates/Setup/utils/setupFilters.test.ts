@@ -8,6 +8,7 @@ import {
   getCategoryCounts,
   getSetupMissingDetails,
   groupSetupItemsByCategory,
+  parseSetupFilter,
   parseSetupItemMessages,
   resolveSetupGroups,
 } from "./setupFilters";
@@ -24,6 +25,17 @@ const collectStrings = (value: unknown): string[] => {
 };
 
 describe("setupFilters", () => {
+  it("parses valid URL filter params and defaults to 'hardware' when empty or invalid", () => {
+    expect(parseSetupFilter(undefined)).toBe("hardware");
+    expect(parseSetupFilter("")).toBe("hardware");
+    expect(parseSetupFilter("invalid")).toBe("hardware");
+    expect(parseSetupFilter("hardware")).toBe("hardware");
+    expect(parseSetupFilter("all")).toBe("all");
+    expect(parseSetupFilter("apps")).toBe("apps");
+    expect(parseSetupFilter("ai")).toBe("ai");
+    expect(parseSetupFilter("workflow")).toBe("workflow");
+  });
+
   it("returns all items when activeFilter is 'all'", () => {
     const result = filterSetupItems(SETUP_ITEMS, "all");
 
