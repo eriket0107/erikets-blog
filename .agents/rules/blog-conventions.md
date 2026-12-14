@@ -32,3 +32,9 @@
 6. **Deployment & Environment Variables (Vercel Env + GitHub CD Redeploy)**:
    - Configure `.env` variables for `preview` and `production` in **Vercel** (`.github/workflows/cd.yml` pulls them via `vercel pull` before `vercel build` + `vercel deploy --prebuilt`) and keep `.env.example` in sync.
    - Because deployments run from GitHub Actions (`cd.yml`) rather than Vercel Git integration, after updating any env variable in Vercel you must trigger a new deploy via **GitHub Actions (`cd.yml`)** — redeploying from the Vercel dashboard will not rebuild with the new values.
+
+7. **Personal Workspace Privacy Boundary**:
+   - **NEVER** publish, expose, link, or reference `eriket-agentic-space` (its repository name, URL, internal `.agents/` skills, or personal agent workspace setup) anywhere in `erikets-blog` pages, components, copy, or public metadata.
+
+8. **UI & Prose Copy Style (No Dashes in Texts)**:
+   - **NEVER** use em dashes (`—`), en dashes (`–`), or standalone dashes (`-`) in user-facing UI copy, subtitles, descriptions, or blog texts. Prefer periods, commas, colons, or middle dots (`·`).

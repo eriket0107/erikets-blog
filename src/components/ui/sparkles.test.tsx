@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, waitFor } from "@testing-library/react";
+import {
+  ParticlesOptions,
+  tsParticles,
+  type IParticlesOptions,
+  type RecursivePartial,
+} from "@tsparticles/engine";
 import { SparklesCore } from "./sparkles";
 
 const particlesPropsCalls: Array<{
@@ -12,6 +18,11 @@ const particlesPropsCalls: Array<{
       modes?: { push?: { quantity?: number } };
     };
     particles?: {
+      paint?: {
+        color?: { value?: string };
+        fill?: { enable?: boolean };
+        stroke?: { width?: number };
+      };
       number?: {
         density?: { enable?: boolean };
         limit?: { mode?: string; value?: number };
@@ -88,5 +99,30 @@ describe("SparklesCore", () => {
     const latestCall = particlesPropsCalls[particlesPropsCalls.length - 1];
     expect(latestCall.options?.interactivity?.modes?.push?.quantity).toBe(2);
     expect(latestCall.options?.particles?.number?.limit?.value).toBe(2);
+  });
+
+  it("configures particles.paint color for tsParticles v4 instead of ignored v3 particles.color", async () => {
+    const { getByTestId } = render(
+      <SparklesCore particleColor="#3b82f6" particleDensity={10} />,
+    );
+
+    await waitFor(() => {
+      expect(getByTestId("tsparticles-canvas")).toBeInTheDocument();
+    });
+
+    const latestCall = particlesPropsCalls[particlesPropsCalls.length - 1];
+    expect(latestCall.options?.particles?.paint?.color?.value).toBe("#3b82f6");
+    expect(latestCall.options?.particles?.paint?.fill?.enable).toBe(true);
+
+    const parsedParticles = new ParticlesOptions(tsParticles.pluginManager);
+    parsedParticles.load(
+      latestCall.options?.particles as RecursivePartial<IParticlesOptions>,
+    );
+
+    expect(Array.isArray(parsedParticles.paint)).toBe(false);
+    if (!Array.isArray(parsedParticles.paint)) {
+      expect(parsedParticles.paint.color?.value).toBe("#3b82f6");
+      expect(parsedParticles.paint.fill?.enable).toBe(true);
+    }
   });
 });

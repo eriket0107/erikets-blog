@@ -44,7 +44,8 @@
   "Constants": {
     "home": "Início",
     "blog": "Blog",
-    "about": "Sobre"
+    "about": "Sobre",
+    "setup": "O que uso"
   },
   "LocaleSwitcher": {
     "title": "Idioma",
@@ -65,6 +66,158 @@
     "title": "Sobre",
     "locale": "br",
     "namespace": "Metadata"
+  },
+  "MetadataSetup": {
+    "title": "O que uso",
+    "locale": "br",
+    "namespace": "Metadata"
+  },
+  "SetupPage": {
+    "title": "O que uso",
+    "subtitle": "O que uso no dia a dia. Algumas coisas vêm com o trabalho, o resto é escolha própria.",
+    "filter_aria_label": "Filtrar o que uso por categoria",
+    "empty_state": "Nada por aqui ainda.",
+    "open_link_aria": "Abrir página de {name}",
+    "usage_label": "Como uso",
+    "why_label": "Por que escolhi",
+    "view_specs": "Especificações ({count})",
+    "filters": {
+      "all": "Tudo",
+      "hardware": "Hardware",
+      "apps": "Apps",
+      "ai": "IA",
+      "workflow": "OS & Terminal"
+    },
+    "categories": {
+      "hardware": {
+        "title": "Hardware & Gadgets"
+      },
+      "apps": {
+        "title": "Apps do Dia a Dia"
+      },
+      "ai": {
+        "title": "Ferramentas de IA"
+      },
+      "workflow": {
+        "title": "OS & Terminal"
+      }
+    },
+    "subgroups": {
+      "workstations": "Computadores & Mesa",
+      "peripherals": "Periféricos & Acessórios",
+      "audio_mobile": "Áudio, Mobile & Leitura"
+    },
+    "items": {
+      "work_laptop": {
+        "name": "MacBook Pro (M5 Pro)",
+        "howIUse": "Notebook de trabalho rodando macOS.",
+        "whyIChose": "Fornecido para o trabalho."
+      },
+      "personal_pc": {
+        "name": "PC Desktop Pessoal",
+        "howIUse": "Desktop de casa rodando Windows para jogos e uso diário, além de WSL2 com Ubuntu para desenvolvimento.",
+        "specs": [
+          "AMD Ryzen 5 5600X",
+          "NVIDIA GeForce RTX 4060 Ti 8GB",
+          "32GB DDR4 3600MHz",
+          "3TB Armazenamento (SSD + HDD)",
+          "Cooler Master MasterLiquid Core Nex 240 ARGB",
+          "MSI MAG Forge M100R ARGB Tempered Glass",
+          "Cooler Master MWE Gold 750W",
+          "Asus PCE-BE6500 Wi-Fi 7 + Bluetooth 5.4"
+        ]
+      },
+      "monitors": {
+        "name": "2× AOC Gaming Q27G42XE",
+        "role": "Dois monitores 27\" QHD 180Hz IPS montados em braço articulado."
+      },
+      "desk": {
+        "name": "Mesa Elétrica Amazon Basics",
+        "role": "Secretária elétrica de altura ajustável (120 × 60 cm), tampo de faia e estrutura branca."
+      },
+      "keyboard": {
+        "name": "Redragon Vishnu",
+        "role": "Teclado"
+      },
+      "mouse": {
+        "name": "Redragon K1NG PRO (M916-PRO-1K)",
+        "role": "Mouse"
+      },
+      "microphone": {
+        "name": "Kit Microfone Condensador FIFINE USB",
+        "role": "Microfone condensador USB Type-A/C com RGB, botão de silenciar, filtro anti-pop, suporte de choque e braço."
+      },
+      "webcam": {
+        "name": "Logitech Brio 105",
+        "howIUse": "Webcam usada nas calls e reuniões do dia a dia."
+      },
+      "headset": {
+        "name": "Redragon Zeus",
+        "role": "Headset Bluetooth"
+      },
+      "headphones": {
+        "name": "Beats Studio Pro",
+        "role": "Headphones"
+      },
+      "earbuds": {
+        "name": "Samsung Galaxy Buds2 Pro",
+        "role": "Fones intra-auriculares"
+      },
+      "smartphone": {
+        "name": "Samsung Galaxy S24 (512GB)",
+        "role": "Smartphone"
+      },
+      "kindle": {
+        "name": "Kindle",
+        "howIUse": "Uso para leitura pessoal."
+      },
+      "browsers": {
+        "name": "Chrome",
+        "howIUse": "Meu navegador no dia a dia."
+      },
+      "bruno": {
+        "name": "Bruno",
+        "howIUse": "Interface de requisições para APIs."
+      },
+      "notion": {
+        "name": "Notion",
+        "howIUse": "Notas, documentação e ideias."
+      },
+      "spotify": {
+        "name": "Spotify",
+        "howIUse": "Sempre tocando."
+      },
+      "antigravity_cli": {
+        "name": "Antigravity & Antigravity CLI",
+        "howIUse": "Fluxo pessoal de agente de IA com Hydrogen e Neon para tarefas pessoais."
+      },
+      "work_copilot": {
+        "name": "GitHub Copilot",
+        "howIUse": "Assistente de IA do dia a dia no VS Code do trabalho.",
+        "whyIChose": "Ferramenta padrão no trabalho."
+      },
+      "windows_wsl": {
+        "name": "Windows & WSL2",
+        "howIUse": "Windows para jogos e uso pessoal; WSL2 com Ubuntu para desenvolvimento pessoal."
+      },
+      "macos_zsh": {
+        "name": "macOS + zsh",
+        "howIUse": "Ambiente de trabalho no MacBook Pro com zsh.",
+        "whyIChose": "Ambiente do notebook de trabalho."
+      },
+      "terminal_zsh": {
+        "name": "Ubuntu Terminal + zsh",
+        "howIUse": "Terminal e shell de todo dia no Linux."
+      },
+      "editors_cli": {
+        "name": "Antigravity IDE, VS Code & pnpm",
+        "howIUse": "Antigravity no pessoal, VS Code no trabalho, mais Git e pnpm."
+      }
+    },
+    "suggestions_callout": {
+      "title": "Sempre testando coisa nova",
+      "description": "Tem algum app ou ferramenta massa pra eu testar? Me chama pelos links ali embaixo."
+    }
   },
   "NotFoundPage": {
     "goBackBtn": "Voltar para Home",

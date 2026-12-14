@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
 import { Menu } from "lucide-react";
-import { cn } from "@/utils";
+import { cn, getBasePath } from "@/utils";
 import { ThemeButton } from "../ThemeButton";
 import { getRoutesConfig } from "@/constants/Links";
 import { memo } from "react";
@@ -59,7 +59,7 @@ export const BurgerMenu = memo(() => {
                 href={href}
                 className={cn(
                   classes.link,
-                  pathname === href && classes.selected,
+                  getBasePath({ pathname, href }) && classes.selected,
                 )}
               >
                 <DropdownMenuItem className={classes.dropdownMenuItem}>
