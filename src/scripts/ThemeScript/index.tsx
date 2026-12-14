@@ -16,7 +16,7 @@ const themeScript = `
     return isDark ? 'dark' : 'light';
   }
   const theme = getTheme();
-  document.documentElement.classList.add(theme);
+  document.documentElement.classList.add("js", theme);
   document.documentElement.style.colorScheme = theme;
 })();
 `;
