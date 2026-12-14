@@ -1,10 +1,27 @@
+import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
+import brMessages from "../../../../messages/br.json";
+import enMessages from "../../../../messages/en.json";
 import { SETUP_CATEGORIES, SETUP_ITEMS } from "../constants/setup";
 import {
   filterSetupItems,
   getCategoryCounts,
+  getSetupMissingDetails,
   groupSetupItemsByCategory,
+  parseSetupItemMessages,
+  resolveSetupGroups,
 } from "./setupFilters";
+
+const BANNED_DASH_PATTERN = /—|–|\s-\s/;
+
+const collectStrings = (value: unknown): string[] => {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(collectStrings);
+  if (value && typeof value === "object") {
+    return Object.values(value).flatMap(collectStrings);
+  }
+  return [];
+};
 
 describe("setupFilters", () => {
   it("returns all items when activeFilter is 'all'", () => {
@@ -18,7 +35,7 @@ describe("setupFilters", () => {
     const hardware = filterSetupItems(SETUP_ITEMS, "hardware");
     const ai = filterSetupItems(SETUP_ITEMS, "ai");
 
-    expect(hardware).toHaveLength(7);
+    expect(hardware).toHaveLength(13);
     expect(hardware.every((item) => item.category === "hardware")).toBe(true);
 
     expect(ai).toHaveLength(2);
@@ -59,11 +76,94 @@ describe("setupFilters", () => {
     const counts = getCategoryCounts(SETUP_ITEMS, SETUP_CATEGORIES);
 
     expect(counts).toEqual({
-      all: 17,
-      hardware: 7,
+      all: 23,
+      hardware: 13,
       workflow: 4,
       ai: 2,
       apps: 4,
     });
+  });
+
+  it("resolves subgroups, specs, optional photos, and product links from messages", () => {
+    const t = createTranslator({
+      locale: "en",
+      messages: enMessages,
+      namespace: "SetupPage",
+    });
+
+    const itemsWithPhoto = SETUP_ITEMS.map((item) =>
+      item.id === "keyboard"
+        ? { ...item, photo: { src: "/images/setup/vishnu.webp" } }
+        : item,
+    );
+
+    const groups = resolveSetupGroups({
+      items: itemsWithPhoto,
+      categories: SETUP_CATEGORIES,
+      itemMessages: parseSetupItemMessages(enMessages.SetupPage.items),
+      getCategoryTitle: (category) => t(`categories.${category}.title`),
+      getSubgroupTitle: (subgroup) => t(`subgroups.${subgroup}`),
+      getSpecsLabel: (count) => t("view_specs", { count }),
+      getOpenLinkAriaLabel: (name) => t("open_link_aria", { name }),
+    });
+
+    expect(groups).toHaveLength(4);
+    expect(groups[0]?.subgroups.map((group) => group.key)).toEqual([
+      "workstations",
+      "peripherals",
+      "audio_mobile",
+    ]);
+
+    const peripherals = groups[0]?.subgroups[1];
+    const keyboard = peripherals?.items.find((item) => item.id === "keyboard");
+    expect(keyboard?.photo).toEqual({
+      src: "/images/setup/vishnu.webp",
+      alt: "Redragon Vishnu",
+    });
+
+    const workstations = groups[0]?.subgroups[0];
+    const pc = workstations?.items.find((item) => item.id === "personal_pc");
+    expect(pc?.specs).toHaveLength(8);
+    expect(pc?.specsLabel).toBe("Specs (8)");
+  });
+
+  it("flags items missing personal notes, photos, links, or exact models", () => {
+    const missing = getSetupMissingDetails(SETUP_ITEMS);
+    expect(missing).toHaveLength(SETUP_ITEMS.length);
+
+    const keyboardEntry = missing.find((entry) => entry.id === "keyboard");
+    expect(keyboardEntry?.missingDetails).toEqual([
+      "howIUse",
+      "whyIChose",
+      "photo",
+      "href",
+    ]);
+  });
+
+  it("maintains strict en/br message parity, privacy boundary, and dash-free copy", () => {
+    const enItems = parseSetupItemMessages(enMessages.SetupPage.items);
+    const brItems = parseSetupItemMessages(brMessages.SetupPage.items);
+
+    for (const item of SETUP_ITEMS) {
+      const enEntry = enItems[item.id];
+      const brEntry = brItems[item.id];
+
+      expect(enEntry, `Missing en entry for ${item.id}`).toBeDefined();
+      expect(brEntry, `Missing br entry for ${item.id}`).toBeDefined();
+      expect(Boolean(enEntry?.role)).toBe(Boolean(brEntry?.role));
+      expect(Boolean(enEntry?.howIUse)).toBe(Boolean(brEntry?.howIUse));
+      expect(Boolean(enEntry?.whyIChose)).toBe(Boolean(brEntry?.whyIChose));
+      expect(enEntry?.specs?.length ?? 0).toBe(brEntry?.specs?.length ?? 0);
+    }
+
+    const allCopy = [
+      ...collectStrings(enMessages.SetupPage),
+      ...collectStrings(brMessages.SetupPage),
+    ];
+
+    for (const text of allCopy) {
+      expect(text).not.toMatch(BANNED_DASH_PATTERN);
+      expect(text.toLowerCase()).not.toContain("eriket-agentic-space");
+    }
   });
 });

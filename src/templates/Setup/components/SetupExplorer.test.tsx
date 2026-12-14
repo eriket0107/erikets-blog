@@ -1,23 +1,68 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it } from "vitest";
+import { createTranslator } from "next-intl";
+import { describe, expect, it, vi } from "vitest";
 import brMessages from "../../../../messages/br.json";
 import enMessages from "../../../../messages/en.json";
+import { SETUP_CATEGORIES, SETUP_ITEMS } from "../constants/setup";
+import { SetupLabels } from "../models/setup";
+import {
+  parseSetupItemMessages,
+  resolveSetupGroups,
+} from "../utils/setupFilters";
 import { SetupExplorer } from "./SetupExplorer";
 
-const renderExplorer = (locale: "en" | "br" = "en") =>
-  render(
-    <NextIntlClientProvider
-      locale={locale}
-      messages={locale === "en" ? enMessages : brMessages}
-    >
-      <SetupExplorer />
-    </NextIntlClientProvider>,
-  );
+vi.mock("next/image", () => ({
+  default: ({
+    src,
+    alt,
+    className,
+  }: {
+    src: string;
+    alt: string;
+    className?: string;
+    // eslint-disable-next-line @next/next/no-img-element
+  }) => <img src={src} alt={alt} className={className} />,
+}));
+
+const buildExplorerProps = (locale: "en" | "br" = "en") => {
+  const messages = locale === "en" ? enMessages : brMessages;
+  const t = createTranslator({
+    locale,
+    messages,
+    namespace: "SetupPage",
+  });
+
+  const groups = resolveSetupGroups({
+    items: SETUP_ITEMS,
+    categories: SETUP_CATEGORIES,
+    itemMessages: parseSetupItemMessages(messages.SetupPage.items),
+    getCategoryTitle: (category) => t(`categories.${category}.title`),
+    getSubgroupTitle: (subgroup) => t(`subgroups.${subgroup}`),
+    getSpecsLabel: (count) => t("view_specs", { count }),
+    getOpenLinkAriaLabel: (name) => t("open_link_aria", { name }),
+  });
+
+  const labels: SetupLabels = {
+    filterAriaLabel: t("filter_aria_label"),
+    allFilterLabel: t("filters.all"),
+    filterLabels: {
+      hardware: t("filters.hardware"),
+      apps: t("filters.apps"),
+      ai: t("filters.ai"),
+      workflow: t("filters.workflow"),
+    },
+    usageLabel: t("usage_label"),
+    whyLabel: t("why_label"),
+    emptyStateLabel: t("empty_state"),
+  };
+
+  return { groups, labels };
+};
 
 describe("SetupExplorer", () => {
-  it("defaults to Hardware as the first option and keeps verbose specs collapsed", () => {
-    renderExplorer("en");
+  it("keeps all categories and notes in initial DOM while defaulting active filter to Hardware", () => {
+    const props = buildExplorerProps("en");
+    const { container } = render(<SetupExplorer {...props} />);
 
     const filterGroup = screen.getByRole("group", {
       name: enMessages.SetupPage.filter_aria_label,
@@ -34,77 +79,57 @@ describe("SetupExplorer", () => {
     expect(filterButtons[0]).toHaveAttribute("aria-pressed", "true");
     expect(filterButtons[4]).toHaveAttribute("aria-pressed", "false");
 
-    const headings = screen.getAllByRole("heading", { level: 3 });
-    expect(headings.map((heading) => heading.textContent?.trim())).toEqual([
-      "Hardware & Gadgets",
-    ]);
+    const hardwareSection = container.querySelector("#setup-category-hardware");
+    const appsSection = container.querySelector("#setup-category-apps");
+    const aiSection = container.querySelector("#setup-category-ai");
+    const workflowSection = container.querySelector("#setup-category-workflow");
 
+    expect(hardwareSection).toHaveAttribute("data-inactive", "false");
+    expect(appsSection).toHaveAttribute("data-inactive", "true");
+    expect(aiSection).toHaveAttribute("data-inactive", "true");
+    expect(workflowSection).toHaveAttribute("data-inactive", "true");
+
+    // All hardware items and bundled gadgets now appear individually
     expect(screen.getByText("MacBook Pro (M5 Pro)")).toBeInTheDocument();
     expect(screen.getByText("Personal Desktop PC")).toBeInTheDocument();
-    expect(screen.getByText(/Redragon Vishnu/)).toBeInTheDocument();
-    expect(screen.getByText(/Kindle/)).toBeInTheDocument();
+    expect(screen.getByText("2× AOC Gaming Q27G42XE")).toBeInTheDocument();
+    expect(
+      screen.getByText("Amazon Basics Electric Standing Desk"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Redragon Vishnu")).toBeInTheDocument();
+    expect(
+      screen.getByText("Redragon K1NG PRO (M916-PRO-1K)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("FIFINE USB Condenser Microphone Kit"),
+    ).toBeInTheDocument();
     expect(screen.getByText("Logitech Brio 105")).toBeInTheDocument();
-    expect(screen.queryByText("Chrome")).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("Antigravity & Antigravity CLI"),
-    ).not.toBeInTheDocument();
-    expect(screen.queryByText("Windows & WSL2")).not.toBeInTheDocument();
-    expect(screen.queryByText(/agentic-space/i)).not.toBeInTheDocument();
+    expect(screen.getByText("Redragon Zeus")).toBeInTheDocument();
+    expect(screen.getByText("Beats Studio Pro")).toBeInTheDocument();
+    expect(screen.getByText("Samsung Galaxy Buds2 Pro")).toBeInTheDocument();
+    expect(screen.getByText("Samsung Galaxy S24 (512GB)")).toBeInTheDocument();
+    expect(screen.getByText("Kindle")).toBeInTheDocument();
 
+    // Non-hardware items & PC details exist in initial HTML without JS interaction
+    expect(screen.getByText("Chrome")).toBeInTheDocument();
+    expect(screen.getByText("Bruno")).toBeInTheDocument();
     expect(
-      screen.queryByText("Cooler Master MWE Gold 750W"),
-    ).not.toBeInTheDocument();
+      screen.getByText("Antigravity & Antigravity CLI"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Windows & WSL2")).toBeInTheDocument();
+    expect(screen.getByText("Cooler Master MWE Gold 750W")).toBeInTheDocument();
+
+    // Fallback no-JS anchor navigation links point to every category section
+    const noJsNav = container.querySelector("[data-setup-nojs-nav]");
+    expect(noJsNav).toBeInTheDocument();
     expect(
-      screen.queryByText("Redragon Vishnu (Keyboard)"),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Details \(8\)/i }),
-    ).toHaveAttribute("aria-expanded", "false");
-    expect(
-      screen.getByRole("button", { name: /Details \(3\)/i }),
-    ).toHaveAttribute("aria-expanded", "false");
-    expect(
-      screen.getByRole("button", { name: /Details \(5\)/i }),
-    ).toHaveAttribute("aria-expanded", "false");
+      noJsNav?.querySelector('a[href="#setup-category-apps"]'),
+    ).toBeInTheDocument();
   });
 
-  it("allows expanding multiple hardware detail cards at the same time", () => {
-    renderExplorer("en");
-
-    const pcToggleButton = screen.getByRole("button", {
-      name: /Details \(8\)/i,
-    });
-    const peripheralsToggleButton = screen.getByRole("button", {
-      name: /Details \(3\)/i,
-    });
-    expect(pcToggleButton).toHaveAttribute("aria-expanded", "false");
-    expect(peripheralsToggleButton).toHaveAttribute("aria-expanded", "false");
-
-    fireEvent.click(pcToggleButton);
-
-    expect(pcToggleButton).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("Cooler Master MWE Gold 750W")).toBeInTheDocument();
-
-    fireEvent.click(peripheralsToggleButton);
-
-    expect(pcToggleButton).toHaveAttribute("aria-expanded", "true");
-    expect(peripheralsToggleButton).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("Cooler Master MWE Gold 750W")).toBeInTheDocument();
-    expect(screen.getByText("Redragon Vishnu (Keyboard)")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Hide/i })).toHaveLength(2);
-
-    fireEvent.click(peripheralsToggleButton);
-
-    expect(pcToggleButton).toHaveAttribute("aria-expanded", "true");
-    expect(peripheralsToggleButton).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByText("Cooler Master MWE Gold 750W")).toBeInTheDocument();
-    expect(
-      screen.queryByText("Redragon Vishnu (Keyboard)"),
-    ).not.toBeInTheDocument();
-  });
-
-  it("reveals all ordered splits on All click and filters by category", () => {
-    renderExplorer("en");
+  it("toggles active sections cleanly across Hardware, All, and AI filters", () => {
+    const props = buildExplorerProps("en");
+    const { container } = render(<SetupExplorer {...props} />);
 
     const filterGroup = screen.getByRole("group", {
       name: enMessages.SetupPage.filter_aria_label,
@@ -123,60 +148,99 @@ describe("SetupExplorer", () => {
 
     expect(allButton).toHaveAttribute("aria-pressed", "true");
     expect(hardwareButton).toHaveAttribute("aria-pressed", "false");
-
-    const headings = screen.getAllByRole("heading", { level: 3 });
-    expect(headings.map((heading) => heading.textContent?.trim())).toEqual([
-      "Hardware & Gadgets",
-      "Daily Apps",
-      "AI Tools",
-      "OS & Terminal",
-    ]);
-
-    expect(screen.getByText("Chrome")).toBeInTheDocument();
-    expect(screen.getByText("Bruno")).toBeInTheDocument();
-    expect(screen.getByText("Windows & WSL2")).toBeInTheDocument();
-    expect(screen.getByText("macOS + zsh")).toBeInTheDocument();
-    expect(screen.getByText("Ubuntu Terminal + zsh")).toBeInTheDocument();
-    expect(
-      screen.getByText("Antigravity & Antigravity CLI"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("GitHub Copilot")).toBeInTheDocument();
+    expect(container.querySelector("#setup-category-hardware")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
+    expect(container.querySelector("#setup-category-apps")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
+    expect(container.querySelector("#setup-category-ai")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
+    expect(container.querySelector("#setup-category-workflow")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
 
     fireEvent.click(aiButton);
 
     expect(aiButton).toHaveAttribute("aria-pressed", "true");
     expect(allButton).toHaveAttribute("aria-pressed", "false");
-    expect(
-      screen.getByText("Antigravity & Antigravity CLI"),
-    ).toBeInTheDocument();
-    expect(screen.queryByText("MacBook Pro (M5 Pro)")).not.toBeInTheDocument();
-    expect(screen.queryByText("Spotify")).not.toBeInTheDocument();
+    expect(container.querySelector("#setup-category-ai")).toHaveAttribute(
+      "data-inactive",
+      "false",
+    );
+    expect(container.querySelector("#setup-category-hardware")).toHaveAttribute(
+      "data-inactive",
+      "true",
+    );
+    expect(container.querySelector("#setup-category-apps")).toHaveAttribute(
+      "data-inactive",
+      "true",
+    );
   });
 
-  it("renders Portuguese translations cleanly with Hardware selected first and All revealing everything", () => {
-    renderExplorer("br");
+  it("renders item photo cleanly when available", () => {
+    const props = buildExplorerProps("en");
+    const groupsWithPhoto = props.groups.map((group) =>
+      group.category === "hardware"
+        ? {
+            ...group,
+            subgroups: group.subgroups.map((subgroup) => ({
+              ...subgroup,
+              items: subgroup.items.map((item) =>
+                item.id === "webcam"
+                  ? {
+                      ...item,
+                      photo: {
+                        src: "/images/setup/brio-105.webp",
+                        alt: "Logitech Brio 105 on desk",
+                      },
+                    }
+                  : item,
+              ),
+            })),
+          }
+        : group,
+    );
+
+    render(<SetupExplorer groups={groupsWithPhoto} labels={props.labels} />);
+
+    const img = screen.getByRole("img", {
+      name: "Logitech Brio 105 on desk",
+    });
+    expect(img).toHaveAttribute("src", "/images/setup/brio-105.webp");
+  });
+
+  it("renders Portuguese translations cleanly with subgroups and all categories", () => {
+    const props = buildExplorerProps("br");
+    render(<SetupExplorer {...props} />);
 
     const filterGroup = screen.getByRole("group", {
       name: brMessages.SetupPage.filter_aria_label,
-    });
-    const allButton = within(filterGroup).getByRole("button", {
-      name: /^Tudo$/i,
     });
 
     expect(
       within(filterGroup).getByRole("button", { name: /^Hardware$/i }),
     ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Computadores & Mesa")).toBeInTheDocument();
+    expect(screen.getByText("Periféricos & Acessórios")).toBeInTheDocument();
+    expect(screen.getByText("Áudio, Mobile & Leitura")).toBeInTheDocument();
     expect(screen.getByText("PC Desktop Pessoal")).toBeInTheDocument();
-    expect(screen.queryByText("Spotify")).not.toBeInTheDocument();
-
-    fireEvent.click(allButton);
-
-    const headings = screen.getAllByRole("heading", { level: 3 });
-    expect(headings.map((heading) => heading.textContent?.trim())).toEqual([
-      "Hardware & Gadgets",
-      "Apps do Dia a Dia",
-      "Ferramentas de IA",
-      "OS & Terminal",
-    ]);
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Hardware & Gadgets" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Apps do Dia a Dia" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Ferramentas de IA" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "OS & Terminal" }),
+    ).toBeInTheDocument();
   });
 });

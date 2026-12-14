@@ -9,10 +9,10 @@ describe("useSetupFilter", () => {
     expect(result.current.activeFilter).toBe("hardware");
     expect(result.current.groups).toHaveLength(1);
     expect(result.current.groups[0]?.category).toBe("hardware");
-    expect(result.current.groups[0]?.items).toHaveLength(7);
+    expect(result.current.groups[0]?.items).toHaveLength(13);
     expect(result.current.counts).toEqual({
-      all: 17,
-      hardware: 7,
+      all: 23,
+      hardware: 13,
       workflow: 4,
       ai: 2,
       apps: 4,
@@ -30,7 +30,7 @@ describe("useSetupFilter", () => {
     expect(result.current.groups).toHaveLength(1);
     expect(result.current.groups[0]?.category).toBe("ai");
     expect(result.current.groups[0]?.items).toHaveLength(2);
-    expect(result.current.counts.all).toBe(17);
+    expect(result.current.counts.all).toBe(23);
 
     act(() => {
       result.current.setActiveFilter("all");
@@ -38,42 +38,5 @@ describe("useSetupFilter", () => {
 
     expect(result.current.activeFilter).toBe("all");
     expect(result.current.groups).toHaveLength(4);
-  });
-
-  it("allows multiple expanded items simultaneously and resets when filter changes", () => {
-    const { result } = renderHook(() => useSetupFilter());
-
-    expect(result.current.expandedItemIds).toEqual([]);
-
-    act(() => {
-      result.current.toggleExpandedItem("personal_pc");
-    });
-    expect(result.current.expandedItemIds).toEqual(["personal_pc"]);
-
-    act(() => {
-      result.current.toggleExpandedItem("audio_mobile");
-    });
-    expect(result.current.expandedItemIds).toEqual([
-      "personal_pc",
-      "audio_mobile",
-    ]);
-
-    act(() => {
-      result.current.toggleExpandedItem("audio_mobile");
-    });
-    expect(result.current.expandedItemIds).toEqual(["personal_pc"]);
-
-    act(() => {
-      result.current.toggleExpandedItem("peripherals_mic");
-    });
-    expect(result.current.expandedItemIds).toEqual([
-      "personal_pc",
-      "peripherals_mic",
-    ]);
-
-    act(() => {
-      result.current.setActiveFilter("apps");
-    });
-    expect(result.current.expandedItemIds).toEqual([]);
   });
 });

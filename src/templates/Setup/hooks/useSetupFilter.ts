@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { SETUP_CATEGORIES, SETUP_ITEMS } from "../constants/setup";
 import {
   CategoryCounts,
@@ -17,35 +17,18 @@ import {
 interface UseSetupFilterResult {
   activeFilter: SetupFilterKey;
   setActiveFilter: (filter: SetupFilterKey) => void;
-  expandedItemIds: readonly string[];
-  toggleExpandedItem: (itemId: string) => void;
   groups: CategoryGroup[];
   counts: CategoryCounts;
 }
 
 /**
- * Manages category filter (defaulting to `"hardware"`) and expanded detail cards for the Setup explorer.
+ * Manages active category filter state (defaulting to `"hardware"`) for the Setup explorer.
  */
 export const useSetupFilter = (
   items: readonly SetupItemConfig[] = SETUP_ITEMS,
   categories: readonly SetupCategoryConfig[] = SETUP_CATEGORIES,
 ): UseSetupFilterResult => {
-  const [activeFilter, setActiveFilterState] =
-    useState<SetupFilterKey>("hardware");
-  const [expandedItemIds, setExpandedItemIds] = useState<string[]>([]);
-
-  const setActiveFilter = useCallback((filter: SetupFilterKey) => {
-    setActiveFilterState(filter);
-    setExpandedItemIds([]);
-  }, []);
-
-  const toggleExpandedItem = useCallback((itemId: string) => {
-    setExpandedItemIds((prev) =>
-      prev.includes(itemId)
-        ? prev.filter((id) => id !== itemId)
-        : [...prev, itemId],
-    );
-  }, []);
+  const [activeFilter, setActiveFilter] = useState<SetupFilterKey>("hardware");
 
   const counts = useMemo(
     () => getCategoryCounts(items, categories),
@@ -60,8 +43,6 @@ export const useSetupFilter = (
   return {
     activeFilter,
     setActiveFilter,
-    expandedItemIds,
-    toggleExpandedItem,
     groups,
     counts,
   };

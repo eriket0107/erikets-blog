@@ -45,7 +45,7 @@
     "home": "Home",
     "blog": "Blog",
     "about": "About",
-    "setup": "Setup"
+    "setup": "Uses"
   },
   "LocaleSwitcher": {
     "title": "Language",
@@ -68,18 +68,19 @@
     "namespace": "Metadata"
   },
   "MetadataSetup": {
-    "title": "Setup",
+    "title": "Uses",
     "locale": "en",
     "namespace": "Metadata"
   },
   "SetupPage": {
-    "title": "Setup",
+    "title": "Uses",
     "subtitle": "What I run daily for work and home. Some tools come with the job, the rest are my picks.",
-    "filter_aria_label": "Filter setup items by category",
+    "filter_aria_label": "Filter items by category",
     "empty_state": "Nothing in this category yet.",
-    "open_link_aria": "Visit {name}",
-    "view_specs": "Details ({count})",
-    "hide_specs": "Hide",
+    "open_link_aria": "Open {name} product page",
+    "usage_label": "How I use it",
+    "why_label": "Why I chose it",
+    "view_specs": "Specs ({count})",
     "filters": {
       "all": "All",
       "hardware": "Hardware",
@@ -101,90 +102,116 @@
         "title": "OS & Terminal"
       }
     },
+    "subgroups": {
+      "workstations": "Computers & Desk",
+      "peripherals": "Peripherals & Accessories",
+      "audio_mobile": "Audio, Mobile & Reading"
+    },
     "items": {
       "work_laptop": {
         "name": "MacBook Pro (M5 Pro)",
-        "summary": "Work laptop on macOS."
+        "howIUse": "Daily work laptop running macOS.",
+        "whyIChose": "Provided for work."
       },
       "personal_pc": {
         "name": "Personal Desktop PC",
-        "summary": "Ryzen 5 5600X · RTX 4060 Ti · 32GB · 3TB",
-        "spec1": "AMD Ryzen 5 5600X",
-        "spec2": "NVIDIA GeForce RTX 4060 Ti 8GB",
-        "spec3": "32GB DDR4 3600MHz",
-        "spec4": "3TB Storage (SSD + HDD)",
-        "spec5": "Cooler Master MasterLiquid Core Nex 240 ARGB",
-        "spec6": "MSI MAG Forge M100R ARGB Tempered Glass",
-        "spec7": "Cooler Master MWE Gold 750W",
-        "spec8": "Asus PCE-BE6500 Wi-Fi 7 + Bluetooth 5.4"
+        "howIUse": "Home desktop running Windows for gaming and daily use, plus WSL2 with Ubuntu for development.",
+        "specs": [
+          "AMD Ryzen 5 5600X",
+          "NVIDIA GeForce RTX 4060 Ti 8GB",
+          "32GB DDR4 3600MHz",
+          "3TB Storage (SSD + HDD)",
+          "Cooler Master MasterLiquid Core Nex 240 ARGB",
+          "MSI MAG Forge M100R ARGB Tempered Glass",
+          "Cooler Master MWE Gold 750W",
+          "Asus PCE-BE6500 Wi-Fi 7 + Bluetooth 5.4"
+        ]
       },
       "monitors": {
         "name": "2× AOC Gaming Q27G42XE",
-        "summary": "Dual 27\" QHD 180Hz IPS on articulated arms."
+        "role": "Dual 27\" QHD 180Hz IPS monitors mounted on articulated arms."
       },
       "desk": {
-        "name": "Amazon Basics Standing Desk",
-        "summary": "120 × 60 cm electric, beech & white."
+        "name": "Amazon Basics Electric Standing Desk",
+        "role": "120 × 60 cm height-adjustable electric desk with beech top and white frame."
       },
-      "peripherals_mic": {
-        "name": "Peripherals & Mic",
-        "summary": "Redragon Vishnu · K1NG PRO · FIFINE Mic",
-        "spec1": "Redragon Vishnu (Keyboard)",
-        "spec2": "Redragon K1NG PRO M916-PRO-1K (Mouse)",
-        "spec3": "FIFINE USB Condenser Mic Kit (RGB, pop filter & boom arm)"
+      "keyboard": {
+        "name": "Redragon Vishnu",
+        "role": "Keyboard"
       },
-      "audio_mobile": {
-        "name": "Mobile, Audio & Reading",
-        "summary": "Galaxy S24 · Redragon Zeus · Beats · Buds2 Pro · Kindle",
-        "spec1": "Samsung Galaxy S24 (512GB)",
-        "spec2": "Redragon Zeus (Bluetooth headset)",
-        "spec3": "Beats Studio Pro",
-        "spec4": "Samsung Galaxy Buds2 Pro",
-        "spec5": "Kindle (Personal reading)"
+      "mouse": {
+        "name": "Redragon K1NG PRO (M916-PRO-1K)",
+        "role": "Mouse"
+      },
+      "microphone": {
+        "name": "FIFINE USB Condenser Microphone Kit",
+        "role": "USB Type-A/C condenser mic with RGB, mute button, pop filter, shock mount, and boom arm."
       },
       "webcam": {
         "name": "Logitech Brio 105",
-        "summary": "Webcam for daily calls and meetings."
+        "howIUse": "Webcam for daily calls and meetings."
+      },
+      "headset": {
+        "name": "Redragon Zeus",
+        "role": "Bluetooth headset"
+      },
+      "headphones": {
+        "name": "Beats Studio Pro",
+        "role": "Headphones"
+      },
+      "earbuds": {
+        "name": "Samsung Galaxy Buds2 Pro",
+        "role": "Earbuds"
+      },
+      "smartphone": {
+        "name": "Samsung Galaxy S24 (512GB)",
+        "role": "Smartphone"
+      },
+      "kindle": {
+        "name": "Kindle",
+        "howIUse": "Used for personal reading."
       },
       "browsers": {
         "name": "Chrome",
-        "summary": "My daily browser."
+        "howIUse": "Main daily web browser."
       },
       "bruno": {
         "name": "Bruno",
-        "summary": "Fast, Git-friendly API request interface."
+        "howIUse": "API request interface."
       },
       "notion": {
         "name": "Notion",
-        "summary": "Notes, docs, and ideas."
+        "howIUse": "Notes, docs, and project ideas."
       },
       "spotify": {
         "name": "Spotify",
-        "summary": "Always playing."
+        "howIUse": "Always playing."
       },
       "antigravity_cli": {
         "name": "Antigravity & Antigravity CLI",
-        "summary": "Personal tasks with Hydrogen & Neon."
+        "howIUse": "Personal AI agent workflow running Hydrogen and Neon for personal tasks."
       },
       "work_copilot": {
         "name": "GitHub Copilot",
-        "summary": "Day-to-day AI assistant at work."
+        "howIUse": "Day-to-day AI assistant inside VS Code at work.",
+        "whyIChose": "Standard AI tooling at work."
       },
       "windows_wsl": {
         "name": "Windows & WSL2",
-        "summary": "Windows for gaming and personal use; WSL2 + Ubuntu for dev."
+        "howIUse": "Windows for gaming and personal use; WSL2 with Ubuntu for personal development."
       },
       "macos_zsh": {
         "name": "macOS + zsh",
-        "summary": "Work environment on MacBook Pro with zsh."
+        "howIUse": "Work environment on MacBook Pro with zsh.",
+        "whyIChose": "Work laptop environment."
       },
       "terminal_zsh": {
         "name": "Ubuntu Terminal + zsh",
-        "summary": "Everyday terminal and shell."
+        "howIUse": "Everyday Linux terminal and shell."
       },
       "editors_cli": {
         "name": "Antigravity IDE, VS Code & pnpm",
-        "summary": "Antigravity at home, VS Code at work, plus Git."
+        "howIUse": "Antigravity for personal work, VS Code at work, plus Git and pnpm."
       }
     },
     "suggestions_callout": {

@@ -1,12 +1,43 @@
+import { getTranslations } from "next-intl/server";
 import { Box } from "@/components/Box";
 import { PageWrapper } from "@/components/PageWrapper";
 import { Typography } from "@/components/Typography";
-import { getTranslations } from "next-intl/server";
 import { SetupExplorer } from "./components/SetupExplorer";
 import { SetupSuggestionBanner } from "./components/SetupSuggestionBanner";
+import { SETUP_CATEGORIES, SETUP_ITEMS } from "./constants/setup";
+import { SetupLabels } from "./models/setup";
+import {
+  parseSetupItemMessages,
+  resolveSetupGroups,
+} from "./utils/setupFilters";
 
 export const Setup = async () => {
   const t = await getTranslations("SetupPage");
+  const itemMessages = parseSetupItemMessages(t.raw("items"));
+
+  const groups = resolveSetupGroups({
+    items: SETUP_ITEMS,
+    categories: SETUP_CATEGORIES,
+    itemMessages,
+    getCategoryTitle: (category) => t(`categories.${category}.title`),
+    getSubgroupTitle: (subgroup) => t(`subgroups.${subgroup}`),
+    getSpecsLabel: (count) => t("view_specs", { count }),
+    getOpenLinkAriaLabel: (name) => t("open_link_aria", { name }),
+  });
+
+  const labels: SetupLabels = {
+    filterAriaLabel: t("filter_aria_label"),
+    allFilterLabel: t("filters.all"),
+    filterLabels: {
+      hardware: t("filters.hardware"),
+      apps: t("filters.apps"),
+      ai: t("filters.ai"),
+      workflow: t("filters.workflow"),
+    },
+    usageLabel: t("usage_label"),
+    whyLabel: t("why_label"),
+    emptyStateLabel: t("empty_state"),
+  };
 
   return (
     <PageWrapper>
@@ -34,10 +65,10 @@ export const Setup = async () => {
       </Box>
 
       <section
-        aria-label={t("filter_aria_label")}
+        aria-label={labels.filterAriaLabel}
         className="animate-fade-in z-10 w-full px-4"
       >
-        <SetupExplorer />
+        <SetupExplorer groups={groups} labels={labels} />
       </section>
 
       <section className="animate-fade-in z-10 w-full px-4">

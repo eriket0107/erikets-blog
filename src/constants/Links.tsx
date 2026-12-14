@@ -68,7 +68,7 @@ export const getRoutesConfig = (t: (key: routesConfigKeyType) => string) =>
       href: "/setup",
       icon: setupIcon,
       title: t("setup"),
-      label: "Navigate to Setup page",
+      label: "Navigate to Uses page",
     },
   ] satisfies ILink[];
 

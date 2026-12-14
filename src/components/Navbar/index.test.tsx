@@ -58,7 +58,7 @@ describe("Navbar component", () => {
     const homeLink = screen.getByText(/Home/);
     // const blogLink = screen.getByText(/Blog/);
     const aboutLink = screen.getByText(/About/);
-    const setupLink = screen.getByText(/Setup/);
+    const setupLink = screen.getByText(/Uses/);
 
     expect(aboutLink).toBeInTheDocument();
     expect(homeLink).toBeInTheDocument();
@@ -73,7 +73,7 @@ describe("Navbar component", () => {
     // expect(blogLink).toBeInTheDocument();
     const aboutLink = screen.getByText(/About/);
     expect(aboutLink).toBeInTheDocument();
-    const setupLink = screen.getByText(/Setup/);
+    const setupLink = screen.getByText(/Uses/);
     expect(setupLink).toBeInTheDocument();
   });
 
@@ -98,7 +98,7 @@ describe("Navbar component", () => {
     const homeLink = screen.getByRole("link", { name: /Home/ });
     // const blogLink = screen.getByRole("link", { name: /Blog/ });
     const aboutLink = screen.getByRole("link", { name: /About/ });
-    const setupLink = screen.getByRole("link", { name: /Setup/ });
+    const setupLink = screen.getByRole("link", { name: /Uses/ });
 
     expect(homeLink).toHaveAttribute("href", "/en");
     // expect(blogLink).toHaveAttribute("href", "/en/blog");

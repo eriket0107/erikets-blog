@@ -1,43 +1,23 @@
-import { cn } from "@/utils";
 import { Typography } from "@/components/Typography";
-import {
-  CategoryGroup,
-  SetupCategoryKey,
-  SetupFilterKey,
-} from "../models/setup";
+import { cn } from "@/utils";
+import { ResolvedSetupGroup, SetupFilterKey } from "../models/setup";
 import { SetupCard } from "./SetupCard";
 import { SetupCategoryIcon } from "./SetupCategoryIcon";
 
-export interface ResolvedSetupItemContent {
-  name: string;
-  summary?: string;
-  specs: string[];
-  viewSpecsLabel?: string;
-  hideSpecsLabel?: string;
-  openLinkAriaLabel: string;
-}
-
 interface SetupGridProps {
   activeFilter: SetupFilterKey;
-  groups: readonly CategoryGroup[];
-  expandedItemIds: readonly string[];
-  onToggleExpand: (itemId: string) => void;
+  groups: readonly ResolvedSetupGroup[];
+  usageLabel: string;
+  whyLabel: string;
   emptyStateLabel: string;
-  getCategoryTitle: (category: SetupCategoryKey) => string;
-  getItemContent: (options: {
-    id: string;
-    specCount?: number;
-  }) => ResolvedSetupItemContent;
 }
 
 export const SetupGrid = ({
   activeFilter,
   groups,
-  expandedItemIds,
-  onToggleExpand,
+  usageLabel,
+  whyLabel,
   emptyStateLabel,
-  getCategoryTitle,
-  getItemContent,
 }: SetupGridProps) => {
   if (!groups.length) {
     return (
@@ -48,65 +28,88 @@ export const SetupGrid = ({
   }
 
   return (
-    <div
-      key={activeFilter}
-      className="animate-filter-enter flex flex-col gap-8"
-    >
-      {groups.map(({ category, items }, groupIndex) => {
-        const title = getCategoryTitle(category);
-        const headingId = `setup-category-${category}`;
-        const hasCollapsibleItems = items.some((item) => item.collapsibleSpecs);
-        const useTwoColumns = items.length === 2 || items.length === 4;
+    <div className="flex flex-col gap-8">
+      {groups.map((group, groupIndex) => {
+        const isVisible =
+          activeFilter === "all" || activeFilter === group.category;
+        const headingId = `setup-category-${group.category}`;
 
         return (
           <section
-            key={category}
-            aria-labelledby={headingId}
-            className="flex flex-col gap-3"
+            key={group.category}
+            id={headingId}
+            data-setup-group=""
+            data-inactive={isVisible ? "false" : "true"}
+            aria-labelledby={`${headingId}-heading`}
+            className="flex scroll-mt-24 flex-col gap-4"
           >
-            <Typography.H3
-              id={headingId}
-              className="flex items-center gap-2 text-base font-medium tracking-tight text-primary/90 md:text-lg"
-            >
-              <SetupCategoryIcon
-                category={category}
-                className="size-3.5 text-blue-500/80"
-              />
-              <span>{title}</span>
-            </Typography.H3>
-
             <div
+              key={
+                isVisible ? `${activeFilter}-${group.category}` : group.category
+              }
               className={cn(
-                "grid grid-cols-1 gap-3 sm:grid-cols-2",
-                !useTwoColumns && "lg:grid-cols-3",
-                hasCollapsibleItems && "items-start",
+                "flex flex-col gap-4",
+                isVisible && "animate-filter-enter",
               )}
             >
-              {items.map((item, itemIndex) => {
-                const content = getItemContent({
-                  id: item.id,
-                  specCount: item.specCount,
-                });
-                const cardIndex = Math.min(groupIndex, 3) * 2 + itemIndex;
+              <Typography.H3
+                id={`${headingId}-heading`}
+                className="flex items-center gap-2 text-base font-medium tracking-tight text-primary/90 md:text-lg"
+              >
+                <SetupCategoryIcon
+                  category={group.category}
+                  className="size-3.5 text-blue-500/80"
+                />
+                <span>{group.title}</span>
+              </Typography.H3>
 
-                return (
-                  <SetupCard
-                    key={item.id}
-                    name={content.name}
-                    summary={content.summary}
-                    specs={content.specs}
-                    collapsibleSpecs={item.collapsibleSpecs}
-                    standardizedHeight={hasCollapsibleItems}
-                    isExpanded={expandedItemIds.includes(item.id)}
-                    onToggleExpand={() => onToggleExpand(item.id)}
-                    viewSpecsLabel={content.viewSpecsLabel}
-                    hideSpecsLabel={content.hideSpecsLabel}
-                    href={item.href}
-                    openLinkAriaLabel={content.openLinkAriaLabel}
-                    staggerIndex={cardIndex}
-                  />
-                );
-              })}
+              <div className="flex flex-col gap-6">
+                {group.subgroups.map((subgroup, subgroupIndex) => {
+                  const hasCollapsibleItems = subgroup.items.some((item) =>
+                    Boolean(item.specs?.length),
+                  );
+                  const useTwoColumns =
+                    subgroup.items.length === 2 || subgroup.items.length === 4;
+                  const headingLevel = subgroup.title ? 5 : 4;
+
+                  return (
+                    <div
+                      key={subgroup.key ?? subgroupIndex}
+                      className="flex flex-col gap-2.5"
+                    >
+                      {subgroup.title && (
+                        <Typography.H4 className="text-xs font-medium tracking-wider text-muted-foreground uppercase md:text-sm">
+                          {subgroup.title}
+                        </Typography.H4>
+                      )}
+
+                      <div
+                        className={cn(
+                          "grid grid-cols-1 gap-3 sm:grid-cols-2",
+                          !useTwoColumns && "lg:grid-cols-3",
+                          hasCollapsibleItems && "items-start",
+                        )}
+                      >
+                        {subgroup.items.map((item, itemIndex) => (
+                          <SetupCard
+                            key={item.id}
+                            item={item}
+                            usageLabel={usageLabel}
+                            whyLabel={whyLabel}
+                            headingLevel={headingLevel}
+                            standardizedHeight={hasCollapsibleItems}
+                            staggerIndex={
+                              Math.min(groupIndex, 3) * 2 +
+                              subgroupIndex +
+                              itemIndex
+                            }
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </section>
         );

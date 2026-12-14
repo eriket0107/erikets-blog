@@ -278,6 +278,12 @@ body {
   }
 }
 
+html.js [data-setup-group][data-inactive="true"],
+html.js [data-setup-nojs-nav],
+html:not(.js) [data-setup-filter-bar] {
+  display: none;
+}
+
 @keyframes sun-spin {
   from {
     opacity: 0;

@@ -58,7 +58,7 @@ describe("BurgerMenu", () => {
     const homeLink = getByText(/Home/);
     // const blogLink = getByText(/Blog/);
     const aboutLink = getByText(/About/);
-    const setupLink = getByText(/Setup/);
+    const setupLink = getByText(/Uses/);
 
     expect(aboutLink).toBeInTheDocument();
     expect(homeLink).toBeInTheDocument();
