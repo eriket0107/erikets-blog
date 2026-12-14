@@ -74,43 +74,41 @@
   },
   "SetupPage": {
     "title": "Setup",
-    "subtitle": "Meu hardware, fluxo no WSL2 & Linux, ferramentas de IA e apps do dia a dia.",
+    "subtitle": "O que uso no dia a dia. Algumas coisas vêm com o trabalho, o resto é escolha própria.",
     "filter_aria_label": "Filtrar itens do setup por categoria",
     "empty_state": "Nada por aqui ainda.",
     "open_link_aria": "Abrir {name}",
-    "view_specs": "Ver tudo ({count})",
+    "view_specs": "Detalhes ({count})",
     "hide_specs": "Fechar",
     "filters": {
       "all": "Tudo",
-      "hardware": "Hardware & Mesa",
-      "workflow": "Editor & Linux",
-      "ai": "Ferramentas de IA",
-      "apps": "Apps Diários"
+      "hardware": "Hardware",
+      "apps": "Apps",
+      "ai": "IA",
+      "workflow": "OS & Terminal"
     },
     "categories": {
       "hardware": {
-        "title": "Hardware & Mesa"
+        "title": "Hardware & Gadgets"
       },
-      "workflow": {
-        "title": "Editor, Terminal & Linux"
+      "apps": {
+        "title": "Apps do Dia a Dia"
       },
       "ai": {
         "title": "Ferramentas de IA"
       },
-      "apps": {
-        "title": "Apps do Dia a Dia"
+      "workflow": {
+        "title": "OS & Terminal"
       }
     },
     "items": {
       "work_laptop": {
         "name": "MacBook Pro (M5 Pro)",
-        "tag": "Trabalho",
-        "summary": "Meu Mac do trabalho rodando macOS."
+        "summary": "Mac do trabalho com macOS."
       },
       "personal_pc": {
         "name": "PC Desktop Pessoal",
-        "tag": "PC de Casa",
-        "summary": "Ryzen 5 5600X · RTX 4060 Ti 8GB · 32GB · 3TB",
+        "summary": "Ryzen 5 5600X · RTX 4060 Ti · 32GB · 3TB",
         "spec1": "AMD Ryzen 5 5600X",
         "spec2": "NVIDIA GeForce RTX 4060 Ti 8GB",
         "spec3": "32GB DDR4 3600MHz",
@@ -122,74 +120,76 @@
       },
       "monitors": {
         "name": "2× AOC Gaming Q27G42XE",
-        "tag": "Monitores",
-        "summary": "Dois monitores 27\" QHD 180Hz IPS no braço articulado."
+        "summary": "Dois 27\" QHD 180Hz IPS no braço articulado."
       },
       "desk": {
         "name": "Mesa Elétrica Amazon Basics",
-        "tag": "Mesa",
-        "summary": "Mesa elétrica 120 × 60 cm — tampo de faia e base branca."
+        "summary": "120 × 60 cm elétrica, tampo de faia e base branca."
       },
       "peripherals_mic": {
         "name": "Periféricos & Microfone",
-        "tag": "Na Mesa",
+        "summary": "Redragon Vishnu · K1NG PRO · Microfone FIFINE",
         "spec1": "Redragon Vishnu (Teclado)",
         "spec2": "Redragon K1NG PRO M916-PRO-1K (Mouse)",
         "spec3": "Microfone FIFINE USB Condensador (RGB, anti-pop e braço)"
       },
       "audio_mobile": {
-        "name": "Áudio, Leitura & Mobile",
-        "tag": "Dia a Dia",
+        "name": "Mobile, Áudio & Leitura",
+        "summary": "Galaxy S24 · Redragon Zeus · Beats · Buds2 Pro · Kindle",
         "spec1": "Samsung Galaxy S24 (512GB)",
         "spec2": "Redragon Zeus (Headset Bluetooth)",
         "spec3": "Beats Studio Pro",
         "spec4": "Samsung Galaxy Buds2 Pro",
         "spec5": "Kindle (Leitura pessoal)"
       },
-      "os_wsl": {
-        "name": "WSL2 + Ubuntu & macOS",
-        "tag": "Sistema",
-        "summary": "Faço quase tudo no WSL2 + Ubuntu; no trabalho uso macOS."
-      },
-      "terminal_zsh": {
-        "name": "Ubuntu Terminal + zsh",
-        "tag": "Terminal",
-        "summary": "Meu terminal e shell de todo dia."
-      },
-      "editors_cli": {
-        "name": "Antigravity IDE, VS Code & pnpm",
-        "tag": "Editores & CLI",
-        "summary": "Antigravity nas coisas pessoais, VS Code no trabalho, mais Git e pnpm."
-      },
-      "antigravity_cli": {
-        "name": "Antigravity & Antigravity CLI",
-        "tag": "Pessoal",
-        "summary": "O que eu uso nas minhas tasks pessoais, com Hydrogen e Neon."
-      },
-      "work_copilot": {
-        "name": "GitHub Copilot no VS Code",
-        "tag": "Trabalho",
-        "summary": "Minha IA de todo dia no trabalho."
+      "webcam": {
+        "name": "Logitech Brio 105",
+        "summary": "Webcam pra calls e reuniões no dia a dia."
       },
       "browsers": {
-        "name": "Brave & Chrome",
-        "tag": "Navegadores",
-        "summary": "Migrando aos poucos do Chrome pro Brave."
+        "name": "Chrome",
+        "summary": "Meu navegador no dia a dia."
+      },
+      "bruno": {
+        "name": "Bruno",
+        "summary": "Interface de requisições e client de API."
       },
       "notion": {
         "name": "Notion",
-        "tag": "Notas",
-        "summary": "Onde guardo minhas notas, docs e ideias soltas."
+        "summary": "Notas, docs e ideias."
       },
       "spotify": {
         "name": "Spotify",
-        "tag": "Música",
-        "summary": "Sempre tocando enquanto programo ou estudo."
+        "summary": "Sempre tocando."
+      },
+      "antigravity_cli": {
+        "name": "Antigravity & Antigravity CLI",
+        "summary": "Tasks pessoais com Hydrogen e Neon."
+      },
+      "work_copilot": {
+        "name": "GitHub Copilot",
+        "summary": "IA do dia a dia no VS Code do trabalho."
+      },
+      "windows_wsl": {
+        "name": "Windows & WSL2",
+        "summary": "Windows pra jogos e uso pessoal; WSL2 + Ubuntu pra dev."
+      },
+      "macos_zsh": {
+        "name": "macOS + zsh",
+        "summary": "Ambiente de trabalho no MacBook Pro com zsh."
+      },
+      "terminal_zsh": {
+        "name": "Ubuntu Terminal + zsh",
+        "summary": "Terminal e shell de todo dia."
+      },
+      "editors_cli": {
+        "name": "Antigravity IDE, VS Code & pnpm",
+        "summary": "Antigravity no pessoal, VS Code no trabalho e Git."
       }
     },
     "suggestions_callout": {
       "title": "Sempre testando coisa nova",
-      "description": "Tem alguma referência, app ou ferramenta massa pra eu testar? Me chama pelos links ali embaixo!"
+      "description": "Tem algum app ou ferramenta massa pra eu testar? Me chama pelos links ali embaixo."
     }
   },
   "NotFoundPage": {

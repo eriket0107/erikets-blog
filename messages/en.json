@@ -74,43 +74,41 @@
   },
   "SetupPage": {
     "title": "Setup",
-    "subtitle": "My daily gear, WSL2/Linux setup, AI tools, and go-to apps.",
+    "subtitle": "What I run daily for work and home. Some tools come with the job, the rest are my picks.",
     "filter_aria_label": "Filter setup items by category",
     "empty_state": "Nothing in this category yet.",
     "open_link_aria": "Visit {name}",
-    "view_specs": "All specs ({count})",
+    "view_specs": "Details ({count})",
     "hide_specs": "Hide",
     "filters": {
       "all": "All",
-      "hardware": "Hardware & Desk",
-      "workflow": "Editor & Linux",
-      "ai": "AI Tools",
-      "apps": "Daily Apps"
+      "hardware": "Hardware",
+      "apps": "Apps",
+      "ai": "AI",
+      "workflow": "OS & Terminal"
     },
     "categories": {
       "hardware": {
-        "title": "Hardware & Desk"
+        "title": "Hardware & Gadgets"
       },
-      "workflow": {
-        "title": "Editor, Terminal & Linux"
+      "apps": {
+        "title": "Daily Apps"
       },
       "ai": {
         "title": "AI Tools"
       },
-      "apps": {
-        "title": "Daily Apps"
+      "workflow": {
+        "title": "OS & Terminal"
       }
     },
     "items": {
       "work_laptop": {
         "name": "MacBook Pro (M5 Pro)",
-        "tag": "Work",
-        "summary": "My work laptop on macOS."
+        "summary": "Work laptop on macOS."
       },
       "personal_pc": {
         "name": "Personal Desktop PC",
-        "tag": "Home PC",
-        "summary": "Ryzen 5 5600X · RTX 4060 Ti 8GB · 32GB · 3TB",
+        "summary": "Ryzen 5 5600X · RTX 4060 Ti · 32GB · 3TB",
         "spec1": "AMD Ryzen 5 5600X",
         "spec2": "NVIDIA GeForce RTX 4060 Ti 8GB",
         "spec3": "32GB DDR4 3600MHz",
@@ -122,74 +120,76 @@
       },
       "monitors": {
         "name": "2× AOC Gaming Q27G42XE",
-        "tag": "Monitors",
-        "summary": "Dual 27\" QHD 180Hz IPS screens on articulated arms."
+        "summary": "Dual 27\" QHD 180Hz IPS on articulated arms."
       },
       "desk": {
         "name": "Amazon Basics Standing Desk",
-        "tag": "Desk",
-        "summary": "120 × 60 cm electric standing desk — beech top, white frame."
+        "summary": "120 × 60 cm electric, beech & white."
       },
       "peripherals_mic": {
         "name": "Peripherals & Mic",
-        "tag": "Desk Gear",
+        "summary": "Redragon Vishnu · K1NG PRO · FIFINE Mic",
         "spec1": "Redragon Vishnu (Keyboard)",
         "spec2": "Redragon K1NG PRO M916-PRO-1K (Mouse)",
         "spec3": "FIFINE USB Condenser Mic Kit (RGB, pop filter & boom arm)"
       },
       "audio_mobile": {
-        "name": "Audio, Reading & Mobile",
-        "tag": "On the Go",
+        "name": "Mobile, Audio & Reading",
+        "summary": "Galaxy S24 · Redragon Zeus · Beats · Buds2 Pro · Kindle",
         "spec1": "Samsung Galaxy S24 (512GB)",
         "spec2": "Redragon Zeus (Bluetooth headset)",
         "spec3": "Beats Studio Pro",
         "spec4": "Samsung Galaxy Buds2 Pro",
         "spec5": "Kindle (Personal reading)"
       },
-      "os_wsl": {
-        "name": "WSL2 + Ubuntu & macOS",
-        "tag": "OS",
-        "summary": "Pretty much everything personal runs in WSL2 + Ubuntu; work is on macOS."
-      },
-      "terminal_zsh": {
-        "name": "Ubuntu Terminal + zsh",
-        "tag": "Terminal",
-        "summary": "My everyday terminal and shell setup."
-      },
-      "editors_cli": {
-        "name": "Antigravity IDE, VS Code & pnpm",
-        "tag": "Editors & CLI",
-        "summary": "Antigravity for side stuff, VS Code at work, plus Git and pnpm."
-      },
-      "antigravity_cli": {
-        "name": "Antigravity & Antigravity CLI",
-        "tag": "Personal",
-        "summary": "What I use for personal tasks, running Hydrogen and Neon."
-      },
-      "work_copilot": {
-        "name": "GitHub Copilot in VS Code",
-        "tag": "Work",
-        "summary": "My day-to-day AI assistant at work."
+      "webcam": {
+        "name": "Logitech Brio 105",
+        "summary": "Webcam for daily calls and meetings."
       },
       "browsers": {
-        "name": "Brave & Chrome",
-        "tag": "Browsers",
-        "summary": "Moving over to Brave little by little."
+        "name": "Chrome",
+        "summary": "My daily browser."
+      },
+      "bruno": {
+        "name": "Bruno",
+        "summary": "Fast, Git-friendly API request interface."
       },
       "notion": {
         "name": "Notion",
-        "tag": "Notes",
-        "summary": "Where I keep my notes, docs, and random ideas."
+        "summary": "Notes, docs, and ideas."
       },
       "spotify": {
         "name": "Spotify",
-        "tag": "Music",
-        "summary": "Always playing while I code or study."
+        "summary": "Always playing."
+      },
+      "antigravity_cli": {
+        "name": "Antigravity & Antigravity CLI",
+        "summary": "Personal tasks with Hydrogen & Neon."
+      },
+      "work_copilot": {
+        "name": "GitHub Copilot",
+        "summary": "Day-to-day AI assistant at work."
+      },
+      "windows_wsl": {
+        "name": "Windows & WSL2",
+        "summary": "Windows for gaming and personal use; WSL2 + Ubuntu for dev."
+      },
+      "macos_zsh": {
+        "name": "macOS + zsh",
+        "summary": "Work environment on MacBook Pro with zsh."
+      },
+      "terminal_zsh": {
+        "name": "Ubuntu Terminal + zsh",
+        "summary": "Everyday terminal and shell."
+      },
+      "editors_cli": {
+        "name": "Antigravity IDE, VS Code & pnpm",
+        "summary": "Antigravity at home, VS Code at work, plus Git."
       }
     },
     "suggestions_callout": {
       "title": "Always down to try new tools",
-      "description": "Know a cool app, Linux tool, or setup reference I should test? Hit me up via the links below!"
+      "description": "Know an app or tool worth testing? Ping me via the links below."
     }
   },
   "NotFoundPage": {

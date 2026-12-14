@@ -2,9 +2,9 @@ import { SetupCategoryConfig, SetupItemConfig } from "../models/setup";
 
 export const SETUP_CATEGORIES: readonly SetupCategoryConfig[] = [
   { key: "hardware" },
-  { key: "workflow" },
-  { key: "ai" },
   { key: "apps" },
+  { key: "ai" },
+  { key: "workflow" },
 ];
 
 export const SETUP_ITEMS: readonly SetupItemConfig[] = [
@@ -30,28 +30,37 @@ export const SETUP_ITEMS: readonly SetupItemConfig[] = [
     id: "peripherals_mic",
     category: "hardware",
     specCount: 3,
-    hasSummary: false,
+    collapsibleSpecs: true,
   },
   {
     id: "audio_mobile",
     category: "hardware",
     specCount: 5,
-    hasSummary: false,
+    collapsibleSpecs: true,
   },
   {
-    id: "os_wsl",
-    category: "workflow",
-    href: "https://ubuntu.com/wsl",
+    id: "webcam",
+    category: "hardware",
   },
   {
-    id: "terminal_zsh",
-    category: "workflow",
-    href: "https://www.zsh.org/",
+    id: "browsers",
+    category: "apps",
+    href: "https://www.google.com/chrome/",
   },
   {
-    id: "editors_cli",
-    category: "workflow",
-    href: "https://code.visualstudio.com/",
+    id: "bruno",
+    category: "apps",
+    href: "https://www.usebruno.com/",
+  },
+  {
+    id: "notion",
+    category: "apps",
+    href: "https://www.notion.so/",
+  },
+  {
+    id: "spotify",
+    category: "apps",
+    href: "https://open.spotify.com/",
   },
   {
     id: "antigravity_cli",
@@ -63,18 +72,22 @@ export const SETUP_ITEMS: readonly SetupItemConfig[] = [
     href: "https://github.com/features/copilot",
   },
   {
-    id: "browsers",
-    category: "apps",
-    href: "https://brave.com/",
+    id: "windows_wsl",
+    category: "workflow",
+    href: "https://ubuntu.com/wsl",
   },
   {
-    id: "notion",
-    category: "apps",
-    href: "https://www.notion.so/",
+    id: "macos_zsh",
+    category: "workflow",
   },
   {
-    id: "spotify",
-    category: "apps",
-    href: "https://open.spotify.com/",
+    id: "terminal_zsh",
+    category: "workflow",
+    href: "https://www.zsh.org/",
+  },
+  {
+    id: "editors_cli",
+    category: "workflow",
+    href: "https://code.visualstudio.com/",
   },
 ];

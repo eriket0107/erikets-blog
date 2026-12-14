@@ -10,7 +10,13 @@ import { ResolvedSetupItemContent, SetupGrid } from "./SetupGrid";
 
 export const SetupExplorer = () => {
   const t = useTranslations("SetupPage");
-  const { activeFilter, setActiveFilter, groups, counts } = useSetupFilter();
+  const {
+    activeFilter,
+    setActiveFilter,
+    expandedItemIds,
+    toggleExpandedItem,
+    groups,
+  } = useSetupFilter();
 
   const getFilterLabel = useCallback(
     (filter: SetupFilterKey) => t(`filters.${filter}`),
@@ -26,11 +32,9 @@ export const SetupExplorer = () => {
     ({
       id,
       specCount = 0,
-      hasSummary = true,
     }: {
       id: string;
       specCount?: number;
-      hasSummary?: boolean;
     }): ResolvedSetupItemContent => {
       const name = t(`items.${id}.name`);
       const specs = Array.from({ length: specCount }, (_, index) =>
@@ -39,8 +43,7 @@ export const SetupExplorer = () => {
 
       return {
         name,
-        tag: t(`items.${id}.tag`),
-        summary: hasSummary ? t(`items.${id}.summary`) : undefined,
+        summary: t(`items.${id}.summary`),
         specs,
         viewSpecsLabel:
           specCount > 0 ? t("view_specs", { count: specCount }) : undefined,
@@ -56,7 +59,6 @@ export const SetupExplorer = () => {
       <SetupFilterBar
         categories={SETUP_CATEGORIES}
         activeFilter={activeFilter}
-        counts={counts}
         ariaLabel={t("filter_aria_label")}
         getFilterLabel={getFilterLabel}
         onSelectFilter={setActiveFilter}
@@ -65,6 +67,8 @@ export const SetupExplorer = () => {
       <SetupGrid
         activeFilter={activeFilter}
         groups={groups}
+        expandedItemIds={expandedItemIds}
+        onToggleExpand={toggleExpandedItem}
         emptyStateLabel={t("empty_state")}
         getCategoryTitle={getCategoryTitle}
         getItemContent={getItemContent}

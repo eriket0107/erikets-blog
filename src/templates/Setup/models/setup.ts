@@ -11,7 +11,6 @@ export interface SetupItemConfig {
   category: SetupCategoryKey;
   href?: string;
   specCount?: number;
-  hasSummary?: boolean;
   collapsibleSpecs?: boolean;
 }
 

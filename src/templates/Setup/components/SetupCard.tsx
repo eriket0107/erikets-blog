@@ -1,15 +1,17 @@
 "use client";
 
 import { cn } from "@/utils";
-import { ChevronDown, ExternalLink } from "lucide-react";
-import { CSSProperties, useState } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { CSSProperties } from "react";
 
 interface SetupCardProps {
   name: string;
-  tag: string;
   summary?: string;
   specs?: readonly string[];
   collapsibleSpecs?: boolean;
+  standardizedHeight?: boolean;
+  isExpanded?: boolean;
+  onToggleExpand?: () => void;
   viewSpecsLabel?: string;
   hideSpecsLabel?: string;
   href?: string;
@@ -19,56 +21,61 @@ interface SetupCardProps {
 
 export const SetupCard = ({
   name,
-  tag,
   summary,
   specs = [],
   collapsibleSpecs = false,
+  standardizedHeight = false,
+  isExpanded = false,
+  onToggleExpand,
   viewSpecsLabel,
   hideSpecsLabel,
   href,
   openLinkAriaLabel,
   staggerIndex = 0,
 }: SetupCardProps) => {
-  const [specsExpanded, setSpecsExpanded] = useState(false);
-  const showSpecsList =
-    specs.length > 0 && (!collapsibleSpecs || specsExpanded);
+  const showSpecsList = specs.length > 0 && (!collapsibleSpecs || isExpanded);
   const cardStyle = { "--stagger-index": staggerIndex } as CSSProperties;
 
   return (
     <article
       style={cardStyle}
-      className="animate-card-enter flex h-full flex-col justify-between gap-3 rounded-lg border border-border/60 bg-background/45 p-4 backdrop-blur-xs transition-colors duration-200 hover:border-blue-500/40 dark:hover:border-blue-400/40"
+      className={cn(
+        "animate-card-enter group flex flex-col gap-1.5 rounded-lg border border-border/45 bg-background/30 p-3.5 transition-colors duration-200 ease-in-out hover:border-blue-500/60 hover:bg-blue-500/10 dark:hover:border-blue-400/60 dark:hover:bg-blue-500/15",
+        standardizedHeight ? "sm:min-h-34" : "h-full",
+      )}
     >
-      <div className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-            {tag}
-          </span>
-          {href && (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={openLinkAriaLabel ?? name}
-              className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-blue-500/10 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-            >
-              <ExternalLink aria-hidden="true" className="size-3.5" />
-            </a>
-          )}
-        </div>
-
-        <h4 className="text-base/snug font-semibold text-primary">{name}</h4>
-
-        {summary && (
-          <p className="text-sm/relaxed text-muted-foreground">{summary}</p>
+      <div className="flex items-start justify-between gap-2">
+        <h4 className="text-sm/snug font-medium text-primary md:text-base/snug">
+          {name}
+        </h4>
+        {href && (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={openLinkAriaLabel ?? name}
+            className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground/70 transition-colors group-hover:text-blue-500 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:group-hover:text-blue-400 dark:hover:text-blue-400"
+          >
+            <ArrowUpRight aria-hidden="true" className="size-3.5" />
+          </a>
         )}
       </div>
 
+      {summary && (
+        <p className="text-xs/relaxed text-muted-foreground md:text-sm/relaxed">
+          {summary}
+        </p>
+      )}
+
       {showSpecsList && (
-        <ul className="animate-reveal-down space-y-1 border-t border-border/50 pt-2.5 text-xs/relaxed text-muted-foreground">
+        <ul className="animate-reveal-down mt-1 space-y-1.5 border-t border-border/40 pt-2.5 text-xs/relaxed text-muted-foreground">
           {specs.map((spec) => (
-            <li key={spec} className="truncate" title={spec}>
-              {spec}
+            <li key={spec} className="flex items-start gap-2">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 size-1 shrink-0 rounded-full bg-muted-foreground/60"
+              />
+              <span>{spec}</span>
             </li>
           ))}
         </ul>
@@ -77,16 +84,19 @@ export const SetupCard = ({
       {collapsibleSpecs && specs.length > 0 && (
         <button
           type="button"
-          aria-expanded={specsExpanded}
-          onClick={() => setSpecsExpanded((prev) => !prev)}
-          className="inline-flex w-fit cursor-pointer items-center gap-1 text-xs font-medium text-blue-600 transition-colors hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+          aria-expanded={isExpanded}
+          onClick={onToggleExpand}
+          className={cn(
+            "inline-flex w-fit cursor-pointer items-center gap-1 rounded-xs pt-1 text-xs font-medium text-blue-600 transition-colors hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:text-blue-300",
+            standardizedHeight && !isExpanded && "mt-auto",
+          )}
         >
-          <span>{specsExpanded ? hideSpecsLabel : viewSpecsLabel}</span>
+          <span>{isExpanded ? hideSpecsLabel : viewSpecsLabel}</span>
           <ChevronDown
             aria-hidden="true"
             className={cn(
               "size-3.5 transition-transform duration-200",
-              specsExpanded && "rotate-180",
+              isExpanded && "rotate-180",
             )}
           />
         </button>

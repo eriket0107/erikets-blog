@@ -1,3 +1,4 @@
+import { cn } from "@/utils";
 import { Typography } from "@/components/Typography";
 import {
   CategoryGroup,
@@ -9,7 +10,6 @@ import { SetupCategoryIcon } from "./SetupCategoryIcon";
 
 export interface ResolvedSetupItemContent {
   name: string;
-  tag: string;
   summary?: string;
   specs: string[];
   viewSpecsLabel?: string;
@@ -20,18 +20,21 @@ export interface ResolvedSetupItemContent {
 interface SetupGridProps {
   activeFilter: SetupFilterKey;
   groups: readonly CategoryGroup[];
+  expandedItemIds: readonly string[];
+  onToggleExpand: (itemId: string) => void;
   emptyStateLabel: string;
   getCategoryTitle: (category: SetupCategoryKey) => string;
   getItemContent: (options: {
     id: string;
     specCount?: number;
-    hasSummary?: boolean;
   }) => ResolvedSetupItemContent;
 }
 
 export const SetupGrid = ({
   activeFilter,
   groups,
+  expandedItemIds,
+  onToggleExpand,
   emptyStateLabel,
   getCategoryTitle,
   getItemContent,
@@ -44,16 +47,16 @@ export const SetupGrid = ({
     );
   }
 
-  let runningIndex = 0;
-
   return (
     <div
       key={activeFilter}
       className="animate-filter-enter flex flex-col gap-8"
     >
-      {groups.map(({ category, items }) => {
+      {groups.map(({ category, items }, groupIndex) => {
         const title = getCategoryTitle(category);
         const headingId = `setup-category-${category}`;
+        const hasCollapsibleItems = items.some((item) => item.collapsibleSpecs);
+        const useTwoColumns = items.length === 2 || items.length === 4;
 
         return (
           <section
@@ -63,38 +66,39 @@ export const SetupGrid = ({
           >
             <Typography.H3
               id={headingId}
-              className="flex items-center gap-2 text-lg font-medium text-primary md:text-xl"
+              className="flex items-center gap-2 text-base font-medium tracking-tight text-primary/90 md:text-lg"
             >
               <SetupCategoryIcon
                 category={category}
-                className="size-4 text-blue-500"
+                className="size-3.5 text-blue-500/80"
               />
               <span>{title}</span>
             </Typography.H3>
 
             <div
-              className={
-                items.length === 2
-                  ? "grid grid-cols-1 gap-3 sm:grid-cols-2"
-                  : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-              }
+              className={cn(
+                "grid grid-cols-1 gap-3 sm:grid-cols-2",
+                !useTwoColumns && "lg:grid-cols-3",
+                hasCollapsibleItems && "items-start",
+              )}
             >
-              {items.map((item) => {
+              {items.map((item, itemIndex) => {
                 const content = getItemContent({
                   id: item.id,
                   specCount: item.specCount,
-                  hasSummary: item.hasSummary,
                 });
-                const cardIndex = runningIndex++;
+                const cardIndex = Math.min(groupIndex, 3) * 2 + itemIndex;
 
                 return (
                   <SetupCard
                     key={item.id}
                     name={content.name}
-                    tag={content.tag}
                     summary={content.summary}
                     specs={content.specs}
                     collapsibleSpecs={item.collapsibleSpecs}
+                    standardizedHeight={hasCollapsibleItems}
+                    isExpanded={expandedItemIds.includes(item.id)}
+                    onToggleExpand={() => onToggleExpand(item.id)}
                     viewSpecsLabel={content.viewSpecsLabel}
                     hideSpecsLabel={content.hideSpecsLabel}
                     href={item.href}

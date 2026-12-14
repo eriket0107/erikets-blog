@@ -18,7 +18,7 @@ describe("setupFilters", () => {
     const hardware = filterSetupItems(SETUP_ITEMS, "hardware");
     const ai = filterSetupItems(SETUP_ITEMS, "ai");
 
-    expect(hardware).toHaveLength(6);
+    expect(hardware).toHaveLength(7);
     expect(hardware.every((item) => item.category === "hardware")).toBe(true);
 
     expect(ai).toHaveLength(2);
@@ -34,9 +34,9 @@ describe("setupFilters", () => {
 
     expect(allGroups.map((group) => group.category)).toEqual([
       "hardware",
-      "workflow",
-      "ai",
       "apps",
+      "ai",
+      "workflow",
     ]);
 
     const onlyWorkflow = groupSetupItemsByCategory(
@@ -47,7 +47,7 @@ describe("setupFilters", () => {
 
     expect(onlyWorkflow).toHaveLength(1);
     expect(onlyWorkflow[0]?.category).toBe("workflow");
-    expect(onlyWorkflow[0]?.items).toHaveLength(3);
+    expect(onlyWorkflow[0]?.items).toHaveLength(4);
   });
 
   it("returns empty groups when items list is empty", () => {
@@ -59,11 +59,11 @@ describe("setupFilters", () => {
     const counts = getCategoryCounts(SETUP_ITEMS, SETUP_CATEGORIES);
 
     expect(counts).toEqual({
-      all: 14,
-      hardware: 6,
-      workflow: 3,
+      all: 17,
+      hardware: 7,
+      workflow: 4,
       ai: 2,
-      apps: 3,
+      apps: 4,
     });
   });
 });

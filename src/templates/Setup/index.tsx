@@ -15,7 +15,7 @@ export const Setup = async () => {
         direction="col"
         width="full"
         height="auto"
-        className="animate-fade-in-fast z-10 px-4 pt-4 md:pt-10"
+        className="animate-fade-in-fast z-10 px-4 pt-3 md:pt-8"
         gap="2"
       >
         <Typography.H2
@@ -35,12 +35,12 @@ export const Setup = async () => {
 
       <section
         aria-label={t("filter_aria_label")}
-        className="animate-fade-in-slow z-10 w-full px-4"
+        className="animate-fade-in z-10 w-full px-4"
       >
         <SetupExplorer />
       </section>
 
-      <section className="animate-fade-in-slow z-10 w-full px-4">
+      <section className="animate-fade-in z-10 w-full px-4">
         <SetupSuggestionBanner
           title={t("suggestions_callout.title")}
           description={t("suggestions_callout.description")}
