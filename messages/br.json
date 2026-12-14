@@ -44,7 +44,8 @@
   "Constants": {
     "home": "Início",
     "blog": "Blog",
-    "about": "Sobre"
+    "about": "Sobre",
+    "setup": "Setup"
   },
   "LocaleSwitcher": {
     "title": "Idioma",
@@ -65,6 +66,131 @@
     "title": "Sobre",
     "locale": "br",
     "namespace": "Metadata"
+  },
+  "MetadataSetup": {
+    "title": "Setup",
+    "locale": "br",
+    "namespace": "Metadata"
+  },
+  "SetupPage": {
+    "title": "Setup",
+    "subtitle": "Meu hardware, fluxo no WSL2 & Linux, ferramentas de IA e apps do dia a dia.",
+    "filter_aria_label": "Filtrar itens do setup por categoria",
+    "empty_state": "Nada por aqui ainda.",
+    "open_link_aria": "Abrir {name}",
+    "view_specs": "Ver tudo ({count})",
+    "hide_specs": "Fechar",
+    "filters": {
+      "all": "Tudo",
+      "hardware": "Hardware & Mesa",
+      "workflow": "Editor & Linux",
+      "ai": "Ferramentas de IA",
+      "apps": "Apps Diários"
+    },
+    "categories": {
+      "hardware": {
+        "title": "Hardware & Mesa"
+      },
+      "workflow": {
+        "title": "Editor, Terminal & Linux"
+      },
+      "ai": {
+        "title": "Ferramentas de IA"
+      },
+      "apps": {
+        "title": "Apps do Dia a Dia"
+      }
+    },
+    "items": {
+      "work_laptop": {
+        "name": "MacBook Pro (M5 Pro)",
+        "tag": "Trabalho",
+        "summary": "Meu Mac do trabalho rodando macOS."
+      },
+      "personal_pc": {
+        "name": "PC Desktop Pessoal",
+        "tag": "PC de Casa",
+        "summary": "Ryzen 5 5600X · RTX 4060 Ti 8GB · 32GB · 3TB",
+        "spec1": "AMD Ryzen 5 5600X",
+        "spec2": "NVIDIA GeForce RTX 4060 Ti 8GB",
+        "spec3": "32GB DDR4 3600MHz",
+        "spec4": "3TB Armazenamento (SSD + HDD)",
+        "spec5": "Cooler Master MasterLiquid Core Nex 240 ARGB",
+        "spec6": "MSI MAG Forge M100R ARGB Tempered Glass",
+        "spec7": "Cooler Master MWE Gold 750W",
+        "spec8": "Asus PCE-BE6500 Wi-Fi 7 + Bluetooth 5.4"
+      },
+      "monitors": {
+        "name": "2× AOC Gaming Q27G42XE",
+        "tag": "Monitores",
+        "summary": "Dois monitores 27\" QHD 180Hz IPS no braço articulado."
+      },
+      "desk": {
+        "name": "Mesa Elétrica Amazon Basics",
+        "tag": "Mesa",
+        "summary": "Mesa elétrica 120 × 60 cm — tampo de faia e base branca."
+      },
+      "peripherals_mic": {
+        "name": "Periféricos & Microfone",
+        "tag": "Na Mesa",
+        "spec1": "Redragon Vishnu (Teclado)",
+        "spec2": "Redragon K1NG PRO M916-PRO-1K (Mouse)",
+        "spec3": "Microfone FIFINE USB Condensador (RGB, anti-pop e braço)"
+      },
+      "audio_mobile": {
+        "name": "Áudio, Leitura & Mobile",
+        "tag": "Dia a Dia",
+        "spec1": "Samsung Galaxy S24 (512GB)",
+        "spec2": "Redragon Zeus (Headset Bluetooth)",
+        "spec3": "Beats Studio Pro",
+        "spec4": "Samsung Galaxy Buds2 Pro",
+        "spec5": "Kindle (Leitura pessoal)"
+      },
+      "os_wsl": {
+        "name": "WSL2 + Ubuntu & macOS",
+        "tag": "Sistema",
+        "summary": "Faço quase tudo no WSL2 + Ubuntu; no trabalho uso macOS."
+      },
+      "terminal_zsh": {
+        "name": "Ubuntu Terminal + zsh",
+        "tag": "Terminal",
+        "summary": "Meu terminal e shell de todo dia."
+      },
+      "editors_cli": {
+        "name": "Antigravity IDE, VS Code & pnpm",
+        "tag": "Editores & CLI",
+        "summary": "Antigravity nas coisas pessoais, VS Code no trabalho, mais Git e pnpm."
+      },
+      "antigravity_cli": {
+        "name": "Antigravity & Antigravity CLI",
+        "tag": "Pessoal",
+        "summary": "O que eu uso nas minhas tasks pessoais, com Hydrogen e Neon."
+      },
+      "work_copilot": {
+        "name": "GitHub Copilot no VS Code",
+        "tag": "Trabalho",
+        "summary": "Minha IA de todo dia no trabalho."
+      },
+      "browsers": {
+        "name": "Brave & Chrome",
+        "tag": "Navegadores",
+        "summary": "Migrando aos poucos do Chrome pro Brave."
+      },
+      "notion": {
+        "name": "Notion",
+        "tag": "Notas",
+        "summary": "Onde guardo minhas notas, docs e ideias soltas."
+      },
+      "spotify": {
+        "name": "Spotify",
+        "tag": "Música",
+        "summary": "Sempre tocando enquanto programo ou estudo."
+      }
+    },
+    "suggestions_callout": {
+      "title": "Sempre testando coisa nova",
+      "description": "Tem alguma referência, app ou ferramenta massa pra eu testar? Me chama pelos links ali embaixo!"
+    }
   },
   "NotFoundPage": {
     "goBackBtn": "Voltar para Home",
