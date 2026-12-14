@@ -58,9 +58,11 @@ describe("Navbar component", () => {
     const homeLink = screen.getByText(/Home/);
     // const blogLink = screen.getByText(/Blog/);
     const aboutLink = screen.getByText(/About/);
+    const setupLink = screen.getByText(/Setup/);
 
     expect(aboutLink).toBeInTheDocument();
     expect(homeLink).toBeInTheDocument();
+    expect(setupLink).toBeInTheDocument();
     // expect(blogLink).toBeInTheDocument();
   });
 
@@ -71,6 +73,8 @@ describe("Navbar component", () => {
     // expect(blogLink).toBeInTheDocument();
     const aboutLink = screen.getByText(/About/);
     expect(aboutLink).toBeInTheDocument();
+    const setupLink = screen.getByText(/Setup/);
+    expect(setupLink).toBeInTheDocument();
   });
 
   it("should render semantic navigation structure", () => {
@@ -79,7 +83,7 @@ describe("Navbar component", () => {
     const navItems = navbar.querySelectorAll("li");
 
     expect(navList).toBeInTheDocument();
-    expect(navItems).toHaveLength(3); // home, blog, about
+    expect(navItems).toHaveLength(4); // home, about, blog, setup
   });
 
   it("should have proper ARIA attributes", () => {
@@ -94,9 +98,11 @@ describe("Navbar component", () => {
     const homeLink = screen.getByRole("link", { name: /Home/ });
     // const blogLink = screen.getByRole("link", { name: /Blog/ });
     const aboutLink = screen.getByRole("link", { name: /About/ });
+    const setupLink = screen.getByRole("link", { name: /Setup/ });
 
     expect(homeLink).toHaveAttribute("href", "/en");
     // expect(blogLink).toHaveAttribute("href", "/en/blog");
     expect(aboutLink).toHaveAttribute("href", "/en/about");
+    expect(setupLink).toHaveAttribute("href", "/en/setup");
   });
 });
