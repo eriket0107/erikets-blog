@@ -39,5 +39,8 @@
 8. **UI & Prose Copy Style (No Dashes in Texts)**:
    - **NEVER** use em dashes (`—`), en dashes (`–`), or standalone dashes (`-`) in user-facing UI copy, subtitles, descriptions, or blog texts. Prefer periods, commas, colons, or middle dots (`·`).
 
-9. **Guided Ownership & Incremental Approval**:
-   - Decompose changes into atomic micro-tasks, get approval before each edit, walk through intent, data flow, key blocks, and trade-offs, and never write tests until explicitly asked. Follow `.agents/rules/guided-ownership.md` and `.agents/skills/guided-ownership/SKILL.md`.
+9. **Avoid Regular Expressions**:
+   - Do not use regular expressions (`RegExp`, `/pattern/`, `new RegExp(...)`) unless there is no viable native or readable alternative. Follow `.agents/rules/avoid-regex.md`.
+
+10. **Guided Ownership & Incremental Approval**:
+    - Decompose changes into atomic micro-tasks, get approval before each edit, walk through intent, data flow, key blocks, and trade-offs, and never write tests until explicitly asked. Follow `.agents/rules/guided-ownership.md` and `.agents/skills/guided-ownership/SKILL.md`.
