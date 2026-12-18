@@ -41,3 +41,6 @@
 
 9. **Avoid Regular Expressions**:
    - Do not use regular expressions (`RegExp`, `/pattern/`, `new RegExp(...)`) unless there is no viable native or readable alternative. Follow `.agents/rules/avoid-regex.md`.
+
+10. **Guided Ownership & Incremental Approval**:
+    - Decompose changes into atomic micro-tasks, get approval before each edit, walk through intent, data flow, key blocks, and trade-offs, and never write tests until explicitly asked. Follow `.agents/rules/guided-ownership.md` and `.agents/skills/guided-ownership/SKILL.md`.
