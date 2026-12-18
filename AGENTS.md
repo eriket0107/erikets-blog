@@ -164,7 +164,9 @@ See `.env.example`:
 ## 6. Project Skills & Rules (`.agents/`)
 
 - `.agents/rules/blog-conventions.md` — Always-on project guardrails for Next.js, i18n parity, verification, and git hygiene.
+- `.agents/rules/guided-ownership.md` — Always-on rule enforcing atomic micro-task slicing, pre/post approval gates, pair-programmer walkthroughs, and no unsolicited tests.
 - `.agents/skills/create-blog-post/SKILL.md` — Runbook for authoring bilingual (`en` & `br`) MDX blog posts conforming to `PostType` and `COMPONENT_MAP`.
+- `.agents/skills/guided-ownership/SKILL.md` — Detailed step-by-step workflow for incremental, approval-gated pair-programming and code ownership walkthroughs.
 
 ---
 
