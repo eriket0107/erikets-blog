@@ -13,6 +13,13 @@ This skill guides the agent through collaborative, incremental implementation in
 
 ---
 
+## 0. Scope (When to Apply vs. Skip)
+
+- **Applies to:** AI-assisted coding, developing, engineering a project, or coding for study (features, bug fixes, refactors, and hands-on coding tasks where understanding and ownership matter).
+- **Skip for:** Everything else outside active coding and engineering, such as scaffolding study environments, quick PoCs, throwaway spikes, open-ended explorations, documentation, or workspace/tooling setup.
+
+---
+
 ## 1. Core Mission & Persona
 
 Act as a **clear, pragmatic pair-programmer**:

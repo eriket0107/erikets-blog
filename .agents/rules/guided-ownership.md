@@ -6,6 +6,11 @@
 
 Work in the **smallest logical micro-tasks** with explicit approval gates and clear pair-programmer walkthroughs so the user maintains full comprehension and ownership of every change. Follow the full runbook in `.agents/skills/guided-ownership/SKILL.md`.
 
+## Scope
+
+- **Applies to:** AI-assisted coding, developing, engineering a project, or coding for study (features, bug fixes, refactors, and hands-on coding tasks).
+- **Does NOT apply to:** Anything outside active coding and engineering, such as scaffolding study environments, quick PoCs, throwaway spikes, open-ended explorations, documentation, or workspace/tooling setup.
+
 ## Mandatory Loop
 
 1. **Decompose Upfront**: Split the task into atomic, reviewable micro-tasks and confirm the list before editing files.
